@@ -62,6 +62,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - Los endpoints de enemigos conservan una cache completa por personaje/universo, pero la UI consume paginas de hasta 50, permite ordenar por frecuencia o alfabeticamente y agrega mas opciones al hacer scroll.
 - El conteo y el filtrado de enemigos comparten la misma normalizacion de nombres para unificar diferencias de puntuacion, comillas y mayusculas.
 - Ediciones en espanol: `spanish_editions`, `spanish_edition_issues`, `panini_products`.
+- La pestaña `#tomos-spiderman` usa un inventario editorial fechado en `public/spider-collected-data.js`. Se actualiza al contrastar las fichas por cabecera USA y edición. El cálculo es local y no depende de las marcas de colección ni de la disponibilidad de las fuentes externas en cada apertura.
 
 ## Convenciones
 

@@ -196,3 +196,9 @@ No borrar decisiones anteriores. Si una decision cambia, agregar una nueva entra
 
 - Fecha:2026-11-06. Pedido de cerrar servidor si sigue activo. CIM y Get-NetTCPConnection fallaron por recursos insuficientes; los PID registrados14736/1864 ya no existian. No repetir CIM ni inferir servidor activo por sus archivos PID.
 - Alternativa verificada: Get-Process para existencia/identidad, netstat.exe para listener8787 y TcpClient loopback para cierre efectivo. Solo tras confirmar procesos ausentes/puerto cerrado y contenido exacto de ambos registros se retiran esos PID obsoletos. No se mata ningun proceso ajeno ni se modifica el calendario, datos, permisos o producto0.1.7. Conservar esta recuperacion operacional para incidencias equivalentes; no confundir el exit1 del launcher con una verificacion exitosa de su ejecucion.
+
+## D-025 - Cobertura USA de tomos grandes
+
+- Fecha: 2026-11-29. La v0.1.8 agrega los cinco tramos clásicos originales de Web, Amazing, Spectacular, Marvel Team-Up y Spider-Man/Peter Parker (1990). Cada asociación indica el tomo de Panini España y su ficha o catálogo editorial. Un número completo repetido solo suma una vez.
+- Los números regulares enteros forman el total. Anuales, especiales y fragmentos quedan fuera. Un tomo con fecha posterior al corte sigue como anunciado. La estimación usa 18–26 números regulares por tomo, resta el contenido ya anunciado y se calcula por cabecera porque un tomo puede cubrir varias.
+- Los datos revisados y la fecha de corte son estáticos y versionados. Actualizarlos juntos al confirmar un nuevo tomo. El índice de guías de Panini devuelve 403 al lector web y solo muestra Queue-it por HTTP/Edge anónimo. Se conserva el enlace al índice y se usa el contenido de las fichas Panini ya importadas, sus catálogos de novedades y, para El nombre de La Rosa, la ficha de SD Distribuciones como comprobación independiente.
