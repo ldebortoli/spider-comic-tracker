@@ -262,13 +262,23 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.9**)
+## Version actual y validacion (version **0.1.10**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
 de sus cabeceras. Los rangos, las tapas y los anuncios toman los cambios
 guardados por la revisión semanal existente. La estimación de tomos compartidos
 usa números USA del mismo año y tomos publicados que ya agruparon esas series.
+En la grilla, un mismo tomo vuelve a aparecer si sus números están en tramos
+separados. Cuando hay varias ediciones para un número, la portada principal
+prioriza la edición completa publicada y el tramo continuo más largo. Los
+enlaces alternativos muestran qué números se solapan.
+
+El filtro **Saga del Clon** muestra seis tomos propuestos para la trama de
+1994–1996, con rangos por serie y orden de lectura, incluidos los cinco
+reemplazos de 1995. El índice curado está en `public/spider-clone-saga.js`.
+La disponibilidad de cada tomo propuesto se calcula con el mismo catálogo que
+la grilla de tomos publicados.
 
 El inventario inicial y las correspondencias verificadas están en
 `public/spider-collected-data.js`. El servicio actualiza la cobertura al leer los

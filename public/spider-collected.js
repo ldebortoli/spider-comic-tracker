@@ -102,6 +102,23 @@ const cloneSagaTitles = {
   zh: "克隆传奇（1995 年的替代连载）"
 };
 
+const cloneGuideLabels = {
+  es: ["Saga del Clon", "Propuesta independiente para 1994–1996. Reúne la trama principal y algunos cruces. The Lost Years va como prólogo.", "Tomo estimado", "Números por serie", "Orden de lectura", "números USA", "sin tomo completo verificado", "anunciados", "Ediciones de referencia"],
+  en: ["Clone Saga", "An independent proposal for 1994–1996, covering the main story and selected tie-ins. Read The Lost Years as a prologue.", "Estimated volume", "Issues by series", "Reading order", "US issues", "without a verified complete reprint", "announced", "Reference editions"],
+  pt: ["Saga do Clone", "Proposta independente para 1994–1996, com a trama principal e alguns cruzamentos. The Lost Years abre a leitura como prólogo.", "Volume estimado", "Edições por série", "Ordem de leitura", "edições dos EUA", "sem reedição integral verificada", "anunciadas", "Edições de referência"],
+  fr: ["Saga du Clone", "Proposition indépendante pour 1994–1996, avec l’histoire principale et quelques épisodes liés. The Lost Years se lit en prologue.", "Tome estimé", "Numéros par série", "Ordre de lecture", "numéros américains", "sans réédition intégrale vérifiée", "annoncés", "Éditions de référence"],
+  it: ["Saga del Clone", "Proposta indipendente per il 1994–1996, con la trama principale e alcuni incroci. The Lost Years si legge come prologo.", "Volume stimato", "Numeri per serie", "Ordine di lettura", "numeri USA", "senza ristampa integrale verificata", "annunciati", "Edizioni di riferimento"],
+  de: ["Klon-Saga", "Eigenständiger Vorschlag für 1994–1996 mit der Haupthandlung und ausgewählten Begleitheften. The Lost Years dient als Prolog.", "Geschätzter Band", "Ausgaben nach Reihe", "Lesereihenfolge", "US-Ausgaben", "ohne bestätigten vollständigen Nachdruck", "angekündigt", "Referenzausgaben"],
+  ru: ["Сага о клонах", "Самостоятельный вариант для 1994–1996 годов. Включены основной сюжет и некоторые связанные выпуски. The Lost Years читается как пролог.", "Предполагаемый том", "Выпуски по сериям", "Порядок чтения", "выпусков США", "без подтверждённой полной перепечатки", "анонсировано", "Издания для справки"],
+  ja: ["クローン・サーガ", "1994〜1996年の本編と一部の関連号をまとめる独自案です。The Lost Yearsはプロローグとして読みます。", "推定巻", "シリーズ別の収録号", "読む順番", "米国版", "全編収録の確認なし", "刊行予定", "参考にした刊行版"],
+  zh: ["克隆传奇", "针对 1994–1996 年的独立合编方案，涵盖主线和部分联动。先读 The Lost Years 作为序章。", "预计卷", "各系列期号", "阅读顺序", "期美国原刊", "期未核实有完整收录", "期已公布", "参考版本"]
+};
+
+const collectedAlternativeLabels = {
+  es: "También en", en: "Also in", pt: "Também em", fr: "Également dans", it: "Anche in",
+  de: "Auch in", ru: "Также в", ja: "別の収録巻", zh: "也收录于"
+};
+
 const sharedCollectionLabels = {
   es: ["Estimación de tomos compartidos", "Proyección propia. Agrupa huecos del mismo año USA cuando Panini ya juntó esas series. Cada número entra en una sola combinación.", "números USA", "tomos estimados", "Tomos de referencia"],
   en: ["Estimated shared collections", "Independent estimate. It groups missing issues from the same US publication year when Panini has collected those series together before. Each issue is assigned once.", "US issues", "estimated books", "Published precedents"],
@@ -150,14 +167,19 @@ function expandCollectedRanges(ranges) {
   });
 }
 
-function formatCollectedRanges(numbers) {
+function groupCollectedRanges(numbers) {
   const ranges = [];
   for (const number of numbers) {
     const previous = ranges.at(-1);
     if (previous && previous[1] === number - 1) previous[1] = number;
     else ranges.push([number, number]);
   }
-  return ranges.map(([first, last]) => first === last ? `#${first}` : `#${first}–${last}`).join(", ");
+  return ranges;
+}
+
+function formatCollectedRanges(numbers) {
+  return groupCollectedRanges(numbers)
+    .map(([first, last]) => first === last ? `#${first}` : `#${first}–${last}`).join(", ");
 }
 
 function summarizeCollectedRun(run, books, asOf) {
@@ -184,13 +206,95 @@ function summarizeCollectedRun(run, books, asOf) {
   return { covered, missing, partial, announced, estimate, records };
 }
 
+function collectedBookSegments(records) {
+  const byIssue = new Map();
+  for (const [index, book] of records.entries()) {
+    for (const [numbers, partial] of [[book.issues, false], [book.partial, true]]) {
+      const rank = Number(partial) * 2 + Number(book.announced);
+      const sorted = [...new Set(numbers)].sort((left, right) => left - right);
+      for (const [first, last] of groupCollectedRanges(sorted)) {
+        for (let issue = first; issue <= last; issue += 1) {
+          const candidates = byIssue.get(issue) || [];
+          candidates.push({ index, book, partial, rank, span: last - first + 1 });
+          byIssue.set(issue, candidates);
+        }
+      }
+    }
+  }
+
+  const segments = [];
+  for (const [issue, candidates] of [...byIssue].sort(([left], [right]) => left - right)) {
+    // Prefer published full issues and keep the longest contiguous span on the main card.
+    candidates.sort((left, right) => left.rank - right.rank || right.span - left.span);
+    const [{ book, partial }, ...other] = candidates;
+    let segment = segments.at(-1);
+    if (segment?.book !== book || segment.partial !== partial || segment.issues.at(-1) !== issue - 1) {
+      segment = { book, partial, issues: [], alternatives: new Map() };
+      segments.push(segment);
+    }
+    segment.issues.push(issue);
+    for (const candidate of other.filter((item) => item.book !== book)) {
+      const key = `${candidate.index}:${candidate.partial}`;
+      const alternative = segment.alternatives.get(key) || { ...candidate, issues: [] };
+      alternative.issues.push(issue);
+      segment.alternatives.set(key, alternative);
+    }
+  }
+  return segments;
+}
+
+function renderCloneGuide(panel, books, asOf, lang) {
+  const [title, description, volumeLabel, grouped, reading, totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
+  const open = panel.children.length
+    ? new Set([...panel.querySelectorAll(".collected-clone-volume[open]")].map((volume) => Number(volume.dataset.volume)))
+    : new Set([4]);
+  const volumes = cloneSagaVolumes.map((volume, index) => {
+    const bySeries = new Map();
+    const order = volume.order.map(([key, first, last = first]) => {
+      const issues = Array.from({ length: last - first + 1 }, (_, offset) => first + offset);
+      bySeries.set(key, [...(bySeries.get(key) || []), ...issues]);
+      return `<li><span lang="en">${cloneSagaSeries[key][1]}</span> ${formatCollectedRanges(issues)}</li>`;
+    }).join("");
+    let total = 0;
+    let missing = 0;
+    let announced = 0;
+    const ranges = [...bySeries].map(([key, numbers]) => {
+      const [id, name] = cloneSagaSeries[key];
+      const sorted = numbers.sort((left, right) => left - right);
+      const coverage = summarizeCollectedRun({ id, numbers: sorted }, books, asOf);
+      total += sorted.length;
+      missing += coverage.missing.length;
+      announced += coverage.announced.length;
+      return `<li><strong lang="en">${name}</strong> ${formatCollectedRanges(sorted)}</li>`;
+    }).join("");
+    const number = index + 1;
+    return `<details class="collected-clone-volume collected-method" data-volume="${number}" ${open.has(number) ? "open" : ""}>
+      <summary><span>${volumeLabel} ${number} · <span lang="en">${volume.title}</span></span></summary>
+      <div class="collected-clone-body">
+        <p class="muted">${total} ${totalLabel} · ${missing} ${missingLabel} · ${announced} ${announcedLabel}</p>
+        <div class="collected-clone-lists">
+          <div><h4>${grouped}</h4><ul>${ranges}</ul></div>
+          <div><h4>${reading}</h4><ol>${order}</ol></div>
+        </div>
+      </div>
+    </details>`;
+  }).join("");
+  const sources = cloneSagaSources.map(([name, url, sourceLang]) =>
+    `<li><a href="${url}" lang="${sourceLang}" target="_blank" rel="noopener noreferrer">${name}</a></li>`).join("");
+  panel.innerHTML = `<h3 id="collected-clone-title">${title}</h3><p>${description}</p>${volumes}
+    <details class="collected-method">
+      <summary>${sourcesLabel}</summary><ul class="collected-method-sources">${sources}</ul>
+    </details>`;
+}
+
 function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = collectedUi("es")) {
   const metric = (label, value, style = "") =>
     `<span class="collected-metric"><strong class="${style}">${value}</strong><span>${label}</span></span>`;
   const range = (label, values, style = "") =>
     `<div><dt class="${style}">${label}</dt><dd>${formatCollectedRanges(values) || copy.none}</dd></div>`;
   const [min, max] = result.estimate;
-  function bookRow(book) {
+  const seen = new Set();
+  function bookRow({ book, partial, issues, alternatives }) {
     const edition = [
       book.line,
       book.announced && copy.announced,
@@ -198,26 +302,30 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       book.pages && `${book.pages} ${copy.pages}`
     ].filter(Boolean).join(" / ");
     const content = [
-      formatCollectedRanges(book.issues),
-      book.partial.length && `${copy.partial} (${formatCollectedRanges(book.partial)})`,
-      book.extras?.[run.id]
+      partial ? `${copy.partial} (${formatCollectedRanges(issues)})` : formatCollectedRanges(issues),
+      !seen.has(book) && book.extras?.[run.id]
     ].filter(Boolean).join(" + ");
+    seen.add(book);
     const source = escapeUrl(book.source);
     const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
       ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
+    const otherEditions = [...alternatives.values()].map((item) => {
+      const state = [item.partial && copy.partial, item.book.announced && copy.announced].filter(Boolean);
+      return `<li>${formatCollectedRanges(item.issues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}</li>`;
+    }).join("");
     return `<li class="collected-book">
       <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
         <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
           <span lang="${ui.lang}" ${cover ? "hidden" : ""}>${ui.noCover}</span></span>
         <span>${escapeHtml(book.title)}</span>
       </a>
-      <span>${escapeHtml(content)}</span>
+      <span class="collected-book-range">${escapeHtml(content)}</span>
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
+      ${otherEditions ? `<div class="collected-book-alternatives"><strong>${collectedAlternativeLabels[ui.lang]}</strong><ul>${otherEditions}</ul></div>` : ""}
     </li>`;
   }
-  const featuredBook = result.records.find((book) => book.featured);
-  const bookList = result.records.filter((book) => book !== featuredBook).map(bookRow).join("");
+  const bookList = collectedBookSegments(result.records).map(bookRow).join("");
   return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
@@ -235,10 +343,9 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
         ${result.partial.length ? range(copy.partial, result.partial) : ""}
         ${result.announced.length ? range(copy.announced, result.announced) : ""}
       </dl>
-      ${featuredBook ? `<ul class="collected-books collected-featured">${bookRow(featuredBook)}</ul>` : ""}
       <details class="collected-booklist" ${booksOpen ? "open" : ""}>
         <summary>${copy.books}</summary>
-        ${bookList ? `<ul class="collected-books">${bookList}</ul>` : featuredBook ? "" : `<p class="muted">${ui.noBooks}</p>`}
+        ${bookList ? `<ul class="collected-books">${bookList}</ul>` : `<p class="muted">${ui.noBooks}</p>`}
       </details>
     </div>
   </details>`;
@@ -253,6 +360,7 @@ function initCollectedSection() {
   const more = document.getElementById("collected-more");
   const status = document.getElementById("collected-status");
   const shared = document.getElementById("collected-shared");
+  const cloneGuide = document.getElementById("collected-clone-guide");
   const storageKey = "spider-tracker-collected-language";
   select.value = localStorage.getItem(storageKey);
   if (!select.value) select.value = "es";
@@ -292,7 +400,7 @@ function initCollectedSection() {
     document.getElementById("collected-search-label").textContent = ui.search;
     more.textContent = ui.more;
     const mode = filter.value || "main";
-    const options = [["main", ui.main], ["covered", ui.coveredOnly], ["all", ui.all], ["clone", cloneSagaTitles[lang]],
+    const options = [["main", ui.main], ["covered", ui.coveredOnly], ["all", ui.all], ["clone", cloneGuideLabels[lang][0]],
       ...snapshot.groups.map((group) => [group.id, group.title])];
     filter.innerHTML = options.map(([value, title]) => `<option value="${escapeHtml(value)}">${escapeHtml(title)}</option>`).join("");
     filter.value = mode;
@@ -301,6 +409,8 @@ function initCollectedSection() {
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
+    cloneGuide.hidden = mode !== "clone" || Boolean(query);
+    if (!cloneGuide.hidden) renderCloneGuide(cloneGuide, snapshot.books, snapshot.asOf, lang);
     const families = [...groups.keys()];
     const priority = (run) => families.includes(run.family) ? families.indexOf(run.family) : families.length;
     const visible = snapshot.runs.filter((run) => {
@@ -335,7 +445,8 @@ function initCollectedSection() {
   }
 
   async function refresh() {
-    if (panel.hidden || document.hidden || loading || list.contains(document.activeElement) || shared.contains(document.activeElement)) return;
+    if (panel.hidden || document.hidden || loading || list.contains(document.activeElement)
+      || shared.contains(document.activeElement) || cloneGuide.contains(document.activeElement)) return;
     loading = true;
     try {
       const next = await window.spiderLocalApi.api("/api/spider-collected");

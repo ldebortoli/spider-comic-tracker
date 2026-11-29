@@ -1,3 +1,9 @@
+# Saga del Clon y grilla por número USA v0.1.10 - 2026-11-29
+
+- La app habitual sirve la versión actual de la interfaz en `/#tomos-spiderman`. Cambios en archivos estáticos, sin necesidad de reiniciar Node, Telegram ni la revisión semanal. USER_QUEUE sin nuevos pendientes.
+- Seis tomos estimados con 158 números USA, cruces seleccionados, índice por serie y orden de lectura. Los cinco reemplazos Scarlet están en el tomo 4 y las cifras se calculan a partir del catálogo vigente. Se cotejó la transición de 1995 y el final de la saga con índices de las ediciones Marvel. D-027.
+- Gate completo aprobado y gate JavaScript final repetido en la versión entregada: 118 pruebas, 29 fuentes y líneas/ramas/funciones al 100%. Playwright/Edge en la app habitual confirmó 14 portadas de Web decodificadas, secuencia de Mudanza, Rosa #71–100 en la grilla, orden de Scarlet, foco y teclado, búsqueda, 320–1440 px, formato horizontal y texto al 200% en DE/RU/JA/ZH. El primer control de foco simulado no activaba `:focus-visible`; la navegación real con Tab y Enter lo comprobó. Recibos privados en `data/collected-010-full.log`, `data/collected-010-final-node.log` y `data/collected-browser-010/`.
+
 # Cobertura semanal de tomos grandes v0.1.9 - 2026-11-29
 
 - En la ruta habitual `/#tomos-spiderman` se muestran 702 entradas USA del catálogo disponible y 83 tomos con URL de portada verificada. Los siete volúmenes de Amazing tienen numeración propia. Las sucesiones editoriales verificadas incluyen Team-Up, Web, Web of Scarlet y Sensational. Los cinco reemplazos de 1995 tienen filtro conjunto y conservan su familia editorial. Se calcularon siete combinaciones potenciales de faltantes en tomos compartidos. El índice general de guías de Panini devuelve 403/Queue-it y limita el inventario oficial verificable. Los enlaces quedan en el apartado de metodología.
