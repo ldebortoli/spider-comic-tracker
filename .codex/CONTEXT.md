@@ -62,7 +62,8 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - Los endpoints de enemigos conservan una cache completa por personaje/universo, pero la UI consume paginas de hasta 50, permite ordenar por frecuencia o alfabeticamente y agrega mas opciones al hacer scroll.
 - El conteo y el filtrado de enemigos comparten la misma normalizacion de nombres para unificar diferencias de puntuacion, comillas y mayusculas.
 - Ediciones en espanol: `spanish_editions`, `spanish_edition_issues`, `panini_products`.
-- La pestaña `#tomos-spiderman` usa un inventario editorial fechado en `public/spider-collected-data.js`. Se actualiza al contrastar las fichas por cabecera USA y edición. El cálculo es local y no depende de las marcas de colección ni de la disponibilidad de las fuentes externas en cada apertura.
+- La pestaña `#tomos-spiderman` lee el catálogo USA y las fichas de tomos guardadas por la revisión semanal en `panini_products`. Las correspondencias verificadas de `public/spider-collected-data.js` conservan prioridad y sirven de respaldo. Se agrupan las continuaciones editoriales, con numeración independiente por volumen. Las estimaciones conjuntas se basan en precedentes de Panini y años de publicación USA.
+- Cuando Lucas señale un tomo omitido o mal asignado por chat, buscar la ficha Panini, Whakoom o el ISBN y comprobar su índice, fecha, identidad del volumen USA y contenido entero. Registrar la ficha verificada en `spider-collected-overrides.json` junto a la base local, en UTF-8 y sin borrar otras correcciones. Usar el mismo ISBN o enlace si corrige una edición existente. Verificar tanto `/api/spider-collected` como su grilla y sus conteos. Ver contrato en README y D-026.
 
 ## Convenciones
 

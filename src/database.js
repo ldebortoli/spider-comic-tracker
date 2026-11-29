@@ -2576,6 +2576,16 @@ class ComicDatabase {
     return this.db.prepare("SELECT product_url FROM panini_products").all().map((row) => row.product_url);
   }
 
+  listCollectedPaniniProducts() {
+    return this.db.prepare(`
+      SELECT title, product_url AS productUrl, cover_image_url AS coverImageUrl,
+             publication_date AS date, pages, isbn, format_label AS formatLabel, contains_raw AS containsRaw
+      FROM panini_products
+      WHERE pages >= 240 AND publication_date IS NOT NULL AND contains_raw <> ''
+      ORDER BY (product_url LIKE 'https://fichas.universomarvel.com/%') DESC, last_checked_at DESC, id DESC
+    `).all();
+  }
+
   listPendingPaniniProducts() {
     return this.db.prepare(`
       SELECT source_key AS sourceKey, title, product_url AS productUrl, status, retry_count AS retryCount
@@ -2776,12 +2786,12 @@ class ComicDatabase {
         ON CONFLICT(source_key) DO UPDATE SET
           title = excluded.title,
           product_url = excluded.product_url,
-          cover_image_url = excluded.cover_image_url,
-          publication_date = excluded.publication_date,
-          pages = excluded.pages,
-          isbn = excluded.isbn,
-          format_label = excluded.format_label,
-          contains_raw = excluded.contains_raw,
+          cover_image_url = COALESCE(NULLIF(excluded.cover_image_url, ''), panini_products.cover_image_url),
+          publication_date = COALESCE(excluded.publication_date, panini_products.publication_date),
+          pages = COALESCE(excluded.pages, panini_products.pages),
+          isbn = COALESCE(NULLIF(excluded.isbn, ''), panini_products.isbn),
+          format_label = COALESCE(NULLIF(excluded.format_label, ''), panini_products.format_label),
+          contains_raw = COALESCE(NULLIF(excluded.contains_raw, ''), panini_products.contains_raw),
           status = excluded.status,
           matched_edition_id = COALESCE(excluded.matched_edition_id, panini_products.matched_edition_id),
           unresolved_json = excluded.unresolved_json,

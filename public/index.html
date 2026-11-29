@@ -262,13 +262,34 @@
             </select>
           </label>
         </div>
+        <div class="collected-toolbar">
+          <label class="collected-language">
+            <span id="collected-filter-label">Mostrar</span>
+            <select id="collected-filter"></select>
+          </label>
+          <label class="collected-language">
+            <span id="collected-search-label">Buscar en todas las series</span>
+            <input id="collected-search" type="search" />
+          </label>
+        </div>
+        <p id="collected-status" class="muted" role="status" hidden></p>
+        <details id="collected-shared" class="collected-method" hidden>
+          <summary id="collected-shared-title">Estimación de tomos compartidos</summary>
+          <p id="collected-shared-description"></p>
+          <div id="collected-shared-list"></div>
+        </details>
         <div id="collected-series" class="collected-series"></div>
+        <button id="collected-more" class="button button-secondary" type="button" hidden>Ver más series</button>
         <details class="collected-method">
           <summary id="collected-method-title">Qué se cuenta y cómo se estima</summary>
           <p id="collected-method-scope"></p>
           <p id="collected-method-estimate"></p>
+          <p id="collected-weekly"></p>
           <ul class="collected-method-sources">
             <li><a id="collected-guide" href="https://www.panini.es/shp_esp_es/blog/guias-de-lectura-indice-colecciones-marvel/" target="_blank" rel="noopener noreferrer">Guías de lectura Marvel (Panini)</a></li>
+            <li><a href="https://www.panini.es/shp_esp_es/blog/spiderman-spider-verse-vol-1/" target="_blank" rel="noopener noreferrer">Spider-Verse (Panini)</a></li>
+            <li><a href="https://www.panini.es/shp_esp_es/blog/spiderman-edge-spider-verse-vol-1/" target="_blank" rel="noopener noreferrer">Edge of Spider-Verse (Panini)</a></li>
+            <li><a href="https://www.panini.es/shp_esp_es/blog/spiderman-octopus-spiderman-doctor-octopus-negative-exposure-vol-1/" target="_blank" rel="noopener noreferrer">Spider-Man / Doctor Octopus (Panini)</a></li>
             <li><a id="collected-plan" href="https://www.panini.es/media/paniniFiles/AVANCE_PLAN_MARVEL_2026.pdf" target="_blank" rel="noopener noreferrer">Plan editorial 2026 (Panini)</a></li>
           </ul>
         </details>

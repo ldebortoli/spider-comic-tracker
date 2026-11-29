@@ -25,6 +25,7 @@ const collectedBooks = [
   {
     title: "La Telaraña de Spiderman: Ley y Orden",
     line: "Marvel Héroes", source: "https://tiendapanini.com.ar/marvel-heroes-la-telarana-de-spiderman-hc-01-ley-y-orden",
+    cover: "https://fichas.universomarvel.com/esp/portadas/cmhp177.jpg",
     issues: { web: "1-24", amazing: "268" }
   },
   {
@@ -77,6 +78,7 @@ const collectedBooks = [
     title: `El Asombroso Spiderman ${index + 1}`, line: "Marvel Gold",
     source: sku ? paniniSpain + `marvel-gold-el-asombroso-spiderman-${sku}-es01.html`
       : "https://fichas.universomarvel.com/esp/mgaspp107.html",
+    cover: sku ? "" : "https://fichas.universomarvel.com/esp/portadas/mgaspp107.jpg",
     issues: { amazing }
   })),
   ...[
@@ -143,11 +145,63 @@ const collectedBooks = [
   {
     title: "Spiderman de Todd McFarlane",
     line: "Panini / SD", source: paniniCatalog + "2024-07-NOVEDADES-2-LQ.pdf",
+    cover: "https://fichas.universomarvel.com/esp/portadas/sptoddmcfp.jpg",
     issues: { spider: "1-14,16" }
   },
   {
     title: "Spiderman de David Michelinie y Erik Larsen",
     line: "Panini / SD", source: paniniCatalog + "septiembrealta.pdf",
+    cover: "https://www.milcomics.com/1458859-medium_default/spiderman-de-david-michelinie-y-erik-larsen.jpg",
     issues: { amazing: "287,324,327,329-350", spider: "15,18-23" }
-  }
+  },
+  {
+    title: "Universo Spiderman: La Saga Completa",
+    line: "Marvel Omnibus", source: paniniSpain + "marvel-omnibus-universo-spiderman-la-saga-completa-somni027-es01.html",
+    issues: {
+      "amazing-3": "4,7-15", "superior-spider-man-1": "32-33",
+      "edge-of-spider-verse-1": "1-5", "spider-verse-1": "1-2", "spider-man-2099-2": "5-8",
+      "spider-verse-team-up-1": "1-3", "edge-of-spider-geddon-1": "1-4", "spider-geddon-1": "0-5",
+      "peter-parker-the-spectacular-spider-man-1": "311-313", "spider-gwen-ghost-spider-1": "1-4",
+      "scarlet-spiders-1": "1-3", "spider-force-1": "1-3", "spider-girls-1": "1-3",
+      "vault-of-spiders-1": "1-2"
+    }
+  },
+  {
+    title: "El Sensacional Spiderman: La Colección Completa",
+    line: "Panini / SD", source: paniniCatalog + "enero26baja.pdf", date: "2026-01-29", pages: 488,
+    cover: "https://www.universal-comics.com/imagenes/porreferencia?identidad=3f9b6138-02cb-4b58-bd0f-62e040c8243f&referencia=&ancho=800&alto=800",
+    issues: { "sensational-spider-man-2": "23-40" }
+  },
+  ...[
+    ["1-13", "1-smain014"], ["14-27", "2-smain017"],
+    ["28-39", "4-smain025"], ["40-46", "5-smain027"], ["47-59", "6-smain029"],
+    ["60-71", "7-smain036"], ["72-85", "8-smain039"], ["86-96", "9-smain041"], ["97-111", "10-smain043"]
+  ].map(([issues, sku]) => ({
+    title: `Ultimate Integral. Ultimate Spiderman ${sku.split("-")[0]}`, line: "Ultimate Integral",
+    source: paniniSpain + `ultimate-integral-ultimate-spiderman-${sku}-es01.html`,
+    issues: { "ultimate-spider-man-1": issues }
+  })),
+  ...[
+    ["1-12", "1-smain026", "ultimate-comics-spider-man-1"],
+    ["13-18", "2-smain028y", "ultimate-comics-spider-man-1"],
+    ["19-28", "3-smain033", "ultimate-comics-spider-man-1"],
+    ["1-7", "4-smain038", "miles-morales-ultimate-spider-man-1"],
+    ["8-12", "5-smain042", "miles-morales-ultimate-spider-man-1"]
+  ].map(([issues, sku, run]) => ({
+    title: `Ultimate Integral. Miles Morales: Spiderman ${sku.split("-")[0]}`, line: "Ultimate Integral",
+    source: paniniSpain + `ultimate-integral-miles-morales-spiderman-${sku}-es01.html`,
+    issues: { [run]: issues,
+      ...(run === "miles-morales-ultimate-spider-man-1" && sku.startsWith("4-") ? { "ultimate-spider-man-1": "200", "cataclysm-ultimate-spider-man-1": "1-3" } : {}) }
+  })),
+  ...[
+    ["1-14", paniniSpain + "spiderman-2099-la-colecci-n-completa-1-scolc003-es01.html"],
+    ["15-25", paniniSpain + "spiderman-2099-la-colecci-n-completa-2-scolc005-es01.html"],
+    ["26-38", paniniSpain + "spiderman-2099-la-colecci-n-completa-3-scolc006-es01.html"],
+    ["39-46", "https://fichas.universomarvel.com/esp/sp2099ccp14.html", "https://fichas.universomarvel.com/esp/portadas/sp2099ccp14.jpg"]
+  ].map(([issues, source, cover], index) => ({
+    title: `Spiderman 2099: La Colección Completa ${index + 1}`, line: "La Colección Completa",
+    source, cover, issues: { "spider-man-2099-1": issues, ...(index === 0 ? { "spider-man-2099-annual-1": "1" } : {}) }
+  }))
 ];
+
+if (typeof module === "object") module.exports = { collectedAsOf, collectedRuns, collectedBooks };

@@ -7,6 +7,7 @@ const { HttpError, validateLocalRequest, readRequestBody } = require("./http-sec
 const { ComicDatabase } = require("./database");
 const { getConfig, loadEnv } = require("./env");
 const { ComicTrackerService } = require("./service");
+const { getCollectedCoverage } = require("./spider-collected");
 const { TelegramBridge } = require("./telegram");
 const { SystemMonitor } = require("./system-monitor");
 const { AutomationManager, updateEnvFile } = require("./automation-manager");
@@ -309,6 +310,11 @@ const server = http.createServer(async (request, response) => {
         selected: url.searchParams.get("selected") || "",
         sort: url.searchParams.get("sort") || "count"
       }));
+      return;
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/spider-collected") {
+      sendJson(response, 200, getCollectedCoverage(db, path.dirname(config.dbPath)));
       return;
     }
 
