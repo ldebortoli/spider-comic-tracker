@@ -6,7 +6,7 @@ const collectedCopy = {
     partial: "Solo fragmentos", announced: "Ya anunciados", books: "Qué tomo trae cada número", pages: "págs.",
     method: "Qué se cuenta y cómo se estima", guide: "Guías de lectura Marvel (Panini)", plan: "Plan editorial 2026 (Panini)",
     scope: "Cada número USA entero cuenta una vez por volumen, según el catálogo disponible. Los anuales y especiales con cabecera propia aparecen por separado. Se incluyen tomos Panini de tapa dura desde 400 páginas y desde 240 si la editorial los identifica como integral, Omnibus o colección completa. Los fragmentos quedan fuera del total.",
-    calculation: "«Falta publicar» indica que aún no hay un tomo grande verificado con ese número completo. Los tomos de 1993–2001 se estiman por arcos en «De Web a Straczynski». Las proyecciones de otras etapas se consultan por separado."
+    calculation: "«Falta publicar» indica que aún faltan historias por encontrar en los tomos grandes. Un número puede completarse entre varios tomos. Los tomos de 1993–2001 se estiman por arcos en «De Web a Straczynski». Las demás etapas tienen estimaciones propias."
   },
   en: {
     tab: "Oversized collections", title: "Spider-Man oversized collections", language: "Section language",
@@ -15,7 +15,7 @@ const collectedCopy = {
     partial: "Excerpts only", announced: "Announced", books: "Which book collects each issue", pages: "pp.",
     method: "What counts and how we estimate", guide: "Marvel reading guides (Panini)", plan: "2026 publishing plan (Panini)",
     scope: "Each complete US issue counts once per volume in the available catalog. Annuals and specials with their own titles appear separately. Panini hardcovers start at 400 pages, or 240 when the publisher calls them an integral, omnibus or complete collection. Excerpts stay outside the totals.",
-    calculation: "“Awaiting publication” means no verified oversized book collects that issue in full. The 1993–2001 proposal groups story arcs under “From Web to Straczynski”. Other periods have separate estimates."
+    calculation: "“Awaiting publication” means some stories have yet to be found in the oversized collections. An issue can be complete across several books. The 1993–2001 proposal groups story arcs under “From Web to Straczynski”. Other periods have separate estimates."
   },
   pt: {
     tab: "Volumes grandes", title: "Volumes grandes do Homem-Aranha", language: "Idioma desta seção",
@@ -24,7 +24,7 @@ const collectedCopy = {
     partial: "Apenas trechos", announced: "Já anunciados", books: "Qual volume traz cada edição", pages: "págs.",
     method: "O que conta e como estimamos", guide: "Guias de leitura Marvel (Panini)", plan: "Plano editorial de 2026 (Panini)",
     scope: "Cada edição completa dos EUA conta uma vez por volume no catálogo disponível. Anuais e especiais com título próprio aparecem à parte. Contam as edições Panini em capa dura a partir de 400 páginas, ou de 240 para integrais, omnibus e coleções completas. Trechos ficam fora dos totais.",
-    calculation: "“Falta publicar” indica que ainda não há um volume grande verificado com a edição completa. A proposta de 1993–2001 reúne arcos em “De Web a Straczynski”. As estimativas de outras fases aparecem separadamente."
+    calculation: "“Falta publicar” indica que ainda há histórias por localizar nas coletâneas. Uma edição pode ser completada com vários volumes. A proposta de 1993–2001 reúne arcos em “De Web a Straczynski”. As outras fases têm estimativas próprias."
   },
   fr: {
     tab: "Intégrales", title: "Les intégrales Spider-Man", language: "Langue de la rubrique",
@@ -33,7 +33,7 @@ const collectedCopy = {
     partial: "Extraits uniquement", announced: "Déjà annoncés", books: "Les numéros dans chaque tome", pages: "p.",
     method: "Périmètre et mode de calcul", guide: "Guides de lecture Marvel (Panini)", plan: "Programme éditorial 2026 (Panini)",
     scope: "Chaque numéro américain complet compte une fois par volume du catalogue disponible. Les annuels et hors-séries ayant leur propre titre apparaissent à part. Le seuil est de 400 pages pour les éditions cartonnées Panini et de 240 pour les intégrales, omnibus et collections complètes. Les extraits sont exclus.",
-    calculation: "« À publier » indique qu’aucun grand tome vérifié ne contient le numéro entier. La proposition de 1993–2001 regroupe les récits dans « De Web à Straczynski ». Les autres périodes ont des estimations séparées."
+    calculation: "« À publier » indique que certains récits restent à retrouver dans les intégrales. Un numéro peut être complet en plusieurs tomes. La proposition de 1993–2001 regroupe les récits dans « De Web à Straczynski ». Les autres périodes ont leurs propres estimations."
   },
   it: {
     tab: "Volumi integrali", title: "I volumi integrali di Spider-Man", language: "Lingua della sezione",
@@ -42,7 +42,7 @@ const collectedCopy = {
     partial: "Solo estratti", announced: "Già annunciati", books: "In quale volume si trova ogni numero", pages: "pp.",
     method: "Criteri di conteggio e stima", guide: "Guide di lettura Marvel (Panini)", plan: "Piano editoriale 2026 (Panini)",
     scope: "Ogni numero USA integrale conta una volta per volume nel catalogo disponibile. Annual e speciali con testata propria sono indicati a parte. Rientrano le edizioni Panini in cartonato da 400 pagine, o da 240 per integrali, omnibus e raccolte complete. Gli estratti sono esclusi.",
-    calculation: "«Da pubblicare» indica che nessun volume grande verificato contiene il numero completo. La proposta 1993–2001 raggruppa gli archi in «Da Web a Straczynski». Le stime degli altri periodi sono separate."
+    calculation: "«Da pubblicare» indica che alcune storie sono ancora da trovare nelle raccolte. Un numero può essere completo anche se ripartito tra più volumi. La proposta 1993–2001 raggruppa gli archi in «Da Web a Straczynski». Gli altri periodi hanno stime proprie."
   },
   de: {
     tab: "Sammelbände", title: "Spider-Man im Sammelband", language: "Sprache dieses Bereichs",
@@ -51,7 +51,7 @@ const collectedCopy = {
     partial: "Nur Auszüge", announced: "Bereits angekündigt", books: "Welche Ausgabe in welchem Band steht", pages: "S.",
     method: "Zählweise und Schätzung", guide: "Marvel-Leseführer (Panini)", plan: "Verlagsprogramm 2026 (Panini)",
     scope: "Jede vollständige US-Ausgabe zählt einmal pro Band im verfügbaren Katalog. Jahrbücher und Specials mit eigenem Titel erscheinen separat. Panini-Hardcover zählen ab 400 Seiten, Integralausgaben, Omnibusse und Gesamtausgaben ab 240. Auszüge bleiben außen vor.",
-    calculation: "„Noch zu veröffentlichen“ bedeutet, dass kein bestätigter Sammelband die vollständige Ausgabe enthält. Der Vorschlag für 1993–2001 bündelt Handlungsbögen unter „Von Web bis Straczynski“. Andere Zeiträume werden getrennt geschätzt."
+    calculation: "„Noch zu veröffentlichen“ bedeutet, dass in den Sammelbänden noch Geschichten fehlen. Eine Ausgabe kann über mehrere Bände hinweg vollständig vorliegen. Der Vorschlag für 1993–2001 bündelt Handlungsbögen unter „Von Web bis Straczynski“. Andere Zeiträume werden getrennt geschätzt."
   },
   ru: {
     tab: "Большие сборники", title: "Большие сборники о Человеке-пауке", language: "Язык раздела",
@@ -60,7 +60,7 @@ const collectedCopy = {
     partial: "Только фрагменты", announced: "Уже анонсированы", books: "В каких томах искать выпуски", pages: "стр.",
     method: "Как считаются выпуски и тома", guide: "Путеводители по комиксам Marvel (Panini)", plan: "Издательский план на 2026 год (Panini)",
     scope: "Каждый полный американский выпуск в доступном каталоге учитывается один раз в рамках своего тома. Ежегодники и спецвыпуски с собственными названиями показаны отдельно. Учитываются сборники Panini в твёрдом переплёте от 400 страниц и полные издания, интегралы и омнибусы от 240 страниц. Фрагменты не учитываются.",
-    calculation: "«Ожидает публикации» означает, что полный выпуск пока не найден в проверенном большом сборнике. В разделе «От Web до Стражински» выпуски 1993–2001 годов сгруппированы по сюжетам. Другие периоды оцениваются отдельно."
+    calculation: "«Ожидает публикации» означает, что некоторые истории ещё не найдены в сборниках. Выпуск может быть полностью собран в нескольких томах. В разделе «От Web до Стражински» выпуски 1993–2001 годов сгруппированы по сюжетам. Другие периоды оцениваются отдельно."
   },
   ja: {
     tab: "大型総集編", title: "スパイダーマンの大型総集編", language: "このセクションの言語",
@@ -69,7 +69,7 @@ const collectedCopy = {
     partial: "一部のみ収録", announced: "刊行予定", books: "各巻の収録号", pages: "ページ",
     method: "集計対象と巻数の推定方法", guide: "マーベル作品の読書ガイド（Panini）", plan: "2026年の刊行計画（Panini）",
     scope: "取得済みの米国版カタログをもとに、全編収録の号をシリーズの巻ごとに1回だけ数えます。独立した年刊号や特別号は別に表示します。Paniniの上製本は400ページ以上、全集・オムニバスなどは240ページ以上が対象です。抜粋は集計外です。",
-    calculation: "「刊行待ち」は、全編を収録した大型総集編が未確認であることを示します。1993〜2001年の案は「Webからストラジンスキー期まで」で物語ごとにまとめています。他の時期の推定は別に表示します。"
+    calculation: "「刊行待ち」は、大型総集編でまだ確認できていない物語があることを示します。複数の巻で1号の全編がそろう場合もあります。1993〜2001年の案は「Webからストラジンスキー期まで」で物語ごとにまとめています。他の時期の推定は別に表示します。"
   },
   zh: {
     tab: "大型合订本", title: "蜘蛛侠大型合订本", language: "本栏语言",
@@ -78,7 +78,7 @@ const collectedCopy = {
     partial: "仅节选", announced: "已公布", books: "每册收录的期号", pages: "页",
     method: "统计范围与估算方法", guide: "漫威漫画阅读指南（Panini）", plan: "2026 年出版计划（Panini）",
     scope: "根据现有美国原刊目录，每卷中完整收录的期号只计一次。独立发行的年刊和特刊单列。Panini 精装本须至少 400 页，全集、综合卷和完整合集须至少 240 页。节选不计入总数。",
-    calculation: "“待出版”表示尚未核实有大型合订本完整收录该期。1993–2001 年方案在“从 Web 到斯特拉辛斯基”中按故事篇章分组。其他时期另行估算。"
+    calculation: "“待出版”表示还有故事尚未在大型合订本中查到。分散在多册中的故事也可以凑齐一期。1993–2001 年方案在“从 Web 到斯特拉辛斯基”中按故事篇章分组。其他时期另行估算。"
   }
 };
 
@@ -206,8 +206,19 @@ function summarizeCollectedRun(run, books, asOf) {
     const fullIssues = announced ? planned : complete;
     issues.forEach((number) => fullIssues.add(number));
     if (!announced) partial.forEach((number) => excerpts.add(number));
-    return [{ ...book, issues, partial, announced, primary: book.primaryFor === run.id }];
+    return [{ ...book, issues, partial, announced, primary: book.primaryFor === run.id,
+      storyParts: book.storyParts?.[run.id] || {}, joint: [] }];
   });
+  const storyTitles = collectedStoryTitles[run.id] || {};
+  for (const [number, titles] of Object.entries(storyTitles)) {
+    const issue = Number(number);
+    if (complete.has(issue)) continue;
+    const contributors = records.filter((book) => !book.announced && book.storyParts[issue]);
+    const parts = new Set(contributors.flatMap((book) => book.storyParts[issue]));
+    if (!titles.every((_, index) => parts.has(index))) continue;
+    complete.add(issue);
+    for (const book of contributors) book.joint.push(issue);
+  }
   const regular = run.numbers || Array.from({ length: run.total }, (_, index) => index + 1);
   const covered = regular.filter((number) => complete.has(number));
   const missing = regular.filter((number) => !complete.has(number));
@@ -338,10 +349,22 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const [min, max] = result.estimate;
   const [awaiting, otherBook, pendingTeamUp] = collectedAvailabilityLabels[ui.lang];
   const seen = new Set();
+  function storyList(book, issues) {
+    const entries = issues.filter((issue) => Object.hasOwn(book.storyParts, issue)).map((issue) => {
+      const titles = book.storyParts[issue].map((index) => {
+        const [title, lang] = collectedStoryTitles[run.id][issue][index];
+        return `<span lang="${lang}">${escapeHtml(title)}</span>`;
+      }).join(" · ");
+      return `<li><strong>#${issue}</strong> ${titles}</li>`;
+    }).join("");
+    return entries ? `<ul class="collected-book-stories">${entries}</ul>` : "";
+  }
   function bookRow({ book, partial, hasExcerpts, issues, alternatives }) {
     const otherEditions = [...alternatives.values()].map((item) => {
+      const otherIssues = item.issues.filter((issue) => !item.book.joint.includes(issue));
+      if (!otherIssues.length) return "";
       const state = [item.partial && copy.partial, item.book.announced && copy.announced].filter(Boolean);
-      return `<li>${formatCollectedRanges(item.issues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}</li>`;
+      return `<li>${formatCollectedRanges(otherIssues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}${storyList(item.book, otherIssues)}</li>`;
     }).join("");
     const editionsList = otherEditions
       ? `<details class="collected-book-alternatives"><summary>${collectedAlternativeLabels[ui.lang]}</summary><ul>${otherEditions}</ul></details>`
@@ -376,12 +399,23 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
         <span>${escapeHtml(book.title)}</span>
       </a>
       <span class="collected-book-range">${escapeHtml(content)}</span>
+      ${storyList(book, issues)}
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
       ${teamUpNote}${editionsList}
     </li>`;
   }
   const pending = result.missing.filter((issue) => !result.announced.includes(issue));
-  const bookList = collectedBookSegments(result.records, pending).map(bookRow).join("");
+  const gridRecords = result.records.map((book) => book.joint.length ? {
+    ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
+  } : book);
+  const bookList = collectedBookSegments(gridRecords, pending).map((segment) => {
+    const first = bookRow(segment);
+    const companions = [...segment.alternatives.values()].map((item) => {
+      const issues = item.issues.filter((issue) => item.book.joint.includes(issue));
+      return issues.length ? bookRow({ ...item, issues, alternatives: new Map() }) : "";
+    }).join("");
+    return first + companions;
+  }).join("");
   return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>

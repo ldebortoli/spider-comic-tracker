@@ -1637,6 +1637,15 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   font-weight: 650;
 }
 
+.collected-book-stories,
+.collected-book-alternatives .collected-book-stories {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .collected-book-alternatives {
   padding-top: 6px;
   border-top: 1px solid var(--border);

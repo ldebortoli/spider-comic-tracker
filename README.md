@@ -262,14 +262,15 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.11**)
+## Version actual y validacion (version **0.1.12**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
 de sus cabeceras. Los rangos, las tapas y los anuncios toman los cambios
 guardados por la revisión semanal existente. La grilla marca los tramos
-sin tomo grande completo con «Falta publicar». Los fragmentos se enlazan
-en esa misma ficha. Un tomo vuelve a aparecer al cubrir tramos separados.
+pendientes con «Falta publicar». Si varios tomos reúnen todas las historias
+de un número, el número cuenta una sola vez y cada ficha indica su parte.
+Un tomo vuelve a aparecer al cubrir tramos separados.
 La propia colección de Marvel Team-Up conserva sus rangos completos y
 los solapamientos se consultan en «También en».
 
