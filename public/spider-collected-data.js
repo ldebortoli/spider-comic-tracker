@@ -104,6 +104,14 @@ const collectedBooks = [
     partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "25-27", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
     storyParts: { "spider-man-unlimited-1": { 1: [1, 2], 2: [1] } }
   },
+  {
+    title: "Las historias jamás contadas de Spiderman",
+    line: "Marvel Héroes", date: "2018-04-26", pages: 816, isbn: "9788491673699",
+    source: paniniSpain + "marvel-h-roes-las-historias-jam-s-contadas-de-spiderman-sclmh086-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclmh086_0_1_xcsiznsbqfwo34eo.jpg",
+    issues: { "untold-tales-of-spider-man-1": "1-25", "untold-tales-of-spider-man-annual-1": "1996-1997", [amazingAnnual]: "1997" },
+    partial: { "amazing-spider-man-annual-2": "37" }
+  },
   ...[
     ["1-19", "1-sclam092", "1"],
     ["20-38", "2-sclam095", "2"],

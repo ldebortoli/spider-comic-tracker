@@ -1,6 +1,8 @@
 const gapSeries = {
   ...cloneSagaSeries,
   webAnnual: ["web-of-spider-man-annual-1", "Web of Spider-Man Annual"],
+  spectacularAnnual: ["spectacular-spider-man-annual-1", "The Spectacular Spider-Man Annual"],
+  untoldAnnual: ["untold-tales-of-spider-man-annual-1", "Untold Tales of Spider-Man Annual"],
   hobgoblin: ["spider-man-hobgoblin-lives-1", "Spider-Man: Hobgoblin Lives"],
   deadMan: ["spider-man-dead-man-s-hand-1", "Spider-Man: Dead Man's Hand"],
   venomAgenda: ["spider-man-the-venom-agenda-1", "Spider-Man: The Venom Agenda"],
@@ -26,7 +28,7 @@ const gapPhases = {
     {
       title: "Crisis of Conscience / The Savaging",
       order: [
-        ["web", 104, 106], ["spider", 38, 40], ["spectacular", 204, 206],
+        ["web", 104], ["spectacularAnnual", 13], ["web", 105, 106], ["spider", 38, 40], ["spectacular", 204, 206],
         ["amazing", 381, 382], ["unlimited", 3], ["amazing", 383, 385],
         ["web", 107, 108], ["spider", 41, 43], ["spectacular", 207, 208],
         ["unlimited", 4], ["amazing", 386, 388], ["web", 109, 111], ["spider", 44],
@@ -36,10 +38,10 @@ const gapPhases = {
     {
       title: "Pursuit / Live and Let Die",
       order: [
-        ["spider", 45], ["spectacular", 211], ["web", 112], ["amazing", 389], ["unlimited", 5],
+        ["spider", 45], ["spectacular", 211], ["web", 112], ["amazing", 389], ["amazingAnnual", 28], ["unlimited", 5],
         ["amazing", 390, 393], ["spectacular", 212, 213], ["spider", 46, 49],
-        ["web", 113, 116], ["webAnnual", 10], ["unlimited", 6],
-        ["spectacular", 214, 216], ["spider", 50]
+        ["web", 113], ["webAnnual", 10], ["web", 114, 116], ["unlimited", 6],
+        ["spectacular", 214, 216], ["spectacularAnnual", 14], ["spider", 50]
       ]
     }
   ],
@@ -62,9 +64,8 @@ const gapPhases = {
       title: "The Daily Bugle / Venom",
       order: [
         ["amazing", 425], ["spider", 82], ["sensational", 18], ["spectacular", 248],
-        ["amazingAnnual", 1997], ["spiderAnnual", 1997],
         ["teamUp2", 1], ["unlimited", 17],
-        ["amazing", 426], ["spider", 83], ["sensational", 19], ["spectacular", 249],
+        ["amazing", 426], ["spider", 83], ["sensational", 19], ["spectacular", 249], ["spiderAnnual", 1997],
         ["teamUp2", 2], ["amazing", 427], ["spider", 84], ["sensational", 20], ["spectacular", 250],
         ["teamUp2", 3], ["amazing", 428], ["spider", 85], ["sensational", 21], ["spectacular", 251],
         ["unlimited", 18], ["amazing", 429], ["spider", 86], ["sensational", 22], ["spectacular", 252],
@@ -80,7 +81,7 @@ const gapPhases = {
         ["sensational", 26], ["amazing", 433], ["spider", 90], ["spectacular", 256],
         ["sensational", 27], ["amazing", 434], ["spider", 91], ["spectacular", 257],
         ["sensational", 28], ["amazing", 435], ["spider", 92], ["spectacular", 258],
-        ["amazingAnnual", 1998], ["amazing", 436], ["unlimited", 20]
+        ["amazing", 436], ["unlimited", 20], ["amazingAnnual", 1998]
       ]
     },
     {
@@ -88,7 +89,7 @@ const gapPhases = {
       order: [
         ["sensational", 29, 30], ["spider", 93], ["spectacular", 259, 261],
         ["unlimited", 21], ["amazing", 437], ["spider", 94], ["sensational", 31],
-        ["amazing", 438, 439], ["spider", 95], ["elektraAnnual", 1998], ["unlimited", 22],
+        ["amazing", 438, 439], ["spider", 95], ["unlimited", 22], ["elektraAnnual", 1998],
         ["sensational", 32], ["amazing", 440], ["spider", 96], ["spectacular", 262], ["sensational", 33],
         ["amazing", 441], ["spider", 97], ["spectacular", 263], ["spider", 98]
       ]
@@ -100,25 +101,26 @@ const gapPhases = {
       order: [
         ["amazing2", 1], ["peter", 1], ["thor", 8], ["peter", 2], ["amazing2", 2],
         ["amazing2", 3], ["peter", 3], ["amazing2", 4], ["peter", 4], ["amazing2", 5], ["peter", 5],
-        ["amazing2", 6], ["peter", 6], ["amazingAnnual", 1999],
-        ["amazing2", 7], ["peter", 7], ["amazing2", 8], ["peter", 8], ["amazing2", 9], ["peter", 9]
+        ["amazing2", 6], ["peter", 6], ["amazing2", 7], ["amazingAnnual", 1999], ["peter", 7],
+        ["amazing2", 8], ["peter", 8], ["peterAnnual", 1999], ["amazing2", 9], ["peter", 9]
       ]
     },
     {
       title: "The Next Chapter / Shadrac",
       order: [
-        ["peterAnnual", 1999], ["amazing2", 10], ["peter", 10], ["amazing2", 11], ["peter", 11],
+        ["amazing2", 10], ["peter", 10], ["amazing2", 11], ["peter", 11],
         ["amazing2", 12], ["peter", 12], ["amazing2", 13], ["peter", 13], ["amazing2", 14], ["peter", 14],
-        ["amazing2", 15], ["peter", 15], ["amazing2", 16], ["peter", 16], ["amazing2", 17], ["peter", 17],
-        ["amazing2", 18], ["peter", 18], ["amazing2", 19], ["peter", 19], ["spiderWoman", 9],
-        ["amazingAnnual", 2000]
+        ["amazing2", 15], ["peter", 15], ["amazing2", 16], ["peter", 16],
+        ["amazing2", 17], ["peter", 17], ["amazingAnnual", 2000],
+        ["amazing2", 18], ["peter", 18], ["amazing2", 19], ["peter", 19], ["spiderWoman", 9]
       ]
     },
     {
       title: "Revenge of the Green Goblin / Mary Jane",
       order: [
-        ["amazing2", 20], ["peter", 20], ["amazing2", 21], ["peter", 21], ["peterAnnual", 2000],
-        ["amazing2", 22], ["peter", 22], ["amazing2", 23], ["peter", 23], ["amazing2", 24], ["peter", 24],
+        ["amazing2", 20], ["peter", 20], ["amazing2", 21], ["peter", 21],
+        ["amazing2", 22], ["peter", 22], ["amazing2", 23], ["peter", 23], ["peterAnnual", 2000],
+        ["amazing2", 24], ["peter", 24],
         ["goblinRevenge", 1, 3], ["amazing2", 25], ["peter", 25], ["amazing2", 26], ["peter", 26],
         ["mysterio", 1, 3], ["amazing2", 27], ["peter", 27], ["lifeline", 1, 3],
         ["amazing2", 28], ["peter", 28], ["amazing2", 29], ["peter", 29], ["amazingAnnual", 2001]
@@ -127,7 +129,8 @@ const gapPhases = {
   ],
   parallel: [{
     title: "Webspinners / Spider-Man Unlimited",
-    order: [["webspinners", 1, 18], ["unlimited2", 1, 4]]
+    order: [["webspinners", 1, 18], ["unlimited2", 1, 4],
+      ["untoldAnnual", 1996], ["untoldAnnual", 1997], ["amazingAnnual", 1997]]
   }]
 };
 
@@ -141,6 +144,9 @@ const gapSources = [
   ["Identity Crisis", "https://my.comics.org/story_arc/120/", "en"],
   ["The Gathering of Five / The Final Chapter", "https://www.comics.org/issue/2130910/", "en"],
   ["The Next Chapter", "https://www.comics.org/series/177526/", "en"],
+  ["Amazing Spider-Man Annual", "https://fichas.universomarvel.com/cronologias/spiderman.html", "es"],
+  ["Peter Parker: Spider-Man Annual 2000", "https://www.comics.org/issue/63107/", "en"],
+  ["Las historias jamás contadas de Spiderman", "https://www.youtube.com/watch?v=JaO3lQUhn8Y&t=130s", "es"],
   ["Revenge of the Green Goblin", "https://www.comics.org/issue/2384607/", "en"]
 ];
 
@@ -154,6 +160,12 @@ const gapEstimateTitles = {
   pt: "Volumes estimados até De Volta para Casa", fr: "Tomes estimés avant Retour au foyer",
   it: "Volumi stimati prima di Tornando a casa", de: "Geschätzte Bände bis zur Heimkehr",
   ru: "Предполагаемые тома до «Возвращения домой»", ja: "「帰郷」までの推定巻数と収録案", zh: "《归家》之前的合订本估算"
+};
+
+const gapPendingAnnualsLabels = {
+  es: "Anuales pendientes", en: "Annuals still to collect", pt: "Anuais pendentes",
+  fr: "Annuels à recueillir", it: "Annuali da raccogliere", de: "Fehlende Jahrbücher",
+  ru: "Ещё не собранные ежегодники", ja: "未収録の年刊号", zh: "待收录年刊"
 };
 
 // One proposed book title per volume in reading order.
