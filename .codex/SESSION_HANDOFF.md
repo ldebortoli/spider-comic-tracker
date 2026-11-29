@@ -1,3 +1,9 @@
+# Anuales en el itinerario hasta Vuelta a casa v0.1.14 - 2026-11-29
+
+- El plan al pie conserva los 16 tomos y registra 11 anuales pendientes dentro de los 409 números por recopilar. Los anuales aparecen con los números regulares y su posición en el orden de lectura. Los de Untold Tales 1996 y 1997 y Amazing 1997 se verificaron en el índice impreso de Las historias jamás contadas y se acreditan como cubiertos en el tomo 16. D-031.
+- 123 pruebas JavaScript, 30 fuentes al 100% de líneas, ramas y funciones. Edge verificó seis posiciones de lectura, la portada de Untold Tales decodificada, foco y teclado, búsqueda, nueve idiomas, 320–1440 px y texto al 200%. Recibos privados en `data/collected-014-full.log` y `data/collected-browser-014/`.
+- API habitual en 8787 con Node 12704 y bot 14368. W48 y la próxima trimestral verificados antes y después del reinicio, cinco operaciones inactivas. USER_QUEUE sin pedidos pendientes.
+
 # Anuales y estimación al pie v0.1.13 - 2026-11-29
 
 - Tomos grandes muestra los anuales por familia con contador separado y filtro propio. Team-Up Marvel Gold cubre #1–64 al corte, tiene #65–90 anunciado y propone #91–115 para el tomo 5. #96 y #101 se enlazan como otras reediciones, #100 como material parcial. La Edición definitiva de Stern/Romita Jr. se usa en #224–251 y Annual #16–17. Marvel Héroes tiene prioridad para #329–350 y otros solapamientos. D-030.

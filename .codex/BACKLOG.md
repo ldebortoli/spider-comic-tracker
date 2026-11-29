@@ -11,6 +11,7 @@ No hay tareas en curso.
 
 # DONE
 
+- [2026-11-29] Tomos grandes v0.1.14. Once anuales pendientes intercalados en los 16 tomos propuestos hasta Vuelta a casa. El índice de Panini confirma dos Untold Tales y Amazing 1997, que se enlazan como cubiertos dentro de la lectura paralela. D-031.
 - [2026-11-29] Tomos grandes v0.1.13. Anuales por familia y filtro propio. Marvel Team-Up 5 propuesto para #91–115, con reediciones sueltas de referencia. Edición definitiva de Stern/Romita, prioridad Marvel Héroes en solapamientos y 16 tomos con nombre y desglose al pie hasta Vuelta a casa. D-030.
 - [2026-11-29] Tomos grandes v0.1.12. Los índices USA y de las ediciones Panini completan Unlimited vol. 1 #1–2 entre Matanza Máxima y Triunfo y tragedia. Dos tapas y desglose por historia, 2/22 cubiertos y #3–22 pendientes. D-029.
 - [2026-11-29] Tomos grandes v0.1.11. El filtro De Web a Straczynski abarca 16 tomos propuestos, con fichas de faltantes, orden de lectura y enlaces a los números ya cubiertos. Mantiene el catálogo de las otras series y sus estimaciones admitidas. Se unificó Team-Up 4 en #65–90 y se auditaron #96, #100, #101 y Unlimited vol. 1 #1–2. Gate completo local y navegador habitual verificados. D-028.

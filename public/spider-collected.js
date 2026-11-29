@@ -294,6 +294,8 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   let remainingVolumes = 0;
   let volumeNumber = 0;
   let missingIssues = 0;
+  let missingAnnuals = 0;
+  const readingRanges = (numbers) => formatCollectedRanges(numbers).replace(/#(?=(?:19|20)\d{2}\b)/g, "");
   const sections = Object.entries(phases).map(([phase, volumes]) => {
     const cards = volumes.map((volume, index) => {
       const bySeries = new Map();
@@ -314,7 +316,8 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
         missing += result.missing.length;
         announced += result.announced.length;
         const pending = result.missing.filter((issue) => !result.announced.includes(issue));
-        return pending.length ? `<li><strong lang="en">${name}</strong> ${formatCollectedRanges(pending)}</li>` : "";
+        if (name.endsWith(" Annual")) missingAnnuals += pending.length;
+        return pending.length ? `<li><strong lang="en">${name}</strong> ${readingRanges(pending)}</li>` : "";
       }).join("");
       const order = chapters.map(({ key, issues }) => {
         const result = coverage.get(key);
@@ -323,9 +326,9 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
           if (!overlap.length) return "";
           const link = `<a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`;
           const state = book.announced ? collectedCopy[lang].announced : collectedCopy[lang].covered;
-          return `<small class="collected-order-source">${state} ${formatCollectedRanges(overlap)} (${link})</small>`;
+          return `<small class="collected-order-source">${state} ${readingRanges(overlap)} (${link})</small>`;
         }).join("");
-        return `<li><span lang="en">${gapSeries[key][1]}</span> ${formatCollectedRanges(issues)}${references}</li>`;
+        return `<li><span lang="en">${gapSeries[key][1]}</span> ${readingRanges(issues)}${references}</li>`;
       }).join("");
       const number = ++volumeNumber;
       const volumeId = `${phase}-${index + 1}`;
@@ -354,7 +357,7 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
     <ul class="collected-method-sources">${gapBoundary.map(sourceLink).join("")}</ul></div>`;
   panel.innerHTML = `<h3 id="${panel.getAttribute("aria-labelledby")}">${cloneOnly ? cloneTitle : gapEstimateTitles[lang]}</h3>
     <p>${cloneOnly ? cloneDescription : description}</p>
-    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong>${cloneOnly ? "" : ` · ${missingIssues} ${totalLabel} ${missingLabel}`}</p>${sections}${start}
+    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong>${cloneOnly ? "" : ` · ${missingIssues} ${totalLabel} ${missingLabel} · ${gapPendingAnnualsLabels[lang]} <strong>${missingAnnuals}</strong>`}</p>${sections}${start}
     <details class="collected-method">
       <summary>${sourcesLabel}</summary><ul class="collected-method-sources">${sources}</ul>
     </details>`;

@@ -338,8 +338,61 @@ test("all nine locales have the same keys and language changes preserve expanded
     assert.equal(run(`gapGuideLabels.${lang}.length === gapGuideLabels.es.length && gapGuideLabels.${lang}.every(Boolean)`), true);
     assert.equal(run(`gapVolumeNames.${lang}.split("|").length === 16 && gapVolumeNames.${lang}.split("|").every(Boolean)`), true);
     assert.ok(run(`annualFilterLabels.${lang} && gapEstimateTitles.${lang}`));
+    assert.ok(run(`gapPendingAnnualsLabels.${lang}`));
     assert.equal(run(`collectedAvailabilityLabels.${lang}.length === collectedAvailabilityLabels.es.length && collectedAvailabilityLabels.${lang}.every(Boolean)`), true);
   }
+});
+
+test("the reading bridge interleaves the eleven pending annuals and credits verified collected stories", (t) => {
+  const { document, run } = loadSection(t);
+  const guide = document.querySelector("#collected-gap-guide");
+  const card = (number) => guide.querySelector(`[data-volume="${number}"]`);
+  const annuals = (number) => [...card(number).querySelectorAll(".collected-clone-lists ul li")]
+    .map((item) => item.textContent).filter((text) => text.includes(" Annual "));
+  assert.deepEqual([2, 8, 10, 11, 12, 13, 14, 15, 16].map(annuals), [
+    ["Web of Spider-Man Annual #10"],
+    ["The Amazing Spider-Man Annual 1996", "The Sensational Spider-Man Annual 1996"],
+    ["Spider-Man Annual 1997"],
+    ["The Amazing Spider-Man Annual 1998"],
+    ["Peter Parker: Spider-Man / Elektra Annual 1998"],
+    ["The Amazing Spider-Man Annual 1999", "Peter Parker: Spider-Man Annual 1999"],
+    ["The Amazing Spider-Man Annual 2000"],
+    ["Peter Parker: Spider-Man Annual 2000", "The Amazing Spider-Man Annual 2001"],
+    []
+  ]);
+  assert.match(guide.querySelector("p.muted").textContent, /Anuales pendientes 11/);
+  const chapters = (number) => [...card(number).querySelectorAll("ol > li")].map((item) =>
+    [item.firstElementChild.textContent, item.childNodes[1].textContent.trim()].join(" "));
+  const around = (number, annual) => {
+    const order = chapters(number);
+    const index = order.indexOf(annual);
+    return order.slice(index - 1, index + 2);
+  };
+  assert.deepEqual(around(2, "Web of Spider-Man Annual #10"),
+    ["Web of Spider-Man #113", "Web of Spider-Man Annual #10", "Web of Spider-Man #114–116"]);
+  assert.deepEqual(around(8, "The Amazing Spider-Man Annual 1996"),
+    ["Spider-Man #73", "The Amazing Spider-Man Annual 1996", "Spider-Man #74"]);
+  assert.deepEqual(around(13, "The Amazing Spider-Man Annual 1999"),
+    ["The Amazing Spider-Man (1999) #7", "The Amazing Spider-Man Annual 1999", "Peter Parker: Spider-Man (1999) #7"]);
+  assert.deepEqual(around(13, "Peter Parker: Spider-Man Annual 1999"),
+    ["Peter Parker: Spider-Man (1999) #8", "Peter Parker: Spider-Man Annual 1999", "The Amazing Spider-Man (1999) #9"]);
+  assert.deepEqual(around(14, "The Amazing Spider-Man Annual 2000"),
+    ["Peter Parker: Spider-Man (1999) #17", "The Amazing Spider-Man Annual 2000", "The Amazing Spider-Man (1999) #18"]);
+  assert.deepEqual(around(15, "Peter Parker: Spider-Man Annual 2000"),
+    ["Peter Parker: Spider-Man (1999) #23", "Peter Parker: Spider-Man Annual 2000", "The Amazing Spider-Man (1999) #24"]);
+  assert.deepEqual(chapters(15).slice(-3),
+    ["The Amazing Spider-Man (1999) #29", "Peter Parker: Spider-Man (1999) #29", "The Amazing Spider-Man Annual 2001"]);
+  assert.deepEqual(chapters(16).slice(-3),
+    ["Untold Tales of Spider-Man Annual 1996", "Untold Tales of Spider-Man Annual 1997", "The Amazing Spider-Man Annual 1997"]);
+  assert.equal(card(16).querySelectorAll('ol a[href*="sclmh086"]').length, 3);
+  assert.match(card(2).querySelector("ol").textContent, /Annual #28Cubiertos #28/);
+  run(`renderReadingPlan(document.getElementById("collected-gap-guide"), [...collectedBooks, {
+    title: "Added on the next weekly review", source: "https://www.panini.es/example",
+    issues: { "peter-parker-spider-man-annual-1": "2000" }
+  }], collectedAsOf, "es", "gap")`);
+  assert.match(guide.querySelector("p.muted").textContent, /Anuales pendientes 10/);
+  assert.ok(!annuals(15).includes("Peter Parker: Spider-Man Annual 2000"));
+  assert.ok(chapters(15).includes("Peter Parker: Spider-Man Annual 2000"));
 });
 
 test("live data refreshes coverage without losing open ranges or working offline", async (t) => {

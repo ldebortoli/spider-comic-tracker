@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.13**)
+## Version actual y validacion (version **0.1.14**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -283,8 +283,11 @@ USA y orden de lectura desde Web #104 hasta Amazing vol. 2 #29. Enlaza la edici�
 empieza en el #30. Reutiliza los seis tomos del filtro **Saga del Clon**
 e incluye el tramo anterior, el posterior y el relanzamiento de 1999.
 La ficha de cada tomo distingue los números que faltan de las ediciones que
-ya permiten seguir la lectura. La colección principal de Amazing y los
-tramos que abarcan 2014–2015 se consultan fuera de la proyección general
+ya permiten seguir la lectura.
+Los anuales del tramo aparecen intercalados con los números regulares y
+los ya recopilados se enlazan dentro del orden de lectura.
+La colección principal de Amazing y los tramos que abarcan 2014–2015 se
+consultan fuera de la proyección general
 posterior a 2001. El índice está en `public/spider-reading-gap.js`.
 
 El inventario inicial y las correspondencias verificadas están en
