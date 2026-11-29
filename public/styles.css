@@ -1383,6 +1383,24 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   margin: 0 0 8px;
 }
 
+.collected-clone-lists h5 {
+  margin: 0 0 8px;
+  font-size: 1em;
+}
+
+.collected-reading-phase + .collected-reading-phase {
+  margin-top: 22px;
+}
+
+.collected-reading-phase > h4 {
+  margin: 0 0 8px;
+}
+
+.collected-order-source {
+  display: block;
+  color: var(--muted);
+}
+
 .collected-clone-lists :is(ul, ol) {
   margin: 0;
   padding-inline-start: 1.6em;
@@ -1486,7 +1504,8 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 
 .collected-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   font-variant-numeric: tabular-nums;
@@ -1622,6 +1641,24 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   padding-top: 6px;
   border-top: 1px solid var(--border);
   font-size: 0.86em;
+}
+
+.collected-book-alternatives > summary {
+  cursor: pointer;
+  color: var(--collected-accent);
+  min-height: 44px;
+  align-content: center;
+}
+
+.collected-cover-missing {
+  border: 1px dashed var(--border);
+  color: var(--collected-pending);
+  font-size: 2.5rem;
+  font-weight: 750;
+}
+
+.collected-book-missing > strong {
+  color: var(--collected-pending);
 }
 
 .collected-book-alternatives ul {

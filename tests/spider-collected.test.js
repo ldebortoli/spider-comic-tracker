@@ -19,7 +19,7 @@ function loadSection(t, storedLanguage, { request, visible = false } = {}) {
   const run = (source) => vm.runInContext(source, context);
   const appSource = fs.readFileSync(require.resolve("../public/app"), "utf8");
   run(appSource.slice(appSource.indexOf("function escapeHtml"), appSource.indexOf("function createLazyEnemyPicker")));
-  for (const source of ["spider-collected-data", "spider-clone-saga", "spider-collected"]) {
+  for (const source of ["spider-collected-data", "spider-clone-saga", "spider-reading-gap", "spider-collected"]) {
     const filename = require.resolve(`../public/${source}`);
     vm.runInContext(fs.readFileSync(filename, "utf8"), context, { filename });
   }
@@ -54,12 +54,34 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   assert.match(rosa.querySelector("img").src, /panini\.es\/media\/catalog/);
   assert.deepEqual(metrics("web"), ["104/129", "25", "1–2"]);
   assert.match(row("web").querySelector(".collected-ranges").textContent, /#1–103, #112[\s\S]+#104–111, #113–129/);
-  assert.deepEqual(metrics("amazing"), ["393/441", "48", "2–3"]);
+  assert.deepEqual(metrics("amazing"), ["393/441", "48"]);
   assert.match(row("amazing").querySelector(".collected-ranges").textContent, /Solo fragmentos\s*#400/);
-  assert.deepEqual(metrics("spectacular"), ["204/263", "59", "3–4"]);
-  assert.deepEqual(metrics("team"), ["68/150", "82", "3–4"]);
+  assert.deepEqual(metrics("spectacular"), ["204/263", "59"]);
+  assert.deepEqual(metrics("team"), ["69/150", "81", "3–4"]);
   assert.match(row("team").querySelector(".collected-ranges").textContent, /Ya anunciados\s*#65–68, #71–88, #90/);
-  assert.deepEqual(metrics("spider"), ["29/98", "69", "3–4"]);
+  assert.deepEqual(metrics("spider"), ["29/98", "69"]);
+  const teamCards = [...row("team").querySelectorAll(".collected-book")];
+  const team4 = teamCards.find((card) => card.querySelector(".collected-book-link")?.lastElementChild.textContent === "Marvel Team-Up 4");
+  assert.deepEqual(teamCards.slice(0, 4).map(shortCard), [
+    ["Marvel Team-Up 1", "#1–22"], ["Marvel Team-Up 2", "#23–40"],
+    ["Marvel Team-Up 3", "#41–64"], ["Marvel Team-Up 4", "#65–90"]
+  ]);
+  assert.match(team4.textContent, /#65–90 \+ Marvel Team-Up Annual #2 \+ Marvel Treasury Edition #25/);
+  assert.match(team4.querySelector(".collected-book-alternatives").textContent, /#69–70, #89 · La Imposible Patrulla-X 1/);
+  assert.equal(team4.querySelector(".collected-book-alternatives").open, false);
+  const pendingRanges = (id) => [...row(id).querySelectorAll(".collected-book-missing .collected-book-range")].map(el => el.textContent);
+  assert.deepEqual(pendingRanges("web"), ["#104–111", "#113–129"]);
+  assert.deepEqual(pendingRanges("team"), ["#91–95", "#97–99", "#100", "#102–150"]);
+  const loose = teamCards.find((card) => card.querySelector(".collected-book-range").textContent === "#96");
+  assert.match(loose.textContent, /Howard el Pato[\s\S]*Publicado en otro tomo/);
+  for (const card of row("team").querySelectorAll(".collected-book-missing")) {
+    assert.match(card.textContent, /\?[\s\S]*Falta publicar/);
+    assert.equal(card.querySelector(".collected-cover").getAttribute("aria-hidden"), "true");
+  }
+  const unlimited = row("spider-man-unlimited-1");
+  assert.match(unlimited.querySelector(".collected-ranges").textContent, /Solo fragmentos\s*#1–2/);
+  assert.match(unlimited.querySelector(".collected-book-alternatives").textContent, /Matanza Máxima[\s\S]*Triunfo y tragedia/);
+  assert.deepEqual(pendingRanges("spider-man-unlimited-1"), ["#1–2", "#3–22"]);
   assert.equal(run("collectedRuns.find(run => run.id === 'web').total"), 129);
   for (const link of document.querySelectorAll(".collected-book a")) {
     assert.match(link.href, /^https:\/\//);
@@ -93,6 +115,13 @@ test("coverage estimates handle the publication day, complete runs and an empty 
   assert.equal(run(`renderCollectedRun({id:'web', title:'Example', years:'2026', total:2},
     summarizeCollectedRun({id:'web', total:2}, [collectedBooks[0]], collectedAsOf), collectedCopy.es, () => '', true)
     .includes('collected-featured')`), false);
+  assert.match(run(`renderCollectedRun({id:'empty', title:'Empty', years:'2010', numbers:[], total:0},
+    summarizeCollectedRun({id:'empty', numbers:[], total:0}, [], collectedAsOf), collectedCopy.es, () => '', false)`),
+  /Sin tomos verificados/);
+  assert.match(run(`renderCollectedRun({id:'archive', title:'Archive', years:'2010', numbers:[1], total:1},
+    summarizeCollectedRun({id:'archive', numbers:[1]}, [{title:'Fragment outside imported US catalog',
+      source:'https://www.panini.es/test', issues:{}, partial:{archive:'2'}}], collectedAsOf),
+    collectedCopy.es, () => '', false)`), /Solo fragmentos \(#2\)/);
 });
 
 test("ordered cover segments retain overlaps, split around gaps and respect issue zero", (t) => {
@@ -102,17 +131,17 @@ test("ordered cover segments retain overlaps, split around gaps and respect issu
     { title: 'announced', issues: [2,3,7], partial: [9,10], announced: true },
     { title: 'main', issues: [8,4,1,0,1], partial: [1,5,6], announced: false },
     { title: 'other', issues: [4,5], partial: [2,4], announced: false }
-  ]).map(({ book, partial, issues, alternatives }) => [book.title, partial, issues,
+  ], [6,9,10,11,12]).map(({ book, partial, issues, alternatives }) => [book?.title ?? null, partial, issues,
     [...alternatives.values()].map(item => [item.book.title, item.partial, item.issues])]))`));
   assert.deepEqual(segments, [
     ["main", false, [0, 1], []],
     ["announced", false, [2, 3], [["excerpt", true, [2, 3]], ["other", true, [2]]]],
     ["other", false, [4, 5], [["main", false, [4]], ["excerpt", true, [4]], ["main", true, [5]]]],
-    ["main", true, [6], []],
+    [null, false, [6], [["main", true, [6]]]],
     ["announced", false, [7], []],
     ["main", false, [8], []],
-    ["excerpt", true, [9], [["announced", true, [9]]]],
-    ["announced", true, [10], []]
+    [null, false, [9, 10], [["excerpt", true, [9]], ["announced", true, [9, 10]]]],
+    [null, false, [11, 12], []]
   ]);
 });
 
@@ -163,6 +192,56 @@ test("the Clone Saga proposal includes the full main sequence and interleaves al
   assert.equal(volumes()[5].open, true);
 });
 
+test("the gap proposal includes every main issue through #29 of the relaunch and distinguishes sourced reading from missing issues", (t) => {
+  const { document, run, fire } = loadSection(t);
+  const filter = document.querySelector("#collected-filter");
+  const guide = document.querySelector("#collected-clone-guide");
+  filter.value = "gap";
+  fire(filter, "change");
+  assert.equal(document.querySelector("#collected-series").hidden, true);
+  assert.equal(guide.hidden, false);
+  assert.equal(guide.querySelectorAll(".collected-clone-volume").length, 16);
+  const card = (id) => guide.querySelector(`[data-reading-volume="${id}"]`);
+  assert.equal(card("before-1").open, true);
+  assert.match(card("before-1").querySelector(".collected-clone-lists ul").textContent, /Web of Spider-Man #104–111/);
+  assert.doesNotMatch(card("before-1").querySelector(".collected-clone-lists ul").textContent, /The Amazing Spider-Man/);
+  const chapters = (id) => [...card(id).querySelectorAll("ol > li")].map((el) => [el.firstElementChild.textContent, el.childNodes[1].textContent.trim()]);
+  assert.deepEqual(chapters("before-2").slice(0,4), [
+    ["Spider-Man", "#45"], ["The Spectacular Spider-Man", "#211"],
+    ["Web of Spider-Man", "#112"], ["The Amazing Spider-Man", "#389"]
+  ]);
+  assert.match(card("before-2").querySelector("ol").textContent, /Web of Spider-Man #112Cubiertos #112 \(El Asombroso Spiderman 8: Triunfo y tragedia\)/);
+  assert.match(card("before-2").querySelector(".collected-clone-lists ul").textContent, /Web of Spider-Man #113–116/);
+  assert.deepEqual(chapters("after-4").slice(-4).map((entry) => entry[1]), ["#441", "#97", "#263", "#98"]);
+  assert.match(guide.textContent, /The Amazing Spider-Man \(1999\) #30 \(471\)[\s\S]*Vuelta a casa/);
+  const inventory = JSON.parse(run(`JSON.stringify(Object.values(gapPhases).flat(1).flatMap(volume =>
+    volume.order.flatMap(([series, first, last = first]) => Array.from({ length: last - first + 1 }, (_, i) => [series, first + i]))))`));
+  assert.equal(new Set(inventory.map(entry => entry.join())).size, inventory.length);
+  for (const [series, first, last] of [["web", 104, 129], ["amazing", 381, 441], ["spider", 38, 98],
+    ["spectacular", 204, 263], ["sensational", 0, 33], ["unlimited", 3, 22], ["teamUp", 1, 7],
+    ["amazing2", 1, 29], ["peter", 1, 29], ["teamUp2", 1, 7], ["webspinners", 1, 18], ["unlimited2", 1, 4]]) {
+    assert.deepEqual(inventory.filter(([key]) => key === series).map(([, number]) => number).sort((a, b) => a - b),
+      Array.from({ length: last - first + 1 }, (_, index) => first + index), series);
+  }
+  filter.value = "clone";
+  fire(filter, "change");
+  assert.equal(card("clone-4").open, true);
+  filter.value = "gap";
+  fire(filter, "change");
+  assert.equal(card("before-1").open, true);
+  assert.deepEqual(JSON.parse(run(`JSON.stringify([
+    {id:"amazing-2",years:"1999–2023"}, {id:"amazing-5",years:"2018–2022"},
+    {id:"web-of-spider-man-2",years:"2009–2010"}, {id:"marvel-team-up-4",years:"2019"},
+    {id:"other-1",years:"2014–2015"}, {id:"other-2",years:"2011–2014"}, {id:"other-3",years:"2016"}
+  ].map(showsSeriesEstimate))`)), [false, false, true, true, false, false, true]);
+  run(`renderReadingPlan(document.getElementById("collected-clone-guide"), gapPhases.before[0].order.map(([key, first, last = first]) => ({
+    title: "Published example", source: "https://www.panini.es/example", issues: { [gapSeries[key][0]]: first + "-" + last }
+  })), collectedAsOf, "es", "gap")`);
+  assert.match(card("before-1").querySelector("summary").textContent, /Ruta ya cubierta o anunciada/);
+  assert.match(card("before-1").querySelector(".collected-clone-lists p").textContent, /Ruta ya cubierta o anunciada/);
+  assert.match(guide.textContent, /Bloques con números por publicar: 15/);
+});
+
 test("all nine locales have the same keys and language changes preserve expanded series", (t) => {
   const { document, select, localStorage, run, change } = loadSection(t, "fr");
   const langs = ["es", "en", "pt", "fr", "it", "de", "ru", "ja", "zh"];
@@ -187,6 +266,8 @@ test("all nine locales have the same keys and language changes preserve expanded
     assert.ok(run(`cloneSagaTitles.${lang}`));
     assert.equal(run(`cloneGuideLabels.${lang}.length === cloneGuideLabels.es.length && cloneGuideLabels.${lang}.every(Boolean)`), true);
     assert.ok(run(`collectedAlternativeLabels.${lang}`));
+    assert.equal(run(`gapGuideLabels.${lang}.length === gapGuideLabels.es.length && gapGuideLabels.${lang}.every(Boolean)`), true);
+    assert.equal(run(`collectedAvailabilityLabels.${lang}.length === collectedAvailabilityLabels.es.length && collectedAvailabilityLabels.${lang}.every(Boolean)`), true);
   }
 });
 
@@ -220,8 +301,12 @@ test("live data refreshes coverage without losing open ranges or working offline
   };
   const precedents = [{ title: "Matanza de prueba", size: 25, source: "https://www.panini.es/shp_esp_es/synthetic.html" }];
   const plans = [
-    { members: ["web", "other"], estimate: [1, 2], years: ["1995"], issues: { web: [104], other: [1, 2] }, size: 3, precedents },
-    { members: ["web", "scarlet"], estimate: [1, 1], years: ["1995"], issues: { web: [112], scarlet: [1, 2] }, size: 3, precedents }
+    { members: ["web", "other"], estimate: [1, 2], years: ["2009"], issues: { web: [104], other: [1, 2] }, size: 3, precedents },
+    { members: ["web", "scarlet"], estimate: [1, 1], years: ["2008"], issues: { web: [112], scarlet: [1, 2] }, size: 3, precedents },
+    { members: ["web", "other"], estimate: [9, 9], years: ["1995", "2010"], issues: {}, size: 0, precedents },
+    { members: ["web", "other"], estimate: [9, 9], years: ["2014"], issues: {}, size: 0, precedents },
+    { members: ["web", "other"], estimate: [9, 9], years: ["2015"], issues: {}, size: 0, precedents },
+    { members: ["web", "amazing-3"], estimate: [9, 9], years: ["2017"], issues: {}, size: 0, precedents }
   ];
   payload = { asOf: "2026-12-06", groups, runs, plans, books: [discovered, {
     ...discovered, date: "2026-11-26", title: "Previous release", issues: { web: "103,112" }, cover: "javascript:alert(1)"
@@ -300,6 +385,7 @@ test("live data refreshes coverage without losing open ranges or working offline
   payload = { ...payload, asOf: "2026-12-08" };
   await reload();
   assert.match(coverage(), /18 sin tomo completo verificado · 0 anunciados$/);
+  assert.match(panel.querySelector('[data-volume="4"] ol').textContent, /Cubiertos #1 \(Clone Saga fixture\)/);
   filter.value = "all";
   h.fire(filter, "change");
   h.fire(panel.querySelector("#collected-more"), "click");

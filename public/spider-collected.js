@@ -6,7 +6,7 @@ const collectedCopy = {
     partial: "Solo fragmentos", announced: "Ya anunciados", books: "Qué tomo trae cada número", pages: "págs.",
     method: "Qué se cuenta y cómo se estima", guide: "Guías de lectura Marvel (Panini)", plan: "Plan editorial 2026 (Panini)",
     scope: "Cada número USA entero cuenta una vez por volumen, según el catálogo disponible. Los anuales y especiales con cabecera propia aparecen por separado. Se incluyen tomos Panini de tapa dura desde 400 páginas y desde 240 si la editorial los identifica como integral, Omnibus o colección completa. Los fragmentos quedan fuera del total.",
-    calculation: "La estimación usa entre 18 y 26 números USA por tomo y descuenta los números ya anunciados. Los tomos pueden mezclar varias series, así que las estimaciones no se suman."
+    calculation: "«Falta publicar» indica que aún no hay un tomo grande verificado con ese número completo. Los tomos de 1993–2001 se estiman por arcos en «De Web a Straczynski». Las proyecciones de otras etapas se consultan por separado."
   },
   en: {
     tab: "Oversized collections", title: "Spider-Man oversized collections", language: "Section language",
@@ -15,7 +15,7 @@ const collectedCopy = {
     partial: "Excerpts only", announced: "Announced", books: "Which book collects each issue", pages: "pp.",
     method: "What counts and how we estimate", guide: "Marvel reading guides (Panini)", plan: "2026 publishing plan (Panini)",
     scope: "Each complete US issue counts once per volume in the available catalog. Annuals and specials with their own titles appear separately. Panini hardcovers start at 400 pages, or 240 when the publisher calls them an integral, omnibus or complete collection. Excerpts stay outside the totals.",
-    calculation: "The estimate uses 18 to 26 US issues per book and deducts issues already announced. Books can collect several runs, so the estimates cannot be added together."
+    calculation: "“Awaiting publication” means no verified oversized book collects that issue in full. The 1993–2001 proposal groups story arcs under “From Web to Straczynski”. Other periods have separate estimates."
   },
   pt: {
     tab: "Volumes grandes", title: "Volumes grandes do Homem-Aranha", language: "Idioma desta seção",
@@ -24,7 +24,7 @@ const collectedCopy = {
     partial: "Apenas trechos", announced: "Já anunciados", books: "Qual volume traz cada edição", pages: "págs.",
     method: "O que conta e como estimamos", guide: "Guias de leitura Marvel (Panini)", plan: "Plano editorial de 2026 (Panini)",
     scope: "Cada edição completa dos EUA conta uma vez por volume no catálogo disponível. Anuais e especiais com título próprio aparecem à parte. Contam as edições Panini em capa dura a partir de 400 páginas, ou de 240 para integrais, omnibus e coleções completas. Trechos ficam fora dos totais.",
-    calculation: "A estimativa considera de 18 a 26 edições dos EUA por volume e desconta as já anunciadas. Um volume pode reunir várias séries, por isso as estimativas não devem ser somadas."
+    calculation: "“Falta publicar” indica que ainda não há um volume grande verificado com a edição completa. A proposta de 1993–2001 reúne arcos em “De Web a Straczynski”. As estimativas de outras fases aparecem separadamente."
   },
   fr: {
     tab: "Intégrales", title: "Les intégrales Spider-Man", language: "Langue de la rubrique",
@@ -33,7 +33,7 @@ const collectedCopy = {
     partial: "Extraits uniquement", announced: "Déjà annoncés", books: "Les numéros dans chaque tome", pages: "p.",
     method: "Périmètre et mode de calcul", guide: "Guides de lecture Marvel (Panini)", plan: "Programme éditorial 2026 (Panini)",
     scope: "Chaque numéro américain complet compte une fois par volume du catalogue disponible. Les annuels et hors-séries ayant leur propre titre apparaissent à part. Le seuil est de 400 pages pour les éditions cartonnées Panini et de 240 pour les intégrales, omnibus et collections complètes. Les extraits sont exclus.",
-    calculation: "L’estimation prévoit 18 à 26 numéros américains par tome et déduit les numéros annoncés. Un tome peut réunir plusieurs séries, les estimations ne s’additionnent donc pas."
+    calculation: "« À publier » indique qu’aucun grand tome vérifié ne contient le numéro entier. La proposition de 1993–2001 regroupe les récits dans « De Web à Straczynski ». Les autres périodes ont des estimations séparées."
   },
   it: {
     tab: "Volumi integrali", title: "I volumi integrali di Spider-Man", language: "Lingua della sezione",
@@ -42,7 +42,7 @@ const collectedCopy = {
     partial: "Solo estratti", announced: "Già annunciati", books: "In quale volume si trova ogni numero", pages: "pp.",
     method: "Criteri di conteggio e stima", guide: "Guide di lettura Marvel (Panini)", plan: "Piano editoriale 2026 (Panini)",
     scope: "Ogni numero USA integrale conta una volta per volume nel catalogo disponibile. Annual e speciali con testata propria sono indicati a parte. Rientrano le edizioni Panini in cartonato da 400 pagine, o da 240 per integrali, omnibus e raccolte complete. Gli estratti sono esclusi.",
-    calculation: "La stima si basa su 18–26 numeri USA per volume e sottrae quelli già annunciati. Un volume può raccogliere più serie, quindi le stime non vanno sommate."
+    calculation: "«Da pubblicare» indica che nessun volume grande verificato contiene il numero completo. La proposta 1993–2001 raggruppa gli archi in «Da Web a Straczynski». Le stime degli altri periodi sono separate."
   },
   de: {
     tab: "Sammelbände", title: "Spider-Man im Sammelband", language: "Sprache dieses Bereichs",
@@ -51,7 +51,7 @@ const collectedCopy = {
     partial: "Nur Auszüge", announced: "Bereits angekündigt", books: "Welche Ausgabe in welchem Band steht", pages: "S.",
     method: "Zählweise und Schätzung", guide: "Marvel-Leseführer (Panini)", plan: "Verlagsprogramm 2026 (Panini)",
     scope: "Jede vollständige US-Ausgabe zählt einmal pro Band im verfügbaren Katalog. Jahrbücher und Specials mit eigenem Titel erscheinen separat. Panini-Hardcover zählen ab 400 Seiten, Integralausgaben, Omnibusse und Gesamtausgaben ab 240. Auszüge bleiben außen vor.",
-    calculation: "Die Schätzung rechnet mit 18 bis 26 US-Ausgaben pro Band und zieht bereits angekündigte Ausgaben ab. Da ein Band mehrere Reihen enthalten kann, lassen sich die Schätzwerte nicht addieren."
+    calculation: "„Noch zu veröffentlichen“ bedeutet, dass kein bestätigter Sammelband die vollständige Ausgabe enthält. Der Vorschlag für 1993–2001 bündelt Handlungsbögen unter „Von Web bis Straczynski“. Andere Zeiträume werden getrennt geschätzt."
   },
   ru: {
     tab: "Большие сборники", title: "Большие сборники о Человеке-пауке", language: "Язык раздела",
@@ -60,7 +60,7 @@ const collectedCopy = {
     partial: "Только фрагменты", announced: "Уже анонсированы", books: "В каких томах искать выпуски", pages: "стр.",
     method: "Как считаются выпуски и тома", guide: "Путеводители по комиксам Marvel (Panini)", plan: "Издательский план на 2026 год (Panini)",
     scope: "Каждый полный американский выпуск в доступном каталоге учитывается один раз в рамках своего тома. Ежегодники и спецвыпуски с собственными названиями показаны отдельно. Учитываются сборники Panini в твёрдом переплёте от 400 страниц и полные издания, интегралы и омнибусы от 240 страниц. Фрагменты не учитываются.",
-    calculation: "Оценка исходит из 18–26 американских выпусков на том и исключает уже анонсированные выпуски. В один том могут войти разные серии, поэтому оценки нельзя складывать."
+    calculation: "«Ожидает публикации» означает, что полный выпуск пока не найден в проверенном большом сборнике. В разделе «От Web до Стражински» выпуски 1993–2001 годов сгруппированы по сюжетам. Другие периоды оцениваются отдельно."
   },
   ja: {
     tab: "大型総集編", title: "スパイダーマンの大型総集編", language: "このセクションの言語",
@@ -69,7 +69,7 @@ const collectedCopy = {
     partial: "一部のみ収録", announced: "刊行予定", books: "各巻の収録号", pages: "ページ",
     method: "集計対象と巻数の推定方法", guide: "マーベル作品の読書ガイド（Panini）", plan: "2026年の刊行計画（Panini）",
     scope: "取得済みの米国版カタログをもとに、全編収録の号をシリーズの巻ごとに1回だけ数えます。独立した年刊号や特別号は別に表示します。Paniniの上製本は400ページ以上、全集・オムニバスなどは240ページ以上が対象です。抜粋は集計外です。",
-    calculation: "1巻あたり米国版18〜26号として推定し、刊行予定分は差し引きます。1巻に複数シリーズが入ることがあるため、推定巻数は合計できません。"
+    calculation: "「刊行待ち」は、全編を収録した大型総集編が未確認であることを示します。1993〜2001年の案は「Webからストラジンスキー期まで」で物語ごとにまとめています。他の時期の推定は別に表示します。"
   },
   zh: {
     tab: "大型合订本", title: "蜘蛛侠大型合订本", language: "本栏语言",
@@ -78,7 +78,7 @@ const collectedCopy = {
     partial: "仅节选", announced: "已公布", books: "每册收录的期号", pages: "页",
     method: "统计范围与估算方法", guide: "漫威漫画阅读指南（Panini）", plan: "2026 年出版计划（Panini）",
     scope: "根据现有美国原刊目录，每卷中完整收录的期号只计一次。独立发行的年刊和特刊单列。Panini 精装本须至少 400 页，全集、综合卷和完整合集须至少 240 页。节选不计入总数。",
-    calculation: "按每册收录 18 至 26 期美国原刊估算，并扣除已公布的期数。一册可能包含多个系列，因此各系列的估算册数不能相加。"
+    calculation: "“待出版”表示尚未核实有大型合订本完整收录该期。1993–2001 年方案在“从 Web 到斯特拉辛斯基”中按故事篇章分组。其他时期另行估算。"
   }
 };
 
@@ -131,11 +131,23 @@ const sharedCollectionLabels = {
   zh: ["合编册数估算", "这是独立估算。若 Panini 曾将相关系列合编，则按同一美国出版年份归入一组。每期只分配一次。", "期美国原刊", "预计册数", "已出版的参考合订本"]
 };
 
+function isMainAmazing(id) {
+  return /^amazing(?:-\d+)?$/.test(id);
+}
+
+function showsSeriesEstimate(run) {
+  const [first, last = first] = run.years.split("–").map(Number);
+  return ["team", "web"].includes(run.id) || (first > 2001 && (last < 2014 || first > 2015) && !isMainAmazing(run.id));
+}
+
 function renderSharedCollections(panel, plans, runs, visible, lang) {
   const [title, description, issues, books, precedents] = sharedCollectionLabels[lang];
   const runTitles = new Map(runs.map((run) => [run.id, run.title]));
   const matches = new Set(visible.map((run) => run.id));
-  const relevant = plans.filter((plan) => plan.members.some((id) => matches.has(id)));
+  const relevant = plans.filter((plan) =>
+    plan.years.every((year) => Number(year) > 2001 && ![2014, 2015].includes(Number(year)))
+    && !plan.members.some(isMainAmazing)
+    && plan.members.some((id) => matches.has(id)));
   panel.hidden = !relevant.length;
   panel.querySelector("#collected-shared-title").textContent = title;
   panel.querySelector("#collected-shared-description").textContent = description;
@@ -194,7 +206,7 @@ function summarizeCollectedRun(run, books, asOf) {
     const fullIssues = announced ? planned : complete;
     issues.forEach((number) => fullIssues.add(number));
     if (!announced) partial.forEach((number) => excerpts.add(number));
-    return [{ ...book, issues, partial, announced }];
+    return [{ ...book, issues, partial, announced, primary: book.primaryFor === run.id }];
   });
   const regular = run.numbers || Array.from({ length: run.total }, (_, index) => index + 1);
   const covered = regular.filter((number) => complete.has(number));
@@ -206,11 +218,11 @@ function summarizeCollectedRun(run, books, asOf) {
   return { covered, missing, partial, announced, estimate, records };
 }
 
-function collectedBookSegments(records) {
-  const byIssue = new Map();
+function collectedBookSegments(records, missing) {
+  const byIssue = new Map(missing.map((issue) => [issue, [{ book: null, partial: false, rank: 2, span: 0 }]]));
   for (const [index, book] of records.entries()) {
     for (const [numbers, partial] of [[book.issues, false], [book.partial, true]]) {
-      const rank = Number(partial) * 2 + Number(book.announced);
+      const rank = partial ? 3 + Number(book.announced) : Number(book.announced) - 2 * Number(Boolean(book.primary));
       const sorted = [...new Set(numbers)].sort((left, right) => left - right);
       for (const [first, last] of groupCollectedRanges(sorted)) {
         for (let issue = first; issue <= last; issue += 1) {
@@ -227,9 +239,10 @@ function collectedBookSegments(records) {
     // Prefer published full issues and keep the longest contiguous span on the main card.
     candidates.sort((left, right) => left.rank - right.rank || right.span - left.span);
     const [{ book, partial }, ...other] = candidates;
+    const hasExcerpts = !book && other.length > 0;
     let segment = segments.at(-1);
-    if (segment?.book !== book || segment.partial !== partial || segment.issues.at(-1) !== issue - 1) {
-      segment = { book, partial, issues: [], alternatives: new Map() };
+    if (segment?.book !== book || segment.partial !== partial || segment.hasExcerpts !== hasExcerpts || segment.issues.at(-1) !== issue - 1) {
+      segment = { book, partial, hasExcerpts, issues: [], alternatives: new Map() };
       segments.push(segment);
     }
     segment.issues.push(issue);
@@ -243,45 +256,75 @@ function collectedBookSegments(records) {
   return segments;
 }
 
-function renderCloneGuide(panel, books, asOf, lang) {
-  const [title, description, volumeLabel, grouped, reading, totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
-  const open = panel.children.length
-    ? new Set([...panel.querySelectorAll(".collected-clone-volume[open]")].map((volume) => Number(volume.dataset.volume)))
-    : new Set([4]);
-  const volumes = cloneSagaVolumes.map((volume, index) => {
-    const bySeries = new Map();
-    const order = volume.order.map(([key, first, last = first]) => {
-      const issues = Array.from({ length: last - first + 1 }, (_, offset) => first + offset);
-      bySeries.set(key, [...(bySeries.get(key) || []), ...issues]);
-      return `<li><span lang="en">${cloneSagaSeries[key][1]}</span> ${formatCollectedRanges(issues)}</li>`;
-    }).join("");
-    let total = 0;
-    let missing = 0;
-    let announced = 0;
-    const ranges = [...bySeries].map(([key, numbers]) => {
-      const [id, name] = cloneSagaSeries[key];
-      const sorted = numbers.sort((left, right) => left - right);
-      const coverage = summarizeCollectedRun({ id, numbers: sorted }, books, asOf);
-      total += sorted.length;
-      missing += coverage.missing.length;
-      announced += coverage.announced.length;
-      return `<li><strong lang="en">${name}</strong> ${formatCollectedRanges(sorted)}</li>`;
-    }).join("");
-    const number = index + 1;
-    return `<details class="collected-clone-volume collected-method" data-volume="${number}" ${open.has(number) ? "open" : ""}>
-      <summary><span>${volumeLabel} ${number} · <span lang="en">${volume.title}</span></span></summary>
-      <div class="collected-clone-body">
-        <p class="muted">${total} ${totalLabel} · ${missing} ${missingLabel} · ${announced} ${announcedLabel}</p>
-        <div class="collected-clone-lists">
-          <div><h4>${grouped}</h4><ul>${ranges}</ul></div>
-          <div><h4>${reading}</h4><ol>${order}</ol></div>
+function renderReadingPlan(panel, books, asOf, lang, mode) {
+  const [cloneTitle, cloneDescription, volumeLabel, , reading, totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
+  const [title, description, before, clone, after, relaunch, parallel, boundary, blocks, toCollect, accounted] = gapGuideLabels[lang];
+  const cloneOnly = mode === "clone";
+  const heading = cloneOnly ? "h4" : "h5";
+  const phases = cloneOnly ? { clone: gapPhases.clone } : gapPhases;
+  const phaseTitles = { before, clone, after, relaunch, parallel };
+  const open = panel.dataset.readingMode === mode
+    ? new Set([...panel.querySelectorAll(".collected-clone-volume[open]")].map((volume) => volume.dataset.readingVolume))
+    : new Set([cloneOnly ? "clone-4" : "before-1"]);
+  panel.dataset.readingMode = mode;
+  let remainingVolumes = 0;
+  const sections = Object.entries(phases).map(([phase, volumes]) => {
+    const cards = volumes.map((volume, index) => {
+      const bySeries = new Map();
+      const chapters = volume.order.map(([key, first, last = first]) => {
+        const issues = Array.from({ length: last - first + 1 }, (_, offset) => first + offset);
+        bySeries.set(key, [...(bySeries.get(key) || []), ...issues]);
+        return { key, issues };
+      });
+      const coverage = new Map();
+      let total = 0;
+      let missing = 0;
+      let announced = 0;
+      const ranges = [...bySeries].map(([key, numbers]) => {
+        const [id, name] = gapSeries[key];
+        const result = summarizeCollectedRun({ id, numbers: numbers.sort((left, right) => left - right) }, books, asOf);
+        coverage.set(key, result);
+        total += numbers.length;
+        missing += result.missing.length;
+        announced += result.announced.length;
+        const pending = result.missing.filter((issue) => !result.announced.includes(issue));
+        return pending.length ? `<li><strong lang="en">${name}</strong> ${formatCollectedRanges(pending)}</li>` : "";
+      }).join("");
+      const order = chapters.map(({ key, issues }) => {
+        const result = coverage.get(key);
+        const references = result.records.map((book) => {
+          const overlap = issues.filter((issue) => book.issues.includes(issue));
+          if (!overlap.length) return "";
+          const link = `<a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`;
+          const state = book.announced ? collectedCopy[lang].announced : collectedCopy[lang].covered;
+          return `<small class="collected-order-source">${state} ${formatCollectedRanges(overlap)} (${link})</small>`;
+        }).join("");
+        return `<li><span lang="en">${gapSeries[key][1]}</span> ${formatCollectedRanges(issues)}${references}</li>`;
+      }).join("");
+      const number = index + 1;
+      const volumeId = `${phase}-${number}`;
+      if (missing > announced) remainingVolumes += 1;
+      return `<details class="collected-clone-volume collected-method" data-volume="${number}" data-reading-volume="${volumeId}" ${open.has(volumeId) ? "open" : ""}>
+        <summary><span>${missing > announced ? `${volumeLabel} ${number}` : accounted} · <span lang="en">${volume.title}</span></span></summary>
+        <div class="collected-clone-body">
+          <p class="muted">${total} ${totalLabel} · ${missing} ${missingLabel} · ${announced} ${announcedLabel}</p>
+          <div class="collected-clone-lists">
+            <div><${heading}>${toCollect}</${heading}>${ranges ? `<ul>${ranges}</ul>` : `<p>${accounted}</p>`}</div>
+            <div><${heading}>${reading}</${heading}><ol>${order}</ol></div>
+          </div>
         </div>
-      </div>
-    </details>`;
+      </details>`;
+    }).join("");
+    return `<div class="collected-reading-phase" data-reading-phase="${phase}">${cloneOnly ? "" : `<h4>${phaseTitles[phase]}</h4>`}${cards}</div>`;
   }).join("");
-  const sources = cloneSagaSources.map(([name, url, sourceLang]) =>
-    `<li><a href="${url}" lang="${sourceLang}" target="_blank" rel="noopener noreferrer">${name}</a></li>`).join("");
-  panel.innerHTML = `<h3 id="collected-clone-title">${title}</h3><p>${description}</p>${volumes}
+  const sourceLink = ([name, url, sourceLang]) =>
+    `<li><a href="${url}" lang="${sourceLang}" target="_blank" rel="noopener noreferrer">${name}</a></li>`;
+  const sources = (cloneOnly ? cloneSagaSources : gapSources).map(sourceLink).join("");
+  const start = cloneOnly ? "" : `<div class="collected-reading-phase"><h4>${boundary}</h4>
+    <ul class="collected-method-sources">${gapBoundary.map(sourceLink).join("")}</ul></div>`;
+  panel.innerHTML = `<h3 id="collected-clone-title">${cloneOnly ? cloneTitle : title}</h3>
+    <p>${cloneOnly ? cloneDescription : description}</p>
+    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong></p>${sections}${start}
     <details class="collected-method">
       <summary>${sourcesLabel}</summary><ul class="collected-method-sources">${sources}</ul>
     </details>`;
@@ -293,8 +336,22 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const range = (label, values, style = "") =>
     `<div><dt class="${style}">${label}</dt><dd>${formatCollectedRanges(values) || copy.none}</dd></div>`;
   const [min, max] = result.estimate;
+  const [awaiting, otherBook, pendingTeamUp] = collectedAvailabilityLabels[ui.lang];
   const seen = new Set();
-  function bookRow({ book, partial, issues, alternatives }) {
+  function bookRow({ book, partial, hasExcerpts, issues, alternatives }) {
+    const otherEditions = [...alternatives.values()].map((item) => {
+      const state = [item.partial && copy.partial, item.book.announced && copy.announced].filter(Boolean);
+      return `<li>${formatCollectedRanges(item.issues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}</li>`;
+    }).join("");
+    const editionsList = otherEditions
+      ? `<details class="collected-book-alternatives"><summary>${collectedAlternativeLabels[ui.lang]}</summary><ul>${otherEditions}</ul></details>`
+      : "";
+    if (!book) return `<li class="collected-book collected-book-missing">
+      <span class="collected-cover collected-cover-missing" aria-hidden="true">?</span>
+      <strong>${awaiting}</strong><span class="collected-book-range">${formatCollectedRanges(issues)}</span>
+      ${hasExcerpts ? `<span class="collected-book-format">${copy.partial}</span>` : ""}
+      ${editionsList}
+    </li>`;
     const edition = [
       book.line,
       book.announced && copy.announced,
@@ -310,10 +367,8 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
       ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
-    const otherEditions = [...alternatives.values()].map((item) => {
-      const state = [item.partial && copy.partial, item.book.announced && copy.announced].filter(Boolean);
-      return `<li>${formatCollectedRanges(item.issues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}</li>`;
-    }).join("");
+    const teamUpNote = run.id === "team" && !book.primary && !book.announced
+      ? `<span class="collected-book-format">${otherBook}. ${pendingTeamUp}.</span>` : "";
     return `<li class="collected-book">
       <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
         <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
@@ -322,17 +377,18 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       </a>
       <span class="collected-book-range">${escapeHtml(content)}</span>
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
-      ${otherEditions ? `<div class="collected-book-alternatives"><strong>${collectedAlternativeLabels[ui.lang]}</strong><ul>${otherEditions}</ul></div>` : ""}
+      ${teamUpNote}${editionsList}
     </li>`;
   }
-  const bookList = collectedBookSegments(result.records).map(bookRow).join("");
+  const pending = result.missing.filter((issue) => !result.announced.includes(issue));
+  const bookList = collectedBookSegments(result.records, pending).map(bookRow).join("");
   return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
       <span class="collected-metrics">
         ${metric(copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
         ${metric(copy.missing, result.missing.length, "collected-missing")}
-        ${metric(copy.estimate, min === max ? min : `${min}–${max}`)}
+        ${showsSeriesEstimate(run) ? metric(copy.estimate, min === max ? min : `${min}–${max}`) : ""}
       </span>
     </summary>
     <div class="collected-run-body">
@@ -400,7 +456,7 @@ function initCollectedSection() {
     document.getElementById("collected-search-label").textContent = ui.search;
     more.textContent = ui.more;
     const mode = filter.value || "main";
-    const options = [["main", ui.main], ["covered", ui.coveredOnly], ["all", ui.all], ["clone", cloneGuideLabels[lang][0]],
+    const options = [["main", ui.main], ["gap", gapGuideLabels[lang][0]], ["clone", cloneGuideLabels[lang][0]], ["covered", ui.coveredOnly], ["all", ui.all],
       ...snapshot.groups.map((group) => [group.id, group.title])];
     filter.innerHTML = options.map(([value, title]) => `<option value="${escapeHtml(value)}">${escapeHtml(title)}</option>`).join("");
     filter.value = mode;
@@ -409,8 +465,9 @@ function initCollectedSection() {
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
-    cloneGuide.hidden = mode !== "clone" || Boolean(query);
-    if (!cloneGuide.hidden) renderCloneGuide(cloneGuide, snapshot.books, snapshot.asOf, lang);
+    cloneGuide.hidden = !["gap", "clone"].includes(mode) || Boolean(query);
+    if (!cloneGuide.hidden) renderReadingPlan(cloneGuide, snapshot.books, snapshot.asOf, lang, mode);
+    list.hidden = mode === "gap" && !query;
     const families = [...groups.keys()];
     const priority = (run) => families.includes(run.family) ? families.indexOf(run.family) : families.length;
     const visible = snapshot.runs.filter((run) => {
