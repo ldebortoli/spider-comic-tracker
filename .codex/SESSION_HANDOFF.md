@@ -1,3 +1,9 @@
+# Puente 1993–2001 y tramos de publicación v0.1.11 - 2026-11-29
+
+- De Web a Straczynski activo en `/#tomos-spiderman`. 16 bloques y 423 números de lectura, con 16 bloques pendientes al corte. Incluye Web #104–129, las cuatro cabeceras principales posteriores al Clon, los cruces escogidos y Amazing/Peter Parker #1–29 del relanzamiento. Límites, referencias, Team-Up y Unlimited en D-028.
+- Revisión de Panini y de índices verificó #96 y #101 de Team-Up y los fragmentos de #100. El catálogo local devuelve 702 volúmenes USA y 85 fichas de tomos. El servidor y bot habituales reiniciaron (PID 30168 y 27388). W48 y la siguiente revisión trimestral se comprobaron iguales antes y después. Cinco operaciones inactivas, sin correr una importación. USER_QUEUE sin nuevos pendientes.
+- Gate local completo aprobado, con 119 pruebas JS y 30 fuentes al 100%. Validación final del navegador comprobó Pursuit en orden, Web y Team-Up con fichas distintas por hueco, tres portadas recuperadas, dos referencias de Unlimited, exclusión de Amazing y estimaciones posteriores de Web/Team-Up. Teclado, búsqueda, tamaños 320–1440, horizontal y 200% DE/RU/JA/ZH sin desborde. Primera selección automatizada de tarjeta falló por un selector relativo. Se verificó la ficha en el árbol de accesibilidad y se actualizó el selector. Recibos en `data/collected-011-full-final.log`, `data/collected-011-node-final.log` y `data/collected-browser-011/`.
+
 # Saga del Clon y grilla por número USA v0.1.10 - 2026-11-29
 
 - La app habitual sirve la versión actual de la interfaz en `/#tomos-spiderman`. Cambios en archivos estáticos, sin necesidad de reiniciar Node, Telegram ni la revisión semanal. USER_QUEUE sin nuevos pendientes.

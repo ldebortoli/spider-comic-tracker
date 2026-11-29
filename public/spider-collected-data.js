@@ -8,7 +8,8 @@ const collectedRuns = [
   { id: "amazing", title: "The Amazing Spider-Man", years: "1963–1998", total: 441 },
   { id: "spectacular", title: "Peter Parker, The Spectacular Spider-Man", years: "1976–1998", total: 263 },
   { id: "team", title: "Marvel Team-Up", years: "1972–1985", total: 150 },
-  { id: "spider", title: "Spider-Man / Peter Parker: Spider-Man", years: "1990–1998", total: 98 }
+  { id: "spider", title: "Spider-Man / Peter Parker: Spider-Man", years: "1990–1998", total: 98 },
+  { id: "spider-man-unlimited-1", title: "Spider-Man Unlimited (Vol. 1)", years: "1993–1998", total: 22 }
 ];
 
 // Ranges are from the cited Spanish edition and keyed by the original US run.
@@ -57,12 +58,14 @@ const collectedBooks = [
   {
     title: "El Asombroso Spiderman: Matanza Máxima",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-matanza-m-xima-sclmh205-es01.html",
-    issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37" }
+    issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37" },
+    partial: { "spider-man-unlimited-1": "1-2" }
   },
   {
     title: "El Asombroso Spiderman 8: Triunfo y tragedia",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-8-sclmh211-es01.html",
-    issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45" }
+    issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45" },
+    partial: { "spider-man-unlimited-1": "1-2" }
   },
   ...[
     ["1-19", "1-sclam092"],
@@ -126,13 +129,20 @@ const collectedBooks = [
   ...[
     ["1-22", "187"],
     ["23-40", "198"],
-    ["41-64", "217"],
-    ["65-90", "236", "2026-12-03"]
-  ].map(([team, sku, date], index) => ({
-    title: `Marvel Team-Up ${index + 1}`, line: "Marvel Gold", date,
+    ["41-64", "217"]
+  ].map(([team, sku], index) => ({
+    title: `Marvel Team-Up ${index + 1}`, line: "Marvel Gold", primaryFor: "team",
     source: paniniSpain + `marvel-gold-marvel-team-up-${index + 1}-sclam${sku}-es01.html`,
     issues: { team }
   })),
+  {
+    title: "Marvel Team-Up 4", line: "Marvel Gold", primaryFor: "team",
+    date: "2026-12-03", pages: 624, isbn: "9791370582166",
+    source: paniniSpain + "marvel-gold-marvel-team-up-4-sclam236-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclam236_9791370582166.jpg",
+    issues: { team: "65-90", "marvel-team-up-annual-1": "2" },
+    extras: { team: "Marvel Team-Up Annual #2 + Marvel Treasury Edition #25" }
+  },
   {
     title: "La Imposible Patrulla-X 1",
     line: "Biblioteca Marvel Omnibus", source: paniniSpain + "biblioteca-marvel-omnibus-la-imposible-patrulla-x-1-somni033-es01.html",
@@ -141,7 +151,31 @@ const collectedBooks = [
   {
     title: "Pantera Negra 1",
     line: "Marvel Gold", source: paniniSpain + "marvel-gold-pantera-negra-1-sclam163-es01.html",
-    issues: { team: "100" }
+    issues: {}, partial: { team: "100" }
+  },
+  {
+    title: "La Imposible Patrulla-X 2: Días del futuro pasado",
+    line: "Marvel Gold", isbn: "9788498858327",
+    source: paniniSpain + "marvel-gold-la-imposible-patrulla-x-2-sclam042-es01.html",
+    issues: {}, partial: { team: "100" }
+  },
+  {
+    title: "Los Nuevos Mutantes 1: Tercera génesis",
+    line: "Marvel Gold", isbn: "9788411019194",
+    source: paniniSpain + "marvel-gold-los-nuevos-mutantes-1-sclam166y-es01.html",
+    issues: {}, partial: { team: "100" }
+  },
+  {
+    title: "Howard el Pato: Metamorfosis", line: "Marvel Limited Edition", pages: 400, isbn: "9788415830979",
+    source: "https://fichas.universomarvel.com/esp/mlehowpatop2.html",
+    cover: "https://fichas.universomarvel.com/esp/portadas/mlehowpatop2.jpg",
+    issues: { team: "96" }
+  },
+  {
+    title: "Los Defensores 6: La Mano de los Seis Dedos", line: "Marvel Limited Edition", date: "2024-04-11", pages: 504, isbn: "9788418814563",
+    source: "https://fichas.universomarvel.com/esp/mledfmanosdp.html",
+    cover: "https://fichas.universomarvel.com/esp/portadas/mledfmanosdp.jpg",
+    issues: { team: "101" }
   },
   {
     title: "Spiderman de Todd McFarlane",

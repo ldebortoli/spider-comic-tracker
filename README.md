@@ -262,23 +262,25 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.10**)
+## Version actual y validacion (version **0.1.11**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
 de sus cabeceras. Los rangos, las tapas y los anuncios toman los cambios
-guardados por la revisión semanal existente. La estimación de tomos compartidos
-usa números USA del mismo año y tomos publicados que ya agruparon esas series.
-En la grilla, un mismo tomo vuelve a aparecer si sus números están en tramos
-separados. Cuando hay varias ediciones para un número, la portada principal
-prioriza la edición completa publicada y el tramo continuo más largo. Los
-enlaces alternativos muestran qué números se solapan.
+guardados por la revisión semanal existente. La grilla marca los tramos
+sin tomo grande completo con «Falta publicar». Los fragmentos se enlazan
+en esa misma ficha. Un tomo vuelve a aparecer al cubrir tramos separados.
+La propia colección de Marvel Team-Up conserva sus rangos completos y
+los solapamientos se consultan en «También en».
 
-El filtro **Saga del Clon** muestra seis tomos propuestos para la trama de
-1994–1996, con rangos por serie y orden de lectura, incluidos los cinco
-reemplazos de 1995. El índice curado está en `public/spider-clone-saga.js`.
-La disponibilidad de cada tomo propuesto se calcula con el mismo catálogo que
-la grilla de tomos publicados.
+El filtro **De Web a Straczynski** muestra los tomos propuestos desde
+Web #104 hasta Amazing vol. 2 #29 y enlaza la edición de Panini que
+empieza en el #30. Reutiliza los seis tomos del filtro **Saga del Clon**
+e incluye el tramo anterior, el posterior y el relanzamiento de 1999.
+La ficha de cada tomo distingue los números que faltan de las ediciones que
+ya permiten seguir la lectura. La colección principal de Amazing y los
+tramos que abarcan 2014–2015 se consultan fuera de la proyección general
+posterior a 2001. El índice está en `public/spider-reading-gap.js`.
 
 El inventario inicial y las correspondencias verificadas están en
 `public/spider-collected-data.js`. El servicio actualiza la cobertura al leer los
