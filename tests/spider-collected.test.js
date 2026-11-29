@@ -79,9 +79,17 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
     assert.equal(card.querySelector(".collected-cover").getAttribute("aria-hidden"), "true");
   }
   const unlimited = row("spider-man-unlimited-1");
-  assert.match(unlimited.querySelector(".collected-ranges").textContent, /Solo fragmentos\s*#1–2/);
-  assert.match(unlimited.querySelector(".collected-book-alternatives").textContent, /Matanza Máxima[\s\S]*Triunfo y tragedia/);
-  assert.deepEqual(pendingRanges("spider-man-unlimited-1"), ["#1–2", "#3–22"]);
+  assert.deepEqual(metrics("spider-man-unlimited-1"), ["2/22", "20"]);
+  assert.match(unlimited.querySelector(".collected-ranges").textContent, /Cubiertos\s*#1–2[\s\S]*Faltan\s*#3–22/);
+  assert.deepEqual(pendingRanges("spider-man-unlimited-1"), ["#3–22"]);
+  const unlimitedCards = [...unlimited.querySelectorAll(".collected-book:not(.collected-book-missing)")];
+  assert.deepEqual(unlimitedCards.map(shortCard), [["Matanza Máxima", "#1–2"], ["Triunfo y tragedia", "#1–2"]]);
+  assert.deepEqual(unlimitedCards.map((card) => [...card.querySelectorAll(".collected-book-stories li")].map((story) => story.textContent)), [
+    ["#1 ¡Matanza creciente!", "#2 The Hatred, the Horror and the Hero!"],
+    ["#1 Repetición · ¡La larga caída!", "#2 Los sueños de los otros"]
+  ]);
+  assert.match(unlimitedCards[0].querySelector("img").src, /sclmh205/);
+  assert.match(unlimitedCards[1].querySelector("img").src, /sclmh211/);
   assert.equal(run("collectedRuns.find(run => run.id === 'web').total"), 129);
   for (const link of document.querySelectorAll(".collected-book a")) {
     assert.match(link.href, /^https:\/\//);
@@ -93,6 +101,26 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
         expandCollectedRanges(spec).every((issue) => issue > 0 && issue <= collectedRuns.find((run) => run.id === id).total)))
   ))`));
   assert.ok(bounds.every(Boolean));
+});
+
+test("a split issue waits for all verified stories to be published and counts only once", (t) => {
+  const { run } = loadSection(t);
+  const result = JSON.parse(run(`JSON.stringify((() => {
+    const id = 'spider-man-unlimited-1';
+    const example = { id, total: 3 };
+    const [first, second] = collectedBooks.filter((book) => book.storyParts?.[id]);
+    const full = { title: 'Complete example', source: 'https://www.panini.es/test', issues: { [id]: '1' } };
+    return [
+      summarizeCollectedRun(example, [first, first], collectedAsOf),
+      summarizeCollectedRun(example, [first, second], '2022-11-23'),
+      summarizeCollectedRun(example, [first, full, second], collectedAsOf)
+    ].map(({ covered, partial, missing, records }) => [covered, partial, missing, records.map(book => book.joint)]);
+  })())`));
+  assert.deepEqual(result, [
+    [[], [1, 2], [1, 2, 3], [[], []]],
+    [[], [1, 2], [1, 2, 3], [[], []]],
+    [[1, 2], [], [3], [[2], [], [2]]]
+  ]);
 });
 
 test("coverage estimates handle the publication day, complete runs and an empty verified record", (t) => {

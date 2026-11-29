@@ -12,6 +12,14 @@ const collectedRuns = [
   { id: "spider-man-unlimited-1", title: "Spider-Man Unlimited (Vol. 1)", years: "1993–1998", total: 22 }
 ];
 
+// Story titles follow the printed contents. The two chapters of Maximum Carnage's finale stay together.
+const collectedStoryTitles = {
+  "spider-man-unlimited-1": {
+    1: [["¡Matanza creciente!", "es"], ["Repetición", "es"], ["¡La larga caída!", "es"]],
+    2: [["The Hatred, the Horror and the Hero!", "en"], ["Los sueños de los otros", "es"]]
+  }
+};
+
 // Ranges are from the cited Spanish edition and keyed by the original US run.
 // Partial stories are tracked separately from complete regular issues.
 const collectedBooks = [
@@ -57,15 +65,21 @@ const collectedBooks = [
   },
   {
     title: "El Asombroso Spiderman: Matanza Máxima",
-    line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-matanza-m-xima-sclmh205-es01.html",
+    line: "Marvel Héroes", date: "2021-09-23", pages: 736,
+    source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-matanza-m-xima-sclmh205-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclmh205_1.jpg",
     issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37" },
-    partial: { "spider-man-unlimited-1": "1-2" }
+    partial: { "spider-man-unlimited-1": "1-2" },
+    storyParts: { "spider-man-unlimited-1": { 1: [0], 2: [0] } }
   },
   {
     title: "El Asombroso Spiderman 8: Triunfo y tragedia",
-    line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-8-sclmh211-es01.html",
+    line: "Marvel Héroes", date: "2022-11-24", pages: 744,
+    source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-8-sclmh211-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclmh211_0.jpg",
     issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45" },
-    partial: { "spider-man-unlimited-1": "1-2" }
+    partial: { "spider-man-unlimited-1": "1-2" },
+    storyParts: { "spider-man-unlimited-1": { 1: [1, 2], 2: [1] } }
   },
   ...[
     ["1-19", "1-sclam092"],

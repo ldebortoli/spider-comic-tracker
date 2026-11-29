@@ -1,3 +1,9 @@
+# Spider-Man Unlimited (1993) #1–2 v0.1.12 - 2026-11-29
+
+- D-029 documenta los índices impresos y la cobertura de todas las historias de #1–2 con dos tomos. La grilla muestra las dos tapas, los contenidos por número y solo #3–22 con «Falta publicar». El detalle está en la base de ediciones curadas y llega por el catálogo habitual. USER_QUEUE sin pedidos pendientes.
+- API habitual en 8787 activa con Node 18204 y bot 23024. Se verificaron W48 y la próxima revisión trimestral antes y después de reiniciar. Cinco operaciones inactivas. No se disparó la revisión semanal.
+- Gate local completo aprobado. 120 pruebas JS y 30 fuentes al 100% de líneas, ramas y funciones, más Python, C#, PowerShell, Bash y contratos de lanzadores. Validación de la grilla con portadas decodificadas, teclado, búsqueda, 320–1440 px, horizontal, nueve idiomas y texto al 200%. Evidencias privadas en `data/collected-012-full.log` y `data/collected-browser-012/`.
+
 # Puente 1993–2001 y tramos de publicación v0.1.11 - 2026-11-29
 
 - De Web a Straczynski activo en `/#tomos-spiderman`. 16 bloques y 423 números de lectura, con 16 bloques pendientes al corte. Incluye Web #104–129, las cuatro cabeceras principales posteriores al Clon, los cruces escogidos y Amazing/Peter Parker #1–29 del relanzamiento. Límites, referencias, Team-Up y Unlimited en D-028.
