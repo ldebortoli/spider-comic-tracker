@@ -64,6 +64,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - Ediciones en espanol: `spanish_editions`, `spanish_edition_issues`, `panini_products`.
 - La pestaña `#tomos-spiderman` lee el catálogo USA y las fichas de tomos guardadas por la revisión semanal en `panini_products`. Las correspondencias verificadas de `public/spider-collected-data.js` conservan prioridad y sirven de respaldo. Se agrupan las continuaciones editoriales, con numeración independiente por volumen. Las estimaciones conjuntas se basan en precedentes de Panini y años de publicación USA.
 - Cuando Lucas señale un tomo omitido o mal asignado por chat, buscar la ficha Panini, Whakoom o el ISBN y comprobar su índice, fecha, identidad del volumen USA y contenido entero. Registrar la ficha verificada en `spider-collected-overrides.json` junto a la base local, en UTF-8 y sin borrar otras correcciones. Usar el mismo ISBN o enlace si corrige una edición existente. Verificar tanto `/api/spider-collected` como su grilla y sus conteos. Ver contrato en README y D-026.
+- El filtro Saga del Clon muestra una propuesta de lectura curada por número USA y tomo. Mantener `public/spider-clone-saga.js` cuando se corrija una lectura y usar la cobertura vigente al renderizar sus cifras. La grilla de ediciones de todas las series se ordena por tramos consecutivos de la edición principal. D-027.
 
 ## Convenciones
 

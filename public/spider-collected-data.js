@@ -16,8 +16,9 @@ const collectedRuns = [
 const collectedBooks = [
   {
     title: "La Telaraña de Spiderman: El nombre de La Rosa",
-    line: "Marvel Héroes", date: "2026-11-26", pages: 856, featured: true,
+    line: "Marvel Héroes", date: "2026-11-26", pages: 856,
     source: paniniSpain + "marvel-h-roes-la-telara-a-de-spiderman-el-nombre-de-la-rosa-sclmh236-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclmh236_9791370580551.jpg",
     distributor: "https://www.sddistribuciones.com/cmh-136-la-telarana-de-spiderman-el-nombre-de-la-rosa-id-mexsclmh236",
     issues: { web: "71-100" },
     extras: { web: "Web of Spider-Man Annual #9 + Ghost Rider/Blaze: Spirits of Vengeance #5–6" }
