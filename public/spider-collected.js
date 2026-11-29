@@ -5,7 +5,7 @@ const collectedCopy = {
     covered: "Cubiertos", missing: "Faltan", estimate: "Tomos estimados", none: "Ninguno",
     partial: "Solo fragmentos", announced: "Ya anunciados", books: "Qué tomo trae cada número", pages: "págs.",
     method: "Qué se cuenta y cómo se estima", guide: "Guías de lectura Marvel (Panini)", plan: "Plan editorial 2026 (Panini)",
-    scope: "Se cuentan los números regulares enteros en Marvel Gold (Omnigold), Marvel Héroes, Omnibus y los integrales grandes de Panini / SD. Cada número cuenta una sola vez. Los anuales, especiales y fragmentos quedan fuera del total. En Amazing se sigue la primera etapa hasta el #441.",
+    scope: "Cada número USA entero cuenta una vez por volumen, según el catálogo disponible. Los anuales y especiales con cabecera propia aparecen por separado. Se incluyen tomos Panini de tapa dura desde 400 páginas y desde 240 si la editorial los identifica como integral, Omnibus o colección completa. Los fragmentos quedan fuera del total.",
     calculation: "La estimación usa entre 18 y 26 números USA por tomo y descuenta los números ya anunciados. Los tomos pueden mezclar varias series, así que las estimaciones no se suman."
   },
   en: {
@@ -14,7 +14,7 @@ const collectedCopy = {
     covered: "Collected", missing: "Missing", estimate: "Estimated books", none: "None",
     partial: "Excerpts only", announced: "Announced", books: "Which book collects each issue", pages: "pp.",
     method: "What counts and how we estimate", guide: "Marvel reading guides (Panini)", plan: "2026 publishing plan (Panini)",
-    scope: "Coverage counts complete regular issues in Marvel Gold (Omnigold), Marvel Héroes, Omnibus and large Panini / SD collections. Each issue counts once. Annuals, specials and excerpts are outside the totals. Amazing covers the original run through #441.",
+    scope: "Each complete US issue counts once per volume in the available catalog. Annuals and specials with their own titles appear separately. Panini hardcovers start at 400 pages, or 240 when the publisher calls them an integral, omnibus or complete collection. Excerpts stay outside the totals.",
     calculation: "The estimate uses 18 to 26 US issues per book and deducts issues already announced. Books can collect several runs, so the estimates cannot be added together."
   },
   pt: {
@@ -23,7 +23,7 @@ const collectedCopy = {
     covered: "Reunidos", missing: "Faltam", estimate: "Volumes estimados", none: "Nenhum",
     partial: "Apenas trechos", announced: "Já anunciados", books: "Qual volume traz cada edição", pages: "págs.",
     method: "O que conta e como estimamos", guide: "Guias de leitura Marvel (Panini)", plan: "Plano editorial de 2026 (Panini)",
-    scope: "Contam as edições regulares completas em Marvel Gold (Omnigold), Marvel Héroes, Omnibus e nas grandes coletâneas Panini / SD. Cada edição conta uma vez. Anuais, especiais e trechos ficam fora dos totais. Amazing abrange a fase original até o nº 441.",
+    scope: "Cada edição completa dos EUA conta uma vez por volume no catálogo disponível. Anuais e especiais com título próprio aparecem à parte. Contam as edições Panini em capa dura a partir de 400 páginas, ou de 240 para integrais, omnibus e coleções completas. Trechos ficam fora dos totais.",
     calculation: "A estimativa considera de 18 a 26 edições dos EUA por volume e desconta as já anunciadas. Um volume pode reunir várias séries, por isso as estimativas não devem ser somadas."
   },
   fr: {
@@ -32,7 +32,7 @@ const collectedCopy = {
     covered: "Recueillis", missing: "Manquants", estimate: "Tomes estimés", none: "Aucun",
     partial: "Extraits uniquement", announced: "Déjà annoncés", books: "Les numéros dans chaque tome", pages: "p.",
     method: "Périmètre et mode de calcul", guide: "Guides de lecture Marvel (Panini)", plan: "Programme éditorial 2026 (Panini)",
-    scope: "Le total compte les numéros réguliers complets dans Marvel Gold (Omnigold), Marvel Héroes, Omnibus et les grandes intégrales de Panini / SD. Chaque numéro compte une seule fois. Les annuels, hors-séries et extraits sont exclus. Pour Amazing, la série d’origine est suivie jusqu’au nº 441.",
+    scope: "Chaque numéro américain complet compte une fois par volume du catalogue disponible. Les annuels et hors-séries ayant leur propre titre apparaissent à part. Le seuil est de 400 pages pour les éditions cartonnées Panini et de 240 pour les intégrales, omnibus et collections complètes. Les extraits sont exclus.",
     calculation: "L’estimation prévoit 18 à 26 numéros américains par tome et déduit les numéros annoncés. Un tome peut réunir plusieurs séries, les estimations ne s’additionnent donc pas."
   },
   it: {
@@ -41,7 +41,7 @@ const collectedCopy = {
     covered: "Raccolti", missing: "Mancanti", estimate: "Volumi stimati", none: "Nessuno",
     partial: "Solo estratti", announced: "Già annunciati", books: "In quale volume si trova ogni numero", pages: "pp.",
     method: "Criteri di conteggio e stima", guide: "Guide di lettura Marvel (Panini)", plan: "Piano editoriale 2026 (Panini)",
-    scope: "Contano i numeri regolari integrali delle collane Marvel Gold (Omnigold), Marvel Héroes, Omnibus e le grandi raccolte Panini / SD. Ogni numero conta una volta. Annual, speciali ed estratti sono esclusi. Amazing copre la serie originale fino al n. 441.",
+    scope: "Ogni numero USA integrale conta una volta per volume nel catalogo disponibile. Annual e speciali con testata propria sono indicati a parte. Rientrano le edizioni Panini in cartonato da 400 pagine, o da 240 per integrali, omnibus e raccolte complete. Gli estratti sono esclusi.",
     calculation: "La stima si basa su 18–26 numeri USA per volume e sottrae quelli già annunciati. Un volume può raccogliere più serie, quindi le stime non vanno sommate."
   },
   de: {
@@ -50,7 +50,7 @@ const collectedCopy = {
     covered: "Enthalten", missing: "Fehlend", estimate: "Geschätzte Bände", none: "Keine",
     partial: "Nur Auszüge", announced: "Bereits angekündigt", books: "Welche Ausgabe in welchem Band steht", pages: "S.",
     method: "Zählweise und Schätzung", guide: "Marvel-Leseführer (Panini)", plan: "Verlagsprogramm 2026 (Panini)",
-    scope: "Gezählt werden vollständige reguläre US-Ausgaben in Marvel Gold (Omnigold), Marvel Héroes, Omnibus und großen Sammlungen von Panini / SD. Jede Ausgabe zählt einmal. Jahrbücher, Specials und Auszüge bleiben außen vor. Amazing umfasst die ursprüngliche Serie bis Nr. 441.",
+    scope: "Jede vollständige US-Ausgabe zählt einmal pro Band im verfügbaren Katalog. Jahrbücher und Specials mit eigenem Titel erscheinen separat. Panini-Hardcover zählen ab 400 Seiten, Integralausgaben, Omnibusse und Gesamtausgaben ab 240. Auszüge bleiben außen vor.",
     calculation: "Die Schätzung rechnet mit 18 bis 26 US-Ausgaben pro Band und zieht bereits angekündigte Ausgaben ab. Da ein Band mehrere Reihen enthalten kann, lassen sich die Schätzwerte nicht addieren."
   },
   ru: {
@@ -59,7 +59,7 @@ const collectedCopy = {
     covered: "Собрано", missing: "Не хватает", estimate: "Оценка числа томов", none: "Нет",
     partial: "Только фрагменты", announced: "Уже анонсированы", books: "В каких томах искать выпуски", pages: "стр.",
     method: "Как считаются выпуски и тома", guide: "Путеводители по комиксам Marvel (Panini)", plan: "Издательский план на 2026 год (Panini)",
-    scope: "В зачёт идут полные регулярные выпуски в Marvel Gold (Omnigold), Marvel Héroes, Omnibus и крупных сборниках Panini / SD. Каждый выпуск учитывается один раз. Ежегодники, спецвыпуски и фрагменты исключены. Для Amazing учтена первая серия до № 441.",
+    scope: "Каждый полный американский выпуск в доступном каталоге учитывается один раз в рамках своего тома. Ежегодники и спецвыпуски с собственными названиями показаны отдельно. Учитываются сборники Panini в твёрдом переплёте от 400 страниц и полные издания, интегралы и омнибусы от 240 страниц. Фрагменты не учитываются.",
     calculation: "Оценка исходит из 18–26 американских выпусков на том и исключает уже анонсированные выпуски. В один том могут войти разные серии, поэтому оценки нельзя складывать."
   },
   ja: {
@@ -68,7 +68,7 @@ const collectedCopy = {
     covered: "収録済み", missing: "未収録", estimate: "残りの推定巻数", none: "なし",
     partial: "一部のみ収録", announced: "刊行予定", books: "各巻の収録号", pages: "ページ",
     method: "集計対象と巻数の推定方法", guide: "マーベル作品の読書ガイド（Panini）", plan: "2026年の刊行計画（Panini）",
-    scope: "Marvel Gold（Omnigold）、Marvel Héroes、Omnibus、Panini / SDの大型総集編に全編が収録された通常号を1号ずつ数えます。年刊号、特別号、抜粋は集計外です。Amazingの対象は初期シリーズの第441号までです。",
+    scope: "取得済みの米国版カタログをもとに、全編収録の号をシリーズの巻ごとに1回だけ数えます。独立した年刊号や特別号は別に表示します。Paniniの上製本は400ページ以上、全集・オムニバスなどは240ページ以上が対象です。抜粋は集計外です。",
     calculation: "1巻あたり米国版18〜26号として推定し、刊行予定分は差し引きます。1巻に複数シリーズが入ることがあるため、推定巻数は合計できません。"
   },
   zh: {
@@ -77,10 +77,70 @@ const collectedCopy = {
     covered: "已收录", missing: "未收录", estimate: "预计还需册数", none: "无",
     partial: "仅节选", announced: "已公布", books: "每册收录的期号", pages: "页",
     method: "统计范围与估算方法", guide: "漫威漫画阅读指南（Panini）", plan: "2026 年出版计划（Panini）",
-    scope: "统计 Marvel Gold（Omnigold）、Marvel Héroes、Omnibus 和 Panini / SD 大型合订本中完整收录的正刊，每期只计一次。年刊、特刊和节选不计入总数。Amazing 仅统计初版系列至第 441 期。",
+    scope: "根据现有美国原刊目录，每卷中完整收录的期号只计一次。独立发行的年刊和特刊单列。Panini 精装本须至少 400 页，全集、综合卷和完整合集须至少 240 页。节选不计入总数。",
     calculation: "按每册收录 18 至 26 期美国原刊估算，并扣除已公布的期数。一册可能包含多个系列，因此各系列的估算册数不能相加。"
   }
 };
+
+const collectedLabels = {
+  es: ["Mostrar", "Cabeceras principales", "Con tomos", "Todas las series", "Buscar en todas las series", "Ver más series", "Otras series y especiales", "Sin resultados", "Sin tomos verificados", "Tapa no disponible", "Cobertura al", "Mostrando la última cobertura disponible.", "Continuación editorial", "Fuente", "Los tomos nuevos se incorporan con la revisión semanal de Panini cuando la ficha identifica el contenido USA."],
+  en: ["Show", "Main titles", "With collections", "All series", "Search all series", "Show more series", "Other series and specials", "No matches", "No verified collections", "Cover unavailable", "Coverage as of", "Showing the latest available coverage.", "Publication sequence", "Source", "New collections appear after the weekly Panini review when the listing identifies their US contents."],
+  pt: ["Mostrar", "Títulos principais", "Com coletâneas", "Todas as séries", "Buscar em todas as séries", "Ver mais séries", "Outras séries e especiais", "Sem resultados", "Sem coletâneas verificadas", "Capa indisponível", "Cobertura em", "Mostrando a cobertura mais recente disponível.", "Continuação editorial", "Fonte", "Novas coletâneas aparecem após a revisão semanal da Panini quando a ficha identifica o conteúdo dos EUA."],
+  fr: ["Afficher", "Titres principaux", "Avec intégrales", "Toutes les séries", "Rechercher dans toutes les séries", "Afficher plus de séries", "Autres séries et hors-séries", "Aucun résultat", "Aucune intégrale vérifiée", "Couverture indisponible", "Couverture au", "Derniers relevés disponibles.", "Suite éditoriale", "Source", "Les nouvelles intégrales apparaissent après la vérification hebdomadaire de Panini lorsque la fiche indique leur contenu américain."],
+  it: ["Mostra", "Testate principali", "Con raccolte", "Tutte le serie", "Cerca in tutte le serie", "Mostra altre serie", "Altre serie e speciali", "Nessun risultato", "Nessuna raccolta verificata", "Copertina non disponibile", "Copertura al", "Visualizzazione degli ultimi dati disponibili.", "Successione editoriale", "Fonte", "Le nuove raccolte vengono aggiunte dopo il controllo settimanale di Panini se la scheda identifica i numeri USA inclusi."],
+  de: ["Anzeigen", "Hauptreihen", "Mit Sammelbänden", "Alle Reihen", "Alle Reihen durchsuchen", "Weitere Reihen anzeigen", "Weitere Reihen und Sonderhefte", "Keine Treffer", "Keine bestätigten Sammelbände", "Kein Cover verfügbar", "Stand", "Zuletzt verfügbare Daten.", "Veröffentlichungsfolge", "Quelle", "Neue Sammelbände erscheinen nach der wöchentlichen Panini-Prüfung, wenn die enthaltenen US-Ausgaben angegeben sind."],
+  ru: ["Показать", "Основные серии", "Со сборниками", "Все серии", "Поиск по всем сериям", "Показать ещё серии", "Другие серии и спецвыпуски", "Ничего не найдено", "Подтверждённых сборников нет", "Обложка недоступна", "Данные на", "Показаны последние доступные данные.", "Порядок публикации", "Источник", "Новые сборники добавляются после еженедельной проверки Panini, если в карточке указаны американские выпуски."],
+  ja: ["表示", "主要シリーズ", "総集編あり", "すべてのシリーズ", "全シリーズを検索", "さらに表示", "その他のシリーズと特別号", "該当なし", "確認済み総集編なし", "表紙画像なし", "集計日", "最新の取得済みデータを表示しています。", "刊行の流れ", "出典", "Paniniの週次確認で米国版の収録号を特定できた総集編を追加します。"],
+  zh: ["显示", "主要系列", "有合订本", "全部系列", "搜索全部系列", "查看更多系列", "其他系列与特刊", "没有结果", "暂无已核实合订本", "封面暂缺", "统计日期", "正在显示最近可用的数据。", "出版顺序", "来源", "每周核对 Panini 书目，若书目注明所收录的美国原刊，即可加入对应合订本。"]
+};
+
+const cloneSagaTitles = {
+  es: "Saga del Clon (reemplazos de 1995)", en: "Clone Saga (1995 replacement titles)",
+  pt: "Saga do Clone (títulos de substituição de 1995)", fr: "Saga du Clone (titres de remplacement de 1995)",
+  it: "Saga del Clone (testate sostitutive del 1995)", de: "Klon-Saga (Ersatztitel von 1995)",
+  ru: "Сага о клонах (заменившие серии 1995 года)", ja: "クローン・サーガ（1995年の代替シリーズ）",
+  zh: "克隆传奇（1995 年的替代连载）"
+};
+
+const sharedCollectionLabels = {
+  es: ["Estimación de tomos compartidos", "Proyección propia. Agrupa huecos del mismo año USA cuando Panini ya juntó esas series. Cada número entra en una sola combinación.", "números USA", "tomos estimados", "Tomos de referencia"],
+  en: ["Estimated shared collections", "Independent estimate. It groups missing issues from the same US publication year when Panini has collected those series together before. Each issue is assigned once.", "US issues", "estimated books", "Published precedents"],
+  pt: ["Estimativa de coletâneas compartilhadas", "Projeção própria. Reúne lacunas do mesmo ano de publicação nos EUA quando a Panini já publicou essas séries juntas. Cada edição entra uma vez.", "edições dos EUA", "volumes estimados", "Coletâneas de referência"],
+  fr: ["Estimation des tomes partagés", "Projection indépendante. Elle regroupe les numéros manquants de la même année américaine lorsque Panini a déjà réuni ces séries. Chaque numéro est attribué une seule fois.", "numéros américains", "tomes estimés", "Tomes de référence"],
+  it: ["Stima dei volumi condivisi", "Stima indipendente. Raggruppa i numeri mancanti dello stesso anno USA quando Panini ha già raccolto insieme quelle serie. Ogni numero viene assegnato una volta.", "numeri USA", "volumi stimati", "Volumi di riferimento"],
+  de: ["Geschätzte gemeinsame Sammelbände", "Eigene Schätzung. Fehlende Ausgaben aus demselben US-Jahr werden gemeinsam gerechnet, wenn Panini die Reihen schon zusammen gesammelt hat. Jede Ausgabe wird einmal zugeordnet.", "US-Ausgaben", "geschätzte Bände", "Veröffentlichte Vorbilder"],
+  ru: ["Оценка совместных сборников", "Самостоятельная оценка. Выпуски одного года в США сгруппированы, если Panini уже издавала эти серии вместе. Каждый выпуск входит только в одну комбинацию.", "выпусков США", "томов по оценке", "Примеры опубликованных томов"],
+  ja: ["合同総集編の推定", "独自の推定です。Paniniが過去に一緒に収録したシリーズについて、米国で同じ年に出た未収録号をまとめます。各号は1組にだけ含めます。", "米国版の号数", "推定巻数", "参考となる刊行済みの巻"],
+  zh: ["合编册数估算", "这是独立估算。若 Panini 曾将相关系列合编，则按同一美国出版年份归入一组。每期只分配一次。", "期美国原刊", "预计册数", "已出版的参考合订本"]
+};
+
+function renderSharedCollections(panel, plans, runs, visible, lang) {
+  const [title, description, issues, books, precedents] = sharedCollectionLabels[lang];
+  const runTitles = new Map(runs.map((run) => [run.id, run.title]));
+  const matches = new Set(visible.map((run) => run.id));
+  const relevant = plans.filter((plan) => plan.members.some((id) => matches.has(id)));
+  panel.hidden = !relevant.length;
+  panel.querySelector("#collected-shared-title").textContent = title;
+  panel.querySelector("#collected-shared-description").textContent = description;
+  panel.querySelector("#collected-shared-list").innerHTML = relevant.map((plan) => {
+    const [min, max] = plan.estimate;
+    const estimate = min === max ? min : `${min}–${max}`;
+    const ranges = plan.members.map((id) =>
+      `<li><span lang="en">${escapeHtml(runTitles.get(id))}</span> ${formatCollectedRanges(plan.issues[id])}</li>`).join("");
+    const sources = plan.precedents.map((book) =>
+      `<li><a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a> (${book.size} ${issues})</li>`).join("");
+    return `<section class="collected-plan">
+      <h4>${plan.years.join(", ")} (${estimate} ${books})</h4>
+      <p>${plan.size} ${issues}</p><ul>${ranges}</ul>
+      <details><summary>${precedents}</summary><ul>${sources}</ul></details>
+    </section>`;
+  }).join("");
+}
+
+function collectedUi(lang) {
+  const [filter, main, coveredOnly, all, search, more, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly] = collectedLabels[lang];
+  return { lang, filter, main, coveredOnly, all, search, more, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly };
+}
 
 function expandCollectedRanges(ranges) {
   if (!ranges) return [];
@@ -114,7 +174,7 @@ function summarizeCollectedRun(run, books, asOf) {
     if (!announced) partial.forEach((number) => excerpts.add(number));
     return [{ ...book, issues, partial, announced }];
   });
-  const regular = Array.from({ length: run.total }, (_, index) => index + 1);
+  const regular = run.numbers || Array.from({ length: run.total }, (_, index) => index + 1);
   const covered = regular.filter((number) => complete.has(number));
   const missing = regular.filter((number) => !complete.has(number));
   const partial = missing.filter((number) => excerpts.has(number));
@@ -124,7 +184,7 @@ function summarizeCollectedRun(run, books, asOf) {
   return { covered, missing, partial, announced, estimate, records };
 }
 
-function renderCollectedRun(run, result, copy, date, open, booksOpen) {
+function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = collectedUi("es")) {
   const metric = (label, value, style = "") =>
     `<span class="collected-metric"><strong class="${style}">${value}</strong><span>${label}</span></span>`;
   const range = (label, values, style = "") =>
@@ -142,19 +202,25 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen) {
       book.partial.length && `${copy.partial} (${formatCollectedRanges(book.partial)})`,
       book.extras?.[run.id]
     ].filter(Boolean).join(" + ");
+    const source = escapeUrl(book.source);
+    const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
-      ? ` / <a href="${escapeHtml(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
+      ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
     return `<li class="collected-book">
-      <div><a lang="es" href="${escapeHtml(book.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>
-        <span class="collected-book-format">${edition}${secondSource}</span></div>
-      <span>${content}</span>
+      <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
+        <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+          <span lang="${ui.lang}" ${cover ? "hidden" : ""}>${ui.noCover}</span></span>
+        <span>${escapeHtml(book.title)}</span>
+      </a>
+      <span>${escapeHtml(content)}</span>
+      <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
     </li>`;
   }
   const featuredBook = result.records.find((book) => book.featured);
   const bookList = result.records.filter((book) => book !== featuredBook).map(bookRow).join("");
   return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
-      <span class="collected-run-name"><span lang="en">${run.title}</span><small>${run.years}</small></span>
+      <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
       <span class="collected-metrics">
         ${metric(copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
         ${metric(copy.missing, result.missing.length, "collected-missing")}
@@ -172,7 +238,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen) {
       ${featuredBook ? `<ul class="collected-books collected-featured">${bookRow(featuredBook)}</ul>` : ""}
       <details class="collected-booklist" ${booksOpen ? "open" : ""}>
         <summary>${copy.books}</summary>
-        <ul class="collected-books">${bookList}</ul>
+        ${bookList ? `<ul class="collected-books">${bookList}</ul>` : featuredBook ? "" : `<p class="muted">${ui.noBooks}</p>`}
       </details>
     </div>
   </details>`;
@@ -182,6 +248,11 @@ function initCollectedSection() {
   const panel = document.getElementById("tomos-spiderman");
   const list = document.getElementById("collected-series");
   const select = document.getElementById("collected-language");
+  const filter = document.getElementById("collected-filter");
+  const search = document.getElementById("collected-search");
+  const more = document.getElementById("collected-more");
+  const status = document.getElementById("collected-status");
+  const shared = document.getElementById("collected-shared");
   const storageKey = "spider-tracker-collected-language";
   select.value = localStorage.getItem(storageKey);
   if (!select.value) select.value = "es";
@@ -195,29 +266,122 @@ function initCollectedSection() {
     "collected-guide": "guide",
     "collected-plan": "plan"
   };
-  const results = collectedRuns.map((run) => summarizeCollectedRun(run, collectedBooks, collectedAsOf));
+  const pageSize = 30;
+  let limit = pageSize;
+  let snapshot = { runs: collectedRuns, books: collectedBooks, asOf: collectedAsOf, groups: [], plans: [] };
+  let signature = "";
+  let unavailable = false;
+  let loading = false;
+
+  const showStatus = () => {
+    status.hidden = !unavailable;
+    status.textContent = unavailable ? collectedUi(select.value).unavailable : "";
+  };
 
   function render() {
     const lang = select.value;
     const copy = collectedCopy[lang];
+    const ui = collectedUi(lang);
     const date = (value) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(value));
     panel.lang = select.selectedOptions[0].lang;
     document.getElementById("tab-collected").lang = panel.lang;
     for (const [id, key] of Object.entries(textIds)) document.getElementById(id).textContent = copy[key];
-    document.getElementById("collected-intro").textContent = `${copy.intro} ${date(collectedAsOf)}.`;
+    document.getElementById("collected-intro").textContent = `${ui.asOf} ${date(snapshot.asOf)}.`;
+    document.getElementById("collected-weekly").textContent = ui.weekly;
+    document.getElementById("collected-filter-label").textContent = ui.filter;
+    document.getElementById("collected-search-label").textContent = ui.search;
+    more.textContent = ui.more;
+    const mode = filter.value || "main";
+    const options = [["main", ui.main], ["covered", ui.coveredOnly], ["all", ui.all], ["clone", cloneSagaTitles[lang]],
+      ...snapshot.groups.map((group) => [group.id, group.title])];
+    filter.innerHTML = options.map(([value, title]) => `<option value="${escapeHtml(value)}">${escapeHtml(title)}</option>`).join("");
+    filter.value = mode;
+    showStatus();
+
+    const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
+    const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
+    const query = search.value.toLocaleLowerCase(lang).trim();
+    const families = [...groups.keys()];
+    const priority = (run) => families.includes(run.family) ? families.indexOf(run.family) : families.length;
+    const visible = snapshot.runs.filter((run) => {
+      if (query) return `${run.title} ${groups.get(run.family)?.title || ""} ${run.years}`.toLocaleLowerCase(lang).includes(query);
+      if (mode === "clone") return run.cloneReplacement;
+      if (mode === "covered") return membership.has(run.id);
+      if (mode === "all") return true;
+      if (mode === "main") return !run.family || priority(run) < 6;
+      return mode === run.family;
+    }).sort((left, right) => priority(left) - priority(right)
+      || (left.family === right.family ? (left.order ?? 0) - (right.order ?? 0) : left.title.localeCompare(right.title)));
+    renderSharedCollections(shared, snapshot.plans, snapshot.runs, visible, lang);
     const open = new Set([...list.querySelectorAll(".collected-run[open]")].map((row) => row.dataset.collectedRun));
     const openBooks = new Set([...list.querySelectorAll(".collected-booklist[open]")].map((row) => row.closest(".collected-run").dataset.collectedRun));
     if (!list.children.length) open.add("web");
-    list.innerHTML = collectedRuns.map((run, index) =>
-      renderCollectedRun(run, results[index], copy, date, open.has(run.id), openBooks.has(run.id))
-    ).join("");
+    const sections = new Map();
+    for (const run of visible.slice(0, limit)) {
+      const family = mode === "clone" ? "clone" : groups.has(run.family) ? run.family : "other";
+      const result = summarizeCollectedRun(run, snapshot.books, snapshot.asOf);
+      const html = renderCollectedRun(run, result, copy, date, open.has(run.id), openBooks.has(run.id), ui);
+      sections.set(family, (sections.get(family) || "") + html);
+    }
+    list.innerHTML = [...sections].map(([id, html]) => {
+      const family = groups.get(id);
+      if (!snapshot.groups.length) return html;
+      const reading = family?.reading
+        ? `<p class="collected-reading muted"><strong>${ui.reading}</strong> ${escapeHtml(family.reading)}
+          ${family.source ? `<a href="${escapeUrl(family.source)}" target="_blank" rel="noopener noreferrer">${ui.source}</a>` : ""}</p>` : "";
+      return `<section class="collected-family"><h3>${escapeHtml(id === "clone" ? cloneSagaTitles[lang] : family?.title || ui.other)}</h3>${reading}${html}</section>`;
+    }).join("") || `<p class="muted">${ui.empty}</p>`;
+    more.hidden = visible.length <= limit;
+  }
+
+  async function refresh() {
+    if (panel.hidden || document.hidden || loading || list.contains(document.activeElement) || shared.contains(document.activeElement)) return;
+    loading = true;
+    try {
+      const next = await window.spiderLocalApi.api("/api/spider-collected");
+      const updated = JSON.stringify(next);
+      unavailable = false;
+      if (updated !== signature) {
+        snapshot = next;
+        signature = updated;
+        render();
+      }
+    } catch {
+      unavailable = true;
+    } finally {
+      loading = false;
+      showStatus();
+    }
+  }
+
+  function applyFilter() {
+    limit = pageSize;
+    render();
   }
 
   select.addEventListener("change", () => {
     localStorage.setItem(storageKey, select.value);
     render();
   });
+  filter.addEventListener("change", () => {
+    search.value = "";
+    applyFilter();
+  });
+  search.addEventListener("input", applyFilter);
+  more.addEventListener("click", () => {
+    limit += pageSize;
+    render();
+  });
+  list.addEventListener("error", (event) => {
+    if (event.target.tagName !== "IMG") return;
+    event.target.hidden = true;
+    event.target.nextElementSibling.hidden = false;
+  }, true);
+  document.addEventListener("spider-tab-change", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  window.setInterval(refresh, 60_000);
   render();
+  refresh();
 }
 
 initCollectedSection();

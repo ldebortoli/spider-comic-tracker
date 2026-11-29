@@ -2252,6 +2252,7 @@ function activateAppTab(name, { updateHash = true } = {}) {
   if (updateHash) {
     history.replaceState(null, "", appTabAnchors[validName]);
   }
+  document.dispatchEvent(new Event("spider-tab-change"));
 }
 
 const appTabAnchors = {

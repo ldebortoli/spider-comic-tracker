@@ -1304,7 +1304,7 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   font-size: 0.92rem;
 }
 
-.collected-language select {
+.collected-language :is(select, input) {
   min-height: 44px;
   max-width: 100%;
   padding: 7px 10px;
@@ -1314,6 +1314,63 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   color: var(--text);
   color-scheme: dark;
   font: inherit;
+}
+
+.collected-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.collected-toolbar > label {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+
+.collected-series > section + section {
+  margin-top: 28px;
+}
+
+.collected-family > h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.collected-reading {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+#collected-more {
+  margin: 12px 0;
+}
+
+#collected-more[hidden] {
+  display: none;
+}
+
+#collected-shared {
+  margin-bottom: 22px;
+}
+
+.collected-plan {
+  border-top: 1px solid var(--border);
+  padding: 12px 6px;
+}
+
+.collected-plan h4,
+.collected-plan p {
+  margin: 0 0 5px;
+}
+
+.collected-plan ul {
+  margin: 5px 0 8px;
+  padding-inline-start: 1.25em;
+}
+
+.collected-plan summary {
+  cursor: pointer;
 }
 
 .collected-run,
@@ -1365,9 +1422,13 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 .app-tab:focus-visible,
-.collected-panel :is(summary, select, a):focus-visible {
+.collected-panel :is(summary, select, a, input, button):focus-visible {
   outline: 2px solid var(--collected-accent);
   outline-offset: 3px;
+}
+
+.collected-panel :is(summary, select, a, input, button, .collected-booklist) {
+  scroll-margin-block-start: 6rem;
 }
 
 .collected-run-name {
@@ -1467,30 +1528,63 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 .collected-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr));
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .collected-featured {
+  grid-template-columns: minmax(0, min(100%, 22rem));
   margin-bottom: 8px;
-}
-
-.collected-featured .collected-book {
-  padding-block: 12px;
-}
-
-.collected-featured .collected-book a:first-child {
-  font-weight: 700;
 }
 
 .collected-book {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 4px 16px;
-  padding: 8px 0;
-  border-top: 1px solid var(--border);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   line-height: 1.45;
+}
+
+.collected-book-link {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.collected-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  overflow: clip;
+  border-radius: 5px;
+  background: var(--panel-solid);
+  color: var(--muted);
+  text-align: center;
+}
+
+.collected-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.collected-cover img[hidden] {
+  display: none;
+}
+
+.collected-featured .collected-book-link {
+  grid-template-columns: minmax(62px, 34%) minmax(0, 1fr);
+  align-items: center;
 }
 
 .collected-panel a {
@@ -1524,7 +1618,8 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 @media (max-width: 760px) {
-  .collected-panel {
+  .collected-panel,
+  .collected-panel :is(summary, select, a, input, button, .collected-booklist) {
     scroll-margin-block-start: 12px;
   }
 
@@ -1536,9 +1631,6 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
     grid-column: 2;
   }
 
-  .collected-book {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 400px) {

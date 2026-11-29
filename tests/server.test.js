@@ -38,6 +38,24 @@ test("temporary HTTP server authorizes UI and bridge without contacting Telegram
   const { token } = await response.json();
   const headers = { "x-spider-token": token, "content-type": "application/json", origin };
   assert.equal((await call("/api/dashboard", headers)).status, 200);
+  const coverage = async () => (await call("/api/spider-collected", headers)).json();
+  assert.equal((await call("/api/spider-collected")).status, 401);
+  const importedUrl = "https://www.panini.es/shp_esp_es/synthetic-sclmh999-es01.html";
+  assert.equal((await coverage()).books.some(book => book.source === importedUrl), false);
+  service.importPaniniCatalog = async ({ onProduct }) => {
+    await onProduct({
+      title: "Synthetic oversized weekly import", productUrl: importedUrl, containsRaw: "Web of Spider-Man 104-105",
+      publicationDate: "2026-11-25", pages: 512, formatLabel: "Cartoné", isbn: "9788000990911",
+      coverImageUrl: "https://www.panini.es/media/catalog/product/test.jpg"
+    });
+    await onProduct({ title: "Synthetic oversized weekly import", productUrl: importedUrl });
+    return { scannedPages: 1, catalogPages: 1, processedProducts: 1, errors: [] };
+  };
+  service.importUniversoMarvelCatalog = async () => ({ errors: [] });
+  await service.performPaniniImport({ triggerSource: "weekly" });
+  const added = (await coverage()).books.find(book => book.source === importedUrl);
+  assert.equal(added.issues.web, "104,105");
+  assert.match(added.cover, /test\.jpg$/);
   assert.equal((await call("/api/telegram/debug", { "x-spider-token": token })).status, 200);
   assert.equal((await call("/api/dashboard", { ...headers, origin: "null" })).status, 403);
   response = await call("/api/spanish-editions", headers, { method: "POST", body: JSON.stringify({ title: "Synthetic", publisher: "Fake" }) });

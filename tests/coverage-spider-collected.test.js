@@ -1,0 +1,177 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { test } = require("node:test");
+const { getCollectedCoverage } = require("../src/spider-collected");
+const { estimateSharedCollections } = require("../src/spider-collected-estimates");
+
+const asOf = new Date("2026-11-29T12:00:00+01:00");
+const item = (series_name, volume_number, issue_number, release_date, issue_label = String(issue_number)) =>
+  ({ series_name, volume_number, issue_number, release_date, issue_label });
+
+function setup(t, catalog, products) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "spider-collected-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const manual = path.join(directory, "spider-collected-overrides.json");
+  return {
+    read: (date = asOf) => getCollectedCoverage({
+      listCatalogIssuesForPaniniMatching: () => catalog,
+      listCollectedPaniniProducts: () => products
+    }, directory, date),
+    write: (payload) => fs.writeFileSync(manual, JSON.stringify(payload), "utf8")
+  };
+}
+
+function product(title, number, containsRaw, overrides = {}) {
+  return {
+    title, containsRaw, pages: 530, isbn: String(9788000000000 + number), formatLabel: "Cartoné",
+    date: "2026-11-26", productUrl: `https://www.panini.es/shp_esp_es/fixture-sclmh${number}-es01.html`,
+    coverImageUrl: "https://www.panini.es/media/catalog/product/example.jpg?utm_id=discard",
+    ...overrides
+  };
+}
+
+test("the expanded US catalog groups continuations and keeps distinct volume and legacy numbering", (t) => {
+  const { read } = setup(t, [
+    item("Amazing Spider-Man", 7, 12, "2025-08-13"),
+    item("Amazing Spider-Man", 7, 1004, "2026-11-25"),
+    item("Amazing Spider-Man", 7, 1005, "2026-12-09"),
+    item("Amazing Spider-Man", 7, 12, "2025-08-13", "12.1"),
+    item("Peter Parker, The Spectacular Spider-Man", 1, 42, "1980-08-10"),
+    item("Peter Parker, Spider-Man", 1, 156, "2012-08-10"),
+    item("Peter Parker: The Spectacular Spider-Man", 1, 311, "2018-08-10"),
+    item("Peter Parker, The Spectacular Spider-Man Annual", 1, 1, "1979-08-10"),
+    item("Peter Parker: The Spectacular Spider-Man Annual", 1, 1, "2018-08-10"),
+    item("Marvel Knights: Spider-Man", 1, 21, "2005-08-10"),
+    item("Spider-Man and Wolverine", 1, 1, "2003-08-10"),
+    item("Spider-Man & Wolverine", 1, 1, "2025-08-10"),
+    item("Spider-Gwen", 1, 1, "2015-01-01"),
+    item("Spider-Gwen", 2, 1, "2015-11-01"),
+    item("All-New Spider-Gwen: The Ghost-Spider", 1, 1, "2025-08-01"),
+    item("Spider-Girl (UK)", 1, 1, "2010-01-01"),
+    item("Spider-Man", 1, -1, "1997-08-01"),
+    item("Spider-Man", 0, 1, "2000-08-01"),
+    item("Spider-Man Noir", 3, 1, null),
+    item("Amazing Fantasy", 1, 15, "1962-08-01"),
+    item("Captain America", 1, 16, "1962-08-01")
+  ], []);
+  const result = read();
+  const run = id => result.runs.find(item => item.id === id);
+  assert.deepEqual(result.runs.filter(item => /^amazing(?:-\d)?$/.test(item.id)).map(item => item.total).sort((a, b) => a - b),
+    [2, 18, 44, 70, 93, 259, 441]);
+  assert.deepEqual(run("amazing-7").numbers, [12, 1004]);
+  assert.equal(run("web").family, run("team").family);
+  assert.equal(run("spectacular").total, 263);
+  assert.equal(run("amazing-2").numbers.includes(59), false);
+  assert.equal(run("ultimate-spider-man-3").total, 24);
+  assert.notEqual(run("ultimate-spider-man-1").family, run("ultimate-spider-man-3").family);
+  assert.equal(run("ghost-spider-1"), undefined);
+  assert.ok(run("spider-man-and-wolverine-2025"));
+  assert.ok(run("peter-parker-the-spectacular-spider-man-annual-2018"));
+  assert.equal(result.runs.length, new Set(result.runs.map(item => item.id)).size);
+  assert.equal(run("amazing-fantasy-1").total, 1);
+  assert.ok(result.runs.some(run => run.title.includes("Spider-Gwen")));
+  assert.deepEqual(result.runs.filter(item => item.cloneReplacement).map(item => item.total).sort(), [1, 2, 2, 2, 4]);
+  assert.match(result.groups.find(group => group.id === "unlimited").reading, /Scarlet Spider Unlimited/);
+  assert.equal(read(new Date("2000-06-01T12:00:00Z")).asOf, "2026-11-29");
+});
+
+test("only unambiguous full numbers from valid hardcover listings enter the estimates", (t) => {
+  const catalog = [item("Spider-Man Noir", 1, 1, "2009-01-01"), item("Spider-Man Noir", 2, 1, "2020-01-01"),
+    item("Spider-Man 2099", 1, 1, "1992-04-01"), item("Spider-Man 2099", 1, 2, "1992-05-01"), item("Spider-Man 2099", 3, 1, "2016-04-01")];
+  const volumes = [
+    product("Fixture 1", 991,
+      "Con Web of Spider-Man #104 a #105, #107 y #108, The Amazing Spider-Man (1963) #394-396 y material de The Spectacular Spider-Man 204; Spider-Man 2099 (1992) 1-2"),
+    product("Fixture 1", 991, "Web of Spider-Man 110", { productUrl: "https://www.panini.es/shp_esp_es/reprint-sclmh991y-es01.html" }),
+    product("Ambiguous reboot", 992, "The Amazing Spider-Man #1-2; Spider-Man Noir #1; Web of Spider-Man v2, 104; The Amazing Spider-Man 407 (1ª historia); The Amazing Spider-Man 408.1"),
+    product("Web correctly announced", 993, "Web of Spider-Man Vol. 1, #110-111", { date: "2026-12-03" }),
+    product("Rejected publisher", 994, "Web of Spider-Man 120", { productUrl: "https://other.test/fixture" }),
+    product("Rejected small hardcover", 995, "Web of Spider-Man 120", { pages: 350 }),
+    product("Named integral", 996, "Web of Spider-Man 120", { pages: 250, productUrl: "https://www.panini.es/shp_esp_es/fixture-smain996-es01.html" }),
+    product("Rejected thin integral", 997, "Web of Spider-Man 122", { pages: 220, productUrl: "https://www.panini.es/shp_esp_es/fixture-smain997-es01.html" }),
+    product("Rejected binding", 998, "Web of Spider-Man 120", { formatLabel: "Rústica" }),
+    product("Rejected incomplete content", 999, " ", {}),
+    product("Rejected absent date", 1000, "Web of Spider-Man 120", { date: "" }),
+    product("Unrelated unknown line", 1001, "Web of Spider-Man 125", { productUrl: "https://www.panini.es/shp_esp_es/fixture.html" }),
+    product("Trusted listing with bad cover", 1002, "Web of Spider-Man 123", { coverImageUrl: "https://www.panini.es/not-a-cover.jpg" }),
+    product("Universe only", 1003, "Web of Spider-Man Vol.1 #114", {
+      title: "Marvel Héroes: Web fixture", productUrl: "https://fichas.universomarvel.com/esp/fixture.html",
+      coverImageUrl: "https://fichas.universomarvel.com/esp/portadas/fixture.jpg" }),
+    product("Fixture seed latest", 1004, "Web of Spider-Man 71-100", {
+      productUrl: "https://www.panini.es/shp_esp_es/marvel-h-roes-la-telara-a-de-spiderman-el-nombre-de-la-rosa-sclmh236-es01.html",
+      coverImageUrl: "", date: "2026-11-27" }),
+    product("Fixture foreign source", 1005, "Web of Spider-Man 129", { coverImageUrl: "https://untrusted.test/test.jpg" }),
+    product("Fixture omnibus", 1006, "Marvel Knights: Spider-Man 3", { productUrl: "https://www.panini.es/shp_esp_es/test-somni981-es01.html" }),
+    product("Fixture Gold", 1007, "Marvel Team-Up (1972) 101", { productUrl: "https://www.panini.es/shp_esp_es/test-sclam981-es01.html" })
+  ];
+  const { read, write } = setup(t, catalog, volumes);
+  const result = read();
+  const found = (title, values = result) => values.books.find(book => book.title === title);
+  assert.deepEqual(found("Fixture 1").issues, { web: "104,105,107,108", amazing: "394,395,396", "spider-man-2099-1": "1,2" });
+  assert.equal(found("Fixture 1").cover, "https://www.panini.es/media/catalog/product/example.jpg");
+  assert.equal(result.books.filter(book => book.title === "Fixture 1").length, 1);
+  assert.equal(found("Ambiguous reboot"), undefined);
+  assert.ok(found("Web correctly announced"));
+  assert.ok(found("Named integral"));
+  assert.equal(found("Rejected thin integral"), undefined);
+  assert.equal(found("Trusted listing with bad cover").cover, "");
+  assert.equal(found("Fixture foreign source").cover, "");
+  assert.equal(found("Fixture omnibus").line, "Marvel Omnibus");
+  assert.equal(found("Fixture omnibus").issues["marvel-knights-spider-man-1"], "3");
+  assert.equal(found("Fixture Gold").line, "Marvel Gold");
+  assert.ok(found("Marvel Héroes: Web fixture"));
+  assert.equal(found("La Telaraña de Spiderman: El nombre de La Rosa").date, "2026-11-27");
+  const override = {
+    title: "Correction checked with publisher", source: volumes[0].productUrl, date: "2026-11-26",
+    isbn: volumes[0].isbn, issues: { web: "104-106" }, cover: volumes[0].coverImageUrl
+  };
+  write([override]);
+  const corrected = read();
+  assert.deepEqual(found(override.title, corrected).issues, { web: "104-106" });
+  assert.equal(found("Fixture 1", corrected), undefined);
+  assert.equal(found(override.title, corrected).line, "Panini");
+  write([{ ...override, source: "javascript:invalid()" }]);
+  assert.throws(() => read(), /inválidos/);
+  for (const issues of [{}, { unknown: "104" }, { web: "a" }, { web: "130" }, { web: "112-109" }, { web: 104 }]) {
+    write([{ ...override, issues }]);
+    assert.throws(() => read(), /inválidos/);
+  }
+  write([{ ...override, line: "Marvel Héroes", pages: 800 }]);
+  assert.equal(found(override.title, read()).pages, 800);
+  const latest = found("La Telaraña de Spiderman: El nombre de La Rosa");
+  write([{ ...override, isbn: undefined, source: latest.source }]);
+  assert.equal(found("La Telaraña de Spiderman: El nombre de La Rosa", read()), undefined);
+  write([{ ...override, issues: undefined }]);
+  assert.throws(() => read(), /inválidos/);
+  write({});
+  assert.throws(() => read(), /lista/);
+});
+
+test("projections use dated overlapping gaps, shared precedent size, and disjoint assignments", () => {
+  const presentRun = (id, dates) => ({ id, dates: new Map(dates), numbers: Array.from({ length: 8 }, (_, i) => i + 1) });
+  const runs = [
+    presentRun("web", [[3, "1993-01-05"], [4, "1993-02-05"], [5, "1993-03-05"], [6, "1994-01-05"]]),
+    presentRun("spectacular", [[3, "1993-03-15"], [4, "1993-04-15"], [5, "1994-01-15"], [6, "1994-02-15"]]),
+    presentRun("amazing", [[3, "1993-06-01"], [4, "1994-07-01"], [5, "1994-08-01"], [6, "1995-01-01"]])
+  ];
+  const history = [
+    { title: "Older cross-series book", source: "https://www.panini.es/one", issues: { web: "1,2", spectacular: "1,2", amazing: "1,2", absent: "1" } },
+    { title: "Second precedent", source: "https://www.panini.es/two", date: "2022-08-01", issues: { web: "1", spectacular: "1", amazing: "1" } },
+    { title: "Narrower pattern", source: "https://www.panini.es/three", issues: { web: "1", spectacular: "2" } },
+    { title: "Already announced", date: "2026-12-12", issues: { web: "5", spectacular: "6" } },
+    { title: "Single series", issues: { amazing: "5" } }
+  ];
+  const plan = estimateSharedCollections(runs, history, "2026-11-29", (spec) => spec.split(",").map(Number));
+  assert.equal(plan.length, 1);
+  assert.deepEqual(plan[0].issues, { amazing: [3, 4], spectacular: [3, 4, 5], web: [3, 4, 6] });
+  assert.deepEqual(plan[0].years, ["1993", "1994"]);
+  assert.equal(plan[0].size, 8);
+  assert.deepEqual(plan[0].estimate, [2, 3]);
+  assert.deepEqual(plan[0].precedents.map((book) => book.size), [6, 3]);
+  const secondPlan = estimateSharedCollections([
+    ...runs, presentRun("new", [[7, "1996-01-01"], [8, "1996-02-01"]]),
+    presentRun("second", [[7, "1996-01-01"]])
+  ], [...history, { title: "Another pattern", issues: { new: "1", second: "1" } }], "2026-11-29", spec => spec.split(",").map(Number));
+  assert.deepEqual(secondPlan.map(candidate => candidate.size), [8, 3]);
+});
