@@ -102,6 +102,30 @@ test("full browser entry point boots real markup and renders dates, dialogs, tab
   assert.ok(e.resultsMeta.textContent.includes("22"));
 });
 
+test("collected runs open by URL and share the tab order and keyboard navigation", async t => {
+  const h = await browser("#tomos-spiderman"); t.after(() => h.dom.window.close());
+  const { document, KeyboardEvent } = h.w;
+  const tab = document.getElementById("tab-collected");
+  const panel = document.getElementById("tomos-spiderman");
+  assert.equal(h.state.activeTab, "collected");
+  assert.equal(panel.hidden, false);
+  assert.equal(tab.getAttribute("aria-selected"), "true");
+  assert.equal(tab.tabIndex, 0);
+  function press(key, expected) {
+    const active = document.querySelector('[aria-selected="true"]');
+    active.dispatchEvent(new KeyboardEvent("keydown", { key, cancelable: true }));
+    assert.equal(h.state.activeTab, expected);
+    assert.equal(document.activeElement.id, `tab-${expected}`);
+  }
+  tab.focus();
+  for (const [key, expected] of [
+    ["Enter", "collected"], ["End", "tracking"], ["ArrowRight", "usa"],
+    ["ArrowLeft", "tracking"], ["Home", "usa"], ["ArrowRight", "spanish"],
+    ["ArrowRight", "collected"]
+  ]) press(key, expected);
+  assert.equal(h.w.location.hash, "#tomos-spiderman");
+});
+
 test("dashboard, catalog character scopes and import statuses render all operational states", async t => {
   const h = await browser(); t.after(() => h.dom.window.close()); const { state: s, elements: e, run } = h;
   s.dashboard = null; run("renderStats();renderQuarterlyRefreshStatus();renderPending()");

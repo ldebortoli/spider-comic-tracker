@@ -2236,12 +2236,13 @@ function wireSpanishEditionEvents() {
 }
 
 function activateAppTab(name, { updateHash = true } = {}) {
-  const validName = ["usa", "spanish", "tracking"].includes(name) ? name : "usa";
+  const validName = Object.hasOwn(appTabAnchors, name) ? name : "usa";
   state.activeTab = validName;
   for (const tab of elements.appTabs) {
     const active = tab.dataset.appTab === validName;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", active ? "true" : "false");
+    tab.tabIndex = active ? 0 : -1;
   }
   for (const panel of elements.appTabPanels) {
     const active = panel.dataset.appTabPanel === validName;
@@ -2249,15 +2250,35 @@ function activateAppTab(name, { updateHash = true } = {}) {
     panel.hidden = !active;
   }
   if (updateHash) {
-    const hash = validName === "spanish" ? "#spanish-editions" : validName === "tracking" ? "#seguimiento" : "#issues-usa";
-    history.replaceState(null, "", hash);
+    history.replaceState(null, "", appTabAnchors[validName]);
   }
 }
 
+const appTabAnchors = {
+  usa: "#issues-usa",
+  spanish: "#spanish-editions",
+  collected: "#tomos-spiderman",
+  tracking: "#seguimiento"
+};
+
 function wireAppTabs() {
-  for (const tab of elements.appTabs) {
+  const tabs = [...elements.appTabs];
+  tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activateAppTab(tab.dataset.appTab));
-  }
+    tab.addEventListener("keydown", (event) => {
+      const targets = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const target = tabs[targets[event.key]];
+      activateAppTab(target.dataset.appTab);
+      target.focus();
+    });
+  });
   for (const link of elements.tabOpenLinks) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
@@ -2265,11 +2286,7 @@ function wireAppTabs() {
       document.querySelector(".app-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
-  const initialTab = location.hash === "#spanish-editions"
-    ? "spanish"
-    : location.hash === "#seguimiento"
-      ? "tracking"
-      : "usa";
+  const initialTab = Object.keys(appTabAnchors).find((name) => appTabAnchors[name] === location.hash);
   activateAppTab(initialTab, { updateHash: false });
 }
 

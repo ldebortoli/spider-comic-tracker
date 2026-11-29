@@ -34,12 +34,13 @@
       </section>
 
       <nav class="app-tabs" role="tablist" aria-label="Secciones de la aplicación">
-        <button class="app-tab is-active" type="button" role="tab" aria-selected="true" data-app-tab="usa">Issues USA</button>
-        <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="spanish">Panini y ediciones en español</button>
-        <button class="app-tab" type="button" role="tab" aria-selected="false" data-app-tab="tracking">Seguimiento complementario</button>
+        <button id="tab-usa" class="app-tab is-active" type="button" role="tab" aria-controls="issues-usa" aria-selected="true" data-app-tab="usa">Issues USA</button>
+        <button id="tab-spanish" class="app-tab" type="button" role="tab" aria-controls="spanish-editions" aria-selected="false" data-app-tab="spanish">Panini y ediciones en español</button>
+        <button id="tab-collected" class="app-tab" type="button" role="tab" aria-controls="tomos-spiderman" aria-selected="false" data-app-tab="collected">Tomos grandes</button>
+        <button id="tab-tracking" class="app-tab" type="button" role="tab" aria-controls="seguimiento" aria-selected="false" data-app-tab="tracking">Seguimiento complementario</button>
       </nav>
 
-      <section class="panel catalog-panel app-tab-panel is-active" data-app-tab-panel="usa">
+      <section id="issues-usa" class="panel catalog-panel app-tab-panel is-active" data-app-tab-panel="usa" role="tabpanel" aria-labelledby="tab-usa">
         <div class="section-heading">
           <div>
             <p class="eyebrow">Catálogos de apariciones</p>
@@ -169,7 +170,7 @@
         </div>
       </section>
 
-      <section id="spanish-editions" class="panel spanish-editions-panel app-tab-panel" data-app-tab-panel="spanish" hidden>
+      <section id="spanish-editions" class="panel spanish-editions-panel app-tab-panel" data-app-tab-panel="spanish" role="tabpanel" aria-labelledby="tab-spanish" hidden>
         <div class="section-heading">
           <div>
             <p class="eyebrow">Panini, Salvat y otras editoriales</p>
@@ -240,7 +241,40 @@
         </div>
       </section>
 
-      <div class="app-tab-panel" data-app-tab-panel="tracking" hidden>
+      <section id="tomos-spiderman" class="panel collected-panel app-tab-panel" data-app-tab-panel="collected" role="tabpanel" aria-labelledby="tab-collected" hidden>
+        <div class="collected-header">
+          <div>
+            <h2 id="collected-title">Tomos grandes de Spiderman</h2>
+            <p id="collected-intro" class="muted">Cobertura de las series clásicas en tomos de Panini España.</p>
+          </div>
+          <label class="collected-language">
+            <span id="collected-language-label">Idioma de esta sección</span>
+            <select id="collected-language" aria-labelledby="collected-language-label">
+              <option value="es" lang="es">Español</option>
+              <option value="en" lang="en">English</option>
+              <option value="pt" lang="pt">Português</option>
+              <option value="fr" lang="fr">Français</option>
+              <option value="it" lang="it">Italiano</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="ru" lang="ru">Русский</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="zh" lang="zh-Hans">简体中文</option>
+            </select>
+          </label>
+        </div>
+        <div id="collected-series" class="collected-series"></div>
+        <details class="collected-method">
+          <summary id="collected-method-title">Qué se cuenta y cómo se estima</summary>
+          <p id="collected-method-scope"></p>
+          <p id="collected-method-estimate"></p>
+          <ul class="collected-method-sources">
+            <li><a id="collected-guide" href="https://www.panini.es/shp_esp_es/blog/guias-de-lectura-indice-colecciones-marvel/" target="_blank" rel="noopener noreferrer">Guías de lectura Marvel (Panini)</a></li>
+            <li><a id="collected-plan" href="https://www.panini.es/media/paniniFiles/AVANCE_PLAN_MARVEL_2026.pdf" target="_blank" rel="noopener noreferrer">Plan editorial 2026 (Panini)</a></li>
+          </ul>
+        </details>
+      </section>
+
+      <div id="seguimiento" class="app-tab-panel" data-app-tab-panel="tracking" role="tabpanel" aria-labelledby="tab-tracking" hidden>
       <section class="panel weekly-heading">
         <p class="eyebrow">Seguimiento complementario</p>
         <h2>Revisión semanal de líneas y personajes</h2>
@@ -685,6 +719,8 @@
     </dialog>
 
     <script src="/local-api.js" defer></script>
+    <script src="/spider-collected-data.js" defer></script>
     <script src="/app.js" defer></script>
+    <script src="/spider-collected.js" defer></script>
   </body>
 </html>

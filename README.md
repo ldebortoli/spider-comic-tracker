@@ -262,7 +262,13 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.7**)
+## Version actual y validacion (version **0.1.8**)
+
+La pestaña **Tomos grandes** compara los números regulares USA de cinco series
+clásicas con los recopilatorios de Panini España. Muestra los rangos completos,
+los huecos, los próximos tomos anunciados y una estimación por serie. Los datos
+de cada tomo, con su fuente y la fecha de corte, están en
+`public/spider-collected-data.js`.
 
 Panini reintenta hasta tres veces las lecturas del navegador ante tiempos de espera,
 cortes transitorios de conexión y HTTP 429/5xx. Cada intento usa una página nueva
