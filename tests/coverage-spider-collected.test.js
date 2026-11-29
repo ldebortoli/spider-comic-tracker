@@ -69,6 +69,9 @@ test("the expanded US catalog groups continuations and keeps distinct volume and
   assert.equal(run("ghost-spider-1"), undefined);
   assert.ok(run("spider-man-and-wolverine-2025"));
   assert.ok(run("peter-parker-the-spectacular-spider-man-annual-2018"));
+  assert.equal(run("peter-parker-the-spectacular-spider-man-annual-2018").family, "spectacular");
+  assert.deepEqual(run("spectacular-spider-man-annual-1").numbers, Array.from({ length: 14 }, (_, index) => index + 1));
+  assert.equal(run("amazing-spider-man-annual-1").numbers.includes(1995), false);
   assert.equal(result.runs.length, new Set(result.runs.map(item => item.id)).size);
   assert.equal(run("amazing-fantasy-1").total, 1);
   assert.ok(result.runs.some(run => run.title.includes("Spider-Gwen")));
@@ -146,6 +149,33 @@ test("only unambiguous full numbers from valid hardcover listings enter the esti
   assert.throws(() => read(), /inválidos/);
   write({});
   assert.throws(() => read(), /lista/);
+});
+
+test("weekly Panini annuals keep shorthand and dated issues distinct, and skip the superseded Stern edition", (t) => {
+  const catalog = [
+    item("Amazing Spider-Man Annual", 3, 1, "2014-12-10"),
+    item("Peter Parker: Spider-Man Annual", 1, 1999, "1999-06-23"),
+    item("Peter Parker: Spider-Man Annual", 1, 2000, "2000-10-04"),
+    item("Spider-Man Noir", 1, 1, "2009-01-01"),
+    item("Miles Morales: Spider-Man Annual", 2, 1, "2024-08-21")
+  ];
+  const { read } = setup(t, catalog, [
+    product("Marvel Gold. Marvel Team-Up 5", 952, "Marvel Team-Up 91-115 y Annual 3-4"),
+    product("Dated annuals", 953, "Peter Parker: Spider-Man Annual '99 y ’00; The Amazing Spider-Man Annual '97"),
+    product("Unverified excerpt", 954, "Web of Spider-Man Annual #10 (1ª Historia); material de Amazing Spider-Man Annual 28"),
+    product("Unmatched annual", 957, "Spider-Man Noir 1 and Annual 1"),
+    product("Stern first printing", 955, "Amazing Spider-Man 224-251 y Annual 16-17", { isbn: "9788490242575" }),
+    product("Old SKU without ISBN", 956, "Amazing Spider-Man 224-251", {
+      isbn: "", productUrl: "https://www.panini.es/shp_esp_es/first-edition-sclmh044-es01.html" })
+  ]);
+  const { books, runs } = read();
+  assert.deepEqual(books.find(book => book.title.endsWith("Team-Up 5")).issues, { team: Array.from({ length: 25 }, (_, i) => i + 91).join(","), "marvel-team-up-annual-1": "3,4" });
+  assert.deepEqual(books.find(book => book.title === "Dated annuals").issues,
+    { "peter-parker-spider-man-annual-1": "1999,2000", "amazing-spider-man-annual-1": "1997" });
+  assert.equal(runs.find(run => run.id === "peter-parker-spider-man-annual-1").family, "spider");
+  assert.equal(runs.find(run => run.id === "miles-morales-spider-man-annual-2").family, "miles");
+  assert.deepEqual(books.find(book => book.title === "Unmatched annual").issues, { "spider-man-noir-1": "1" });
+  assert.equal(books.some(book => /Unverified excerpt|Stern first printing|Old SKU/.test(book.title)), false);
 });
 
 test("projections use dated overlapping gaps, shared precedent size, and disjoint assignments", () => {

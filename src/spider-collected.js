@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { collectedAsOf, collectedBooks, collectedRuns } = require("../public/spider-collected-data");
+const { collectedAsOf, collectedBooks, collectedRuns, collectedClassicAnnuals } = require("../public/spider-collected-data");
 const { normalizeText } = require("./utils");
 const { estimateSharedCollections } = require("./spider-collected-estimates");
 
@@ -70,6 +70,7 @@ const editorialGroups = new Map([
   ["spider-man", "spider"], ["spider-man unlimited", "unlimited"],
   ["miles morales spider-man", "miles"], ["spider-gwen", "gwen"]
 ]);
+const classicAnnuals = new Map(collectedClassicAnnuals.map((annual) => [annual.name.toLowerCase(), annual]));
 
 const cloneReplacements = [
   "amazing-scarlet-spider-1", "spectacular-scarlet-spider-1", "scarlet-spider-1",
@@ -100,11 +101,17 @@ function collectRuns(rows, asOf) {
     const key = runKey(name, volume);
     if (!runs.has(key)) {
       const defaultId = disambiguatedIds.get(key) || `${normalizeText(name).replaceAll(" ", "-")}-${volume}`;
-      const [id = defaultId, group, order = volume, spec, startYear] = continuities.get(key) || [];
+      const annual = /\bannual\b/i.test(name);
+      const classic = volume === 1 ? classicAnnuals.get(key.split("@")[0]) : undefined;
+      const [id = classic?.id || defaultId, group, order = volume, spec, startYear] = continuities.get(key) || [];
       const seed = definitions.get(id);
-      const family = group || editorialGroups.get(key.split("@")[0]) || normalizeText(name);
-      const fixed = seed ? rangeNumbers(`1-${seed.total}`) : spec ? rangeNumbers(spec) : [];
-      runs.set(key, { id, title: seed?.title || `${name} (Vol. ${volume})`, name, volume, family, order, seed, startYear, fixed, dates: new Map() });
+      const base = key.split("@")[0].replace(/\s+annual$/, "");
+      const parentName = annual ? base.split("/")[0] : base;
+      const sibling = annual ? continuities.get(`${parentName}@${volume}`) : undefined;
+      const family = group || classic?.family || sibling?.[1] || editorialGroups.get(parentName.replace(": ", " ")) || normalizeText(parentName);
+      const fixed = seed ? seed.numbers || rangeNumbers(`1-${seed.total}`) : spec ? rangeNumbers(spec) : [];
+      runs.set(key, { id, title: seed?.title || `${name} (Vol. ${volume})`, name, volume, family,
+        order: classic?.order ?? (annual ? (sibling?.[2] ?? volume) + 0.25 : order), annual, seed, startYear, fixed, dates: new Map() });
     }
     return runs.get(key);
   };
@@ -117,12 +124,14 @@ function collectRuns(rows, asOf) {
   for (const [name, volume] of [
     ["Web of Spider-Man", 1], ["Amazing Spider-Man", 1], ["Spectacular Spider-Man", 1], ["Marvel Team-Up", 1], ["Spider-Man", 1]
   ]) add(name, volume);
+  for (const annual of collectedClassicAnnuals) add(annual.name, 1);
   for (const row of rows) {
     const { series_name: name, volume_number: volume, issue_label: label, release_date: date, issue_number: issue } = row;
     if ((!regularSeries.test(name) && !(name === "Amazing Fantasy" && issue === 15))
       || /\((?:uk|mx|pro action)\)|\b(?:hc|tpb)\b/i.test(name)
       || !volume || issue < 0 || String(issue) !== label || !isoDay.test(date) || date > asOf) continue;
     const canonicalName = name === "Peter Parker, The Spectacular Spider-Man" ? "Spectacular Spider-Man"
+      : name === "Peter Parker, The Spectacular Spider-Man Annual" ? "Spectacular Spider-Man Annual"
       : name === "Marvel Knights: Spider-Man" ? "Marvel Knights Spider-Man" : name;
     if (name === "Peter Parker, Spider-Man" && issue === 156) continue;
     const run = add(canonicalName, volume);
@@ -166,6 +175,10 @@ function aliasesFor(runs) {
     const english = run.name.toLowerCase().replace(/^the /, "");
     aliases.set(english, [...aliases.get(english) || [], run]);
     if (run.id === "spectacular") aliases.set("peter parker, the spectacular spider-man", [run]);
+    if (run.id === "spectacular-spider-man-annual-1") {
+      aliases.set("peter parker, the spectacular spider-man annual", [run]);
+      aliases.set("peter parker, the spectacular annual", [run]);
+    }
     if (run.id === "spider") aliases.set("peter parker, spider-man", [run]);
     if (run.id === "marvel-knights-spider-man-1") aliases.set("marvel knights: spider-man", [run]);
   }
@@ -175,10 +188,13 @@ function aliasesFor(runs) {
   return { aliases, pattern };
 }
 
+const issueItem = "#?\\d{1,4}(?![\\da-z]|\\.[\\da-z])";
+const issueSpan = `${issueItem}(?:\\s*(?:-|a)\\s*${issueItem})?`;
+const issueList = `${issueSpan}(?:\\s*(?:,|\\by\\b|\\band\\b)\\s*${issueSpan})*`;
+const trailingAnnual = new RegExp(`^(?:${issueList}\\s*(?:,|\\by\\b|\\band\\b)?\\s*)?annuals?\\s+`, "i");
+
 function extractNumbers(text) {
-  const item = "#?\\d{1,4}(?![\\da-z]|\\.[\\da-z])";
-  const span = `${item}(?:\\s*(?:-|a)\\s*${item})?`;
-  const match = text.match(new RegExp(`^\\s*(${span}(?:\\s*(?:,|\\by\\b|\\band\\b)\\s*${span})*)(?!\\s*[-(]|[\\da-z]|\\.[\\da-z])`, "i"));
+  const match = text.match(new RegExp(`^\\s*(${issueList})(?!\\s*[-(]|[\\da-z]|\\.[\\da-z])`, "i"));
   if (!match) return [];
   return rangeNumbers(match[1].replace(/#/g, "").replace(/\s*(?:,|\by\b|\band\b)\s*/gi, ",").replace(/\s*(?:-|\ba\b)\s*/gi, "-"));
 }
@@ -193,15 +209,24 @@ function collectIssues(product, lookup) {
       if (year) tail = tail.slice(year[0].length);
       const volume = tail.match(/^(?:vol(?:ume)?\.?|v\.?)\s*(\d+)\s*[,.:]?\s*/);
       if (volume) tail = tail.slice(volume[0].length);
-      const issues = extractNumbers(tail);
-      if (!issues.length) continue;
-      const candidates = lookup.aliases.get(match[1]).filter((run) =>
-        (!year || run.year === Number(year[1])) &&
-        (!volume || run.volume === Number(volume[1])) &&
-        issues.every((issue) => run.numbers.includes(issue) && (run.dates.get(issue) || "") <= product.date));
-      if (candidates.length !== 1) continue;
-      const run = candidates[0];
-      mapped.set(run.id, new Set([...(mapped.get(run.id) || []), ...issues]));
+      const name = match[1];
+      const annual = / annual$/.test(name);
+      const storeIssues = (title, numbersText, isAnnual, shorthand = false) => {
+        const numbers = extractNumbers(isAnnual
+          ? numbersText.replace(/['’‘](\d{2})(?!\d)/g, (_, digits) => `${Number(digits) >= 60 ? 19 : 20}${digits}`)
+          : numbersText);
+        if (!numbers.length) return;
+        const candidates = (lookup.aliases.get(title) || []).filter((run) =>
+          (shorthand || !year || run.year === Number(year[1])) &&
+          (shorthand || !volume || run.volume === Number(volume[1])) &&
+          numbers.every((issue) => run.numbers.includes(issue) && (run.dates.get(issue) || "") <= product.date));
+        if (candidates.length !== 1) return;
+        const run = candidates[0];
+        mapped.set(run.id, new Set([...(mapped.get(run.id) || []), ...numbers]));
+      };
+      storeIssues(name, tail, annual);
+      const suffix = tail.match(trailingAnnual);
+      if (suffix) storeIssues(`${name} annual`, tail.slice(suffix[0].length), true, true);
     }
   }
   return Object.fromEntries([...mapped].map(([id, issues]) => [id, [...issues].sort((a, b) => a - b).join(",")]));
@@ -257,6 +282,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
       cover: product.cover || seed.cover, isbn: product.isbn, pages: product.pages } : seed);
   }
   for (const product of products) {
+    if (editionKey(product) === "9788490242575" || /-sclmh044-es01\.html$/i.test(product.source)) continue;
     if (!collectedLine.test(`${product.title} ${product.source}`) || books.some((book) => matchEditions(book, product))) continue;
     const issues = collectIssues(product, lookup);
     if (Object.keys(issues).length) {
@@ -267,7 +293,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
   }
   const groups = families.map(([id, title, reading, source]) => ({ id, title, reading, source }));
   return { asOf: asOf < collectedAsOf ? collectedAsOf : asOf, groups, books,
-    plans: estimateSharedCollections(runs, books, asOf, rangeNumbers),
+    plans: estimateSharedCollections(runs.filter((run) => !run.annual), books, asOf, rangeNumbers),
     runs: runs.map(({ dates, year, name, ...run }) => ({ ...run, cloneReplacement: cloneReplacements.includes(run.id) })) };
 }
 

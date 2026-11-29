@@ -7,8 +7,9 @@ const gapSeries = {
   teamUp2: ["marvel-team-up-2", "Marvel Team-Up (1997)"],
   amazing2: ["amazing-2", "The Amazing Spider-Man (1999)"],
   peter: ["peter-parker-spider-man-1", "Peter Parker: Spider-Man (1999)"],
-  amazingAnnual: ["amazing-spider-man-annual-1", "The Amazing Spider-Man Annual"],
   peterAnnual: ["peter-parker-spider-man-annual-1", "Peter Parker: Spider-Man Annual"],
+  spiderAnnual: ["spider-man-annual-1", "Spider-Man Annual"],
+  elektraAnnual: ["peter-parker-spider-man-elektra-annual-1", "Peter Parker: Spider-Man / Elektra Annual"],
   thor: ["thor-2", "Thor (1998)"],
   spiderWoman: ["spider-woman-3", "Spider-Woman (1999)"],
   goblinRevenge: ["spider-man-revenge-of-the-green-goblin-1", "Spider-Man: Revenge of the Green Goblin"],
@@ -61,6 +62,7 @@ const gapPhases = {
       title: "The Daily Bugle / Venom",
       order: [
         ["amazing", 425], ["spider", 82], ["sensational", 18], ["spectacular", 248],
+        ["amazingAnnual", 1997], ["spiderAnnual", 1997],
         ["teamUp2", 1], ["unlimited", 17],
         ["amazing", 426], ["spider", 83], ["sensational", 19], ["spectacular", 249],
         ["teamUp2", 2], ["amazing", 427], ["spider", 84], ["sensational", 20], ["spectacular", 250],
@@ -78,7 +80,7 @@ const gapPhases = {
         ["sensational", 26], ["amazing", 433], ["spider", 90], ["spectacular", 256],
         ["sensational", 27], ["amazing", 434], ["spider", 91], ["spectacular", 257],
         ["sensational", 28], ["amazing", 435], ["spider", 92], ["spectacular", 258],
-        ["amazing", 436], ["unlimited", 20]
+        ["amazingAnnual", 1998], ["amazing", 436], ["unlimited", 20]
       ]
     },
     {
@@ -86,7 +88,7 @@ const gapPhases = {
       order: [
         ["sensational", 29, 30], ["spider", 93], ["spectacular", 259, 261],
         ["unlimited", 21], ["amazing", 437], ["spider", 94], ["sensational", 31],
-        ["amazing", 438, 439], ["spider", 95], ["unlimited", 22],
+        ["amazing", 438, 439], ["spider", 95], ["elektraAnnual", 1998], ["unlimited", 22],
         ["sensational", 32], ["amazing", 440], ["spider", 96], ["spectacular", 262], ["sensational", 33],
         ["amazing", 441], ["spider", 97], ["spectacular", 263], ["spider", 98]
       ]
@@ -147,6 +149,26 @@ const gapBoundary = [
   ["Vuelta a casa · Marvel Saga TPB (Panini)", "https://www.panini.es/media/paniniFiles/2023-01-Novedades-Enero-01.pdf", "es"]
 ];
 
+const gapEstimateTitles = {
+  es: "Tomos estimados hasta Vuelta a casa", en: "Estimated volumes before Coming Home",
+  pt: "Volumes estimados até De Volta para Casa", fr: "Tomes estimés avant Retour au foyer",
+  it: "Volumi stimati prima di Tornando a casa", de: "Geschätzte Bände bis zur Heimkehr",
+  ru: "Предполагаемые тома до «Возвращения домой»", ja: "「帰郷」までの推定巻数と収録案", zh: "《归家》之前的合订本估算"
+};
+
+// One proposed book title per volume in reading order.
+const gapVolumeNames = {
+  es: "La telaraña se rompe|Tras la pista del Camaleón|Poder y responsabilidad|La telaraña de la vida y la muerte|El juicio de Peter Parker|El regreso de Spiderman|La sombra de Kaine|Revelaciones|El Duende sigue vivo|Veneno en el Daily Bugle|Crisis de identidad|La reunión de los cinco|El nuevo capítulo|El fuego de Shadrac|La venganza del Duende Verde|Historias en los márgenes",
+  en: "The Web Breaks|On the Chameleon’s Trail|Power and Responsibility|The Web of Life and Death|The Trial of Peter Parker|The Return of Spider-Man|Kaine’s Shadow|Revelations|Hobgoblin Lives|Venom at the Daily Bugle|Identity Crisis|The Gathering of Five|The Next Chapter|Shadrac’s Fire|Revenge of the Green Goblin|Stories from the Margins",
+  pt: "A teia se rompe|No rastro do Camaleão|Poder e responsabilidade|A teia da vida e da morte|O julgamento de Peter Parker|O retorno do Homem-Aranha|A sombra de Kaine|Revelações|O Duende Macabro vive|Venom no Clarim Diário|Crise de identidade|A reunião dos cinco|O novo capítulo|O fogo de Shadrac|A vingança do Duende Verde|Histórias à margem",
+  fr: "La toile se déchire|Sur la piste du Caméléon|Pouvoir et responsabilité|La toile de la vie et de la mort|Le procès de Peter Parker|Le retour de Spider-Man|L’ombre de Kaine|Révélations|Le Super-Bouffon est en vie|Venom au Daily Bugle|Crise d’identité|La réunion des cinq|Le nouveau chapitre|Le feu de Shadrac|La vengeance du Bouffon Vert|Récits en marge",
+  it: "La tela si spezza|Sulle tracce del Camaleonte|Potere e responsabilità|La tela della vita e della morte|Il processo di Peter Parker|Il ritorno di Spider-Man|L’ombra di Kaine|Rivelazioni|Hobgoblin è vivo|Venom al Daily Bugle|Crisi d’identità|Il raduno dei cinque|Il nuovo capitolo|Il fuoco di Shadrac|La vendetta di Goblin|Storie ai margini",
+  de: "Das Netz reißt|Auf der Spur des Chamäleons|Macht und Verantwortung|Das Netz von Leben und Tod|Der Prozess gegen Peter Parker|Die Rückkehr von Spider-Man|Kaines Schatten|Enthüllungen|Hobgoblin lebt|Venom beim Daily Bugle|Identitätskrise|Die Versammlung der Fünf|Das neue Kapitel|Shadracs Feuer|Die Rache des Grünen Kobolds|Geschichten am Rande",
+  ru: "Паутина рвётся|По следу Хамелеона|Сила и ответственность|Паутина жизни и смерти|Суд над Питером Паркером|Возвращение Человека-паука|Тень Кейна|Откровения|Хобгоблин жив|Веном в «Дейли Бьюгл»|Кризис личности|Собрание пятерых|Новая глава|Огонь Шадрака|Месть Зелёного гоблина|Истории на полях",
+  ja: "ほころびる蜘蛛の糸|カメレオンを追って|力と責任|生と死の蜘蛛の巣|ピーター・パーカーの裁判|スパイダーマンの帰還|ケインの影|明かされる真実|ホブゴブリンは生きている|デイリー・ビューグルのヴェノム|アイデンティティ・クライシス|五人の集い|新章|シャドラックの炎|グリーン・ゴブリンの復讐|本編の傍らの物語",
+  zh: "蛛网断裂|追踪变色龙|力量与责任|生死之网|彼得·帕克受审|蜘蛛侠归来|凯恩的阴影|真相揭晓|恶鬼仍在|号角日报的毒液|身份危机|五人集会|新的篇章|沙德拉克之火|绿魔复仇|主线之外的故事"
+};
+
 const gapGuideLabels = {
   es: ["De Web a Straczynski (1993–2001)", "Propuesta de tomos desde Web of Spider-Man #104 hasta el inicio de Straczynski. Los cruces siguen el orden de sus capítulos. Para las historias independientes, el orden es sugerido.", "Antes de la Saga del Clon", "Saga del Clon", "Después de la Saga del Clon", "Relanzamiento de 1999", "Historias paralelas", "Inicio de Straczynski y Morlun", "Bloques con números por publicar", "Por incluir en el tomo", "Ruta ya cubierta o anunciada"],
   en: ["From Web to Straczynski (1993–2001)", "This proposal runs from Web of Spider-Man #104 to the start of Straczynski’s run. Crossovers follow chapter order; standalone stories have a suggested sequence.", "Before the Clone Saga", "Clone Saga", "After the Clone Saga", "The 1999 relaunch", "Parallel stories", "The start of Straczynski’s run and Morlun", "Volumes with issues still to collect", "Issues to collect", "Covered or announced"],
@@ -160,13 +182,13 @@ const gapGuideLabels = {
 };
 
 const collectedAvailabilityLabels = {
-  es: ["Falta publicar", "Publicado en otro tomo", "Pendiente en la colección Marvel Team-Up"],
-  en: ["Awaiting publication", "Published in another book", "Pending in the Marvel Team-Up collection"],
-  pt: ["Falta publicar", "Publicado em outro volume", "Pendente na coleção Marvel Team-Up"],
-  fr: ["À publier", "Publié dans un autre tome", "En attente dans la collection Marvel Team-Up"],
-  it: ["Da pubblicare", "Pubblicato in un altro volume", "In attesa nella collana Marvel Team-Up"],
-  de: ["Noch zu veröffentlichen", "In einem anderen Band veröffentlicht", "In der Marvel-Team-Up-Reihe noch offen"],
-  ru: ["Ожидает публикации", "Опубликовано в другом томе", "Ожидает выхода в серии Marvel Team-Up"],
-  ja: ["刊行待ち", "別の巻に収録済み", "Marvel Team-Upのコレクションでは未収録"],
-  zh: ["待出版", "已在另一册出版", "Marvel Team-Up 合集待收录"]
+  es: ["Falta publicar", "Publicado en otro tomo", "Marvel Team-Up 5 (estimado)"],
+  en: ["Awaiting publication", "Published in another book", "Marvel Team-Up 5 (estimate)"],
+  pt: ["Falta publicar", "Publicado em outro volume", "Marvel Team-Up 5 (estimativa)"],
+  fr: ["À publier", "Publié dans un autre tome", "Marvel Team-Up 5 (estimation)"],
+  it: ["Da pubblicare", "Pubblicato in un altro volume", "Marvel Team-Up 5 (stima)"],
+  de: ["Noch zu veröffentlichen", "In einem anderen Band veröffentlicht", "Marvel Team-Up 5 (Schätzung)"],
+  ru: ["Ожидает публикации", "Опубликовано в другом томе", "Marvel Team-Up 5 (предполагаемый том)"],
+  ja: ["刊行待ち", "別の巻に収録済み", "Marvel Team-Up 5（推定）"],
+  zh: ["待出版", "已在另一册出版", "Marvel Team-Up 5（估算）"]
 };

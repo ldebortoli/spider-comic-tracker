@@ -1,10 +1,12 @@
 const cloneSagaSeries = {
   web: ["web", "Web of Spider-Man"],
   amazing: ["amazing", "The Amazing Spider-Man"],
+  amazingAnnual: ["amazing-spider-man-annual-1", "The Amazing Spider-Man Annual"],
   spider: ["spider", "Spider-Man"],
   spectacular: ["spectacular", "The Spectacular Spider-Man"],
   unlimited: ["spider-man-unlimited-1", "Spider-Man Unlimited"],
   sensational: ["sensational-spider-man-1", "The Sensational Spider-Man"],
+  sensationalAnnual: ["sensational-spider-man-annual-1", "The Sensational Spider-Man Annual"],
   teamUp: ["spider-man-team-up-1", "Spider-Man Team-Up"],
   scarletUnlimited: ["scarlet-spider-unlimited-1", "Scarlet Spider Unlimited"],
   webScarlet: ["web-of-scarlet-spider-1", "Web of Scarlet Spider"],
@@ -96,7 +98,8 @@ const cloneSagaVolumes = [
     order: [
       ["spectacular", 235, 236], ["sensational", 7], ["amazing", 414], ["spider", 71],
       ["spectacular", 237], ["unlimited", 13], ["teamUp", 4], ["sensational", 8],
-      ["amazing", 415], ["spider", 72], ["amazing", 416], ["sensational", 9, 10], ["spectacular", 238, 239],
+      ["amazing", 415], ["spider", 72], ["amazing", 416], ["amazingAnnual", 1996],
+      ["sensational", 9, 10], ["spectacular", 238, 239], ["sensationalAnnual", 1996],
       ["spider", 73, 74], ["amazing", 417], ["unlimited", 14], ["teamUp", 5],
       ["spectacular", 240], ["sensational", 11], ["amazing", 418], ["spider", 75],
       ["spectacular", 241], ["osbornJournal", 1]
