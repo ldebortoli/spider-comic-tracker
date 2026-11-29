@@ -1355,15 +1355,22 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   margin-bottom: 22px;
 }
 
-#collected-clone-guide {
+#collected-clone-guide,
+#collected-gap-guide {
   scroll-margin-block-start: 6rem;
 }
 
-#collected-clone-guide > h3 {
+#collected-gap-guide {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+:is(#collected-clone-guide, #collected-gap-guide) > h3 {
   margin: 0;
 }
 
-#collected-clone-guide > p {
+:is(#collected-clone-guide, #collected-gap-guide) > p {
   margin: 8px 0 14px;
   max-width: 64ch;
 }
@@ -1713,6 +1720,7 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 @media (max-width: 760px) {
   .collected-panel,
   #collected-clone-guide,
+  #collected-gap-guide,
   .collected-panel :is(summary, select, a, input, button, .collected-booklist) {
     scroll-margin-block-start: 12px;
   }

@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.12**)
+## Version actual y validacion (version **0.1.13**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -271,11 +271,15 @@ guardados por la revisión semanal existente. La grilla marca los tramos
 pendientes con «Falta publicar». Si varios tomos reúnen todas las historias
 de un número, el número cuenta una sola vez y cada ficha indica su parte.
 Un tomo vuelve a aparecer al cubrir tramos separados.
-La propia colección de Marvel Team-Up conserva sus rangos completos y
-los solapamientos se consultan en «También en».
+Los anuales tienen su propia numeración dentro de la familia de cada serie y
+se pueden consultar con el filtro «Anuales». Las ediciones de Marvel Héroes
+tienen prioridad cuando hay recopilaciones equivalentes. Marvel Team-Up
+lleva el conteo de su colección Marvel Gold y enlaza las reediciones en
+otras colecciones bajo «También en».
 
-El filtro **De Web a Straczynski** muestra los tomos propuestos desde
-Web #104 hasta Amazing vol. 2 #29 y enlaza la edición de Panini que
+**Tomos estimados hasta Vuelta a casa**, al final de la pestaña y accesible
+también desde el filtro **De Web a Straczynski**, propone nombres, números
+USA y orden de lectura desde Web #104 hasta Amazing vol. 2 #29. Enlaza la edición de Panini que
 empieza en el #30. Reutiliza los seis tomos del filtro **Saga del Clon**
 e incluye el tramo anterior, el posterior y el relanzamiento de 1999.
 La ficha de cada tomo distingue los números que faltan de las ediciones que

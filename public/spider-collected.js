@@ -6,7 +6,7 @@ const collectedCopy = {
     partial: "Solo fragmentos", announced: "Ya anunciados", books: "Qué tomo trae cada número", pages: "págs.",
     method: "Qué se cuenta y cómo se estima", guide: "Guías de lectura Marvel (Panini)", plan: "Plan editorial 2026 (Panini)",
     scope: "Cada número USA entero cuenta una vez por volumen, según el catálogo disponible. Los anuales y especiales con cabecera propia aparecen por separado. Se incluyen tomos Panini de tapa dura desde 400 páginas y desde 240 si la editorial los identifica como integral, Omnibus o colección completa. Los fragmentos quedan fuera del total.",
-    calculation: "«Falta publicar» indica que aún faltan historias por encontrar en los tomos grandes. Un número puede completarse entre varios tomos. Los tomos de 1993–2001 se estiman por arcos en «De Web a Straczynski». Las demás etapas tienen estimaciones propias."
+    calculation: "«Falta publicar» indica que faltan historias en los tomos grandes. Un número puede completarse entre varios tomos. Marvel Team-Up lleva el conteo de su colección Marvel Gold. La estimación hasta Vuelta a casa está al final."
   },
   en: {
     tab: "Oversized collections", title: "Spider-Man oversized collections", language: "Section language",
@@ -15,7 +15,7 @@ const collectedCopy = {
     partial: "Excerpts only", announced: "Announced", books: "Which book collects each issue", pages: "pp.",
     method: "What counts and how we estimate", guide: "Marvel reading guides (Panini)", plan: "2026 publishing plan (Panini)",
     scope: "Each complete US issue counts once per volume in the available catalog. Annuals and specials with their own titles appear separately. Panini hardcovers start at 400 pages, or 240 when the publisher calls them an integral, omnibus or complete collection. Excerpts stay outside the totals.",
-    calculation: "“Awaiting publication” means some stories have yet to be found in the oversized collections. An issue can be complete across several books. The 1993–2001 proposal groups story arcs under “From Web to Straczynski”. Other periods have separate estimates."
+    calculation: "“Awaiting publication” means stories still need collecting. An issue can be complete across several books. Marvel Team-Up tracks its Marvel Gold line. The estimate before Coming Home appears below."
   },
   pt: {
     tab: "Volumes grandes", title: "Volumes grandes do Homem-Aranha", language: "Idioma desta seção",
@@ -24,7 +24,7 @@ const collectedCopy = {
     partial: "Apenas trechos", announced: "Já anunciados", books: "Qual volume traz cada edição", pages: "págs.",
     method: "O que conta e como estimamos", guide: "Guias de leitura Marvel (Panini)", plan: "Plano editorial de 2026 (Panini)",
     scope: "Cada edição completa dos EUA conta uma vez por volume no catálogo disponível. Anuais e especiais com título próprio aparecem à parte. Contam as edições Panini em capa dura a partir de 400 páginas, ou de 240 para integrais, omnibus e coleções completas. Trechos ficam fora dos totais.",
-    calculation: "“Falta publicar” indica que ainda há histórias por localizar nas coletâneas. Uma edição pode ser completada com vários volumes. A proposta de 1993–2001 reúne arcos em “De Web a Straczynski”. As outras fases têm estimativas próprias."
+    calculation: "“Falta publicar” indica que ainda há histórias por reunir. Uma edição pode ser completada em vários volumes. Marvel Team-Up acompanha a coleção Marvel Gold. A estimativa até De Volta para Casa aparece no fim."
   },
   fr: {
     tab: "Intégrales", title: "Les intégrales Spider-Man", language: "Langue de la rubrique",
@@ -33,7 +33,7 @@ const collectedCopy = {
     partial: "Extraits uniquement", announced: "Déjà annoncés", books: "Les numéros dans chaque tome", pages: "p.",
     method: "Périmètre et mode de calcul", guide: "Guides de lecture Marvel (Panini)", plan: "Programme éditorial 2026 (Panini)",
     scope: "Chaque numéro américain complet compte une fois par volume du catalogue disponible. Les annuels et hors-séries ayant leur propre titre apparaissent à part. Le seuil est de 400 pages pour les éditions cartonnées Panini et de 240 pour les intégrales, omnibus et collections complètes. Les extraits sont exclus.",
-    calculation: "« À publier » indique que certains récits restent à retrouver dans les intégrales. Un numéro peut être complet en plusieurs tomes. La proposition de 1993–2001 regroupe les récits dans « De Web à Straczynski ». Les autres périodes ont leurs propres estimations."
+    calculation: "« À publier » indique qu’il reste des récits à recueillir. Un numéro peut être complet en plusieurs tomes. Marvel Team-Up suit sa collection Marvel Gold. L’estimation avant Retour au foyer figure en bas."
   },
   it: {
     tab: "Volumi integrali", title: "I volumi integrali di Spider-Man", language: "Lingua della sezione",
@@ -42,7 +42,7 @@ const collectedCopy = {
     partial: "Solo estratti", announced: "Già annunciati", books: "In quale volume si trova ogni numero", pages: "pp.",
     method: "Criteri di conteggio e stima", guide: "Guide di lettura Marvel (Panini)", plan: "Piano editoriale 2026 (Panini)",
     scope: "Ogni numero USA integrale conta una volta per volume nel catalogo disponibile. Annual e speciali con testata propria sono indicati a parte. Rientrano le edizioni Panini in cartonato da 400 pagine, o da 240 per integrali, omnibus e raccolte complete. Gli estratti sono esclusi.",
-    calculation: "«Da pubblicare» indica che alcune storie sono ancora da trovare nelle raccolte. Un numero può essere completo anche se ripartito tra più volumi. La proposta 1993–2001 raggruppa gli archi in «Da Web a Straczynski». Gli altri periodi hanno stime proprie."
+    calculation: "«Da pubblicare» indica che restano storie da raccogliere. Un numero può essere completo in più volumi. Marvel Team-Up segue la collana Marvel Gold. La stima fino a Tornando a casa è in fondo."
   },
   de: {
     tab: "Sammelbände", title: "Spider-Man im Sammelband", language: "Sprache dieses Bereichs",
@@ -51,7 +51,7 @@ const collectedCopy = {
     partial: "Nur Auszüge", announced: "Bereits angekündigt", books: "Welche Ausgabe in welchem Band steht", pages: "S.",
     method: "Zählweise und Schätzung", guide: "Marvel-Leseführer (Panini)", plan: "Verlagsprogramm 2026 (Panini)",
     scope: "Jede vollständige US-Ausgabe zählt einmal pro Band im verfügbaren Katalog. Jahrbücher und Specials mit eigenem Titel erscheinen separat. Panini-Hardcover zählen ab 400 Seiten, Integralausgaben, Omnibusse und Gesamtausgaben ab 240. Auszüge bleiben außen vor.",
-    calculation: "„Noch zu veröffentlichen“ bedeutet, dass in den Sammelbänden noch Geschichten fehlen. Eine Ausgabe kann über mehrere Bände hinweg vollständig vorliegen. Der Vorschlag für 1993–2001 bündelt Handlungsbögen unter „Von Web bis Straczynski“. Andere Zeiträume werden getrennt geschätzt."
+    calculation: "„Noch zu veröffentlichen“ bedeutet, dass noch Geschichten fehlen. Mehrere Bände können eine Ausgabe vervollständigen. Marvel Team-Up folgt seiner Marvel-Gold-Reihe. Die Schätzung bis zur Heimkehr steht unten."
   },
   ru: {
     tab: "Большие сборники", title: "Большие сборники о Человеке-пауке", language: "Язык раздела",
@@ -60,7 +60,7 @@ const collectedCopy = {
     partial: "Только фрагменты", announced: "Уже анонсированы", books: "В каких томах искать выпуски", pages: "стр.",
     method: "Как считаются выпуски и тома", guide: "Путеводители по комиксам Marvel (Panini)", plan: "Издательский план на 2026 год (Panini)",
     scope: "Каждый полный американский выпуск в доступном каталоге учитывается один раз в рамках своего тома. Ежегодники и спецвыпуски с собственными названиями показаны отдельно. Учитываются сборники Panini в твёрдом переплёте от 400 страниц и полные издания, интегралы и омнибусы от 240 страниц. Фрагменты не учитываются.",
-    calculation: "«Ожидает публикации» означает, что некоторые истории ещё не найдены в сборниках. Выпуск может быть полностью собран в нескольких томах. В разделе «От Web до Стражински» выпуски 1993–2001 годов сгруппированы по сюжетам. Другие периоды оцениваются отдельно."
+    calculation: "«Ожидает публикации» означает, что часть историй ещё предстоит собрать. Выпуск может быть полным в нескольких томах. Для Marvel Team-Up учитывается серия Marvel Gold. Оценка до «Возвращения домой» приведена ниже."
   },
   ja: {
     tab: "大型総集編", title: "スパイダーマンの大型総集編", language: "このセクションの言語",
@@ -69,7 +69,7 @@ const collectedCopy = {
     partial: "一部のみ収録", announced: "刊行予定", books: "各巻の収録号", pages: "ページ",
     method: "集計対象と巻数の推定方法", guide: "マーベル作品の読書ガイド（Panini）", plan: "2026年の刊行計画（Panini）",
     scope: "取得済みの米国版カタログをもとに、全編収録の号をシリーズの巻ごとに1回だけ数えます。独立した年刊号や特別号は別に表示します。Paniniの上製本は400ページ以上、全集・オムニバスなどは240ページ以上が対象です。抜粋は集計外です。",
-    calculation: "「刊行待ち」は、大型総集編でまだ確認できていない物語があることを示します。複数の巻で1号の全編がそろう場合もあります。1993〜2001年の案は「Webからストラジンスキー期まで」で物語ごとにまとめています。他の時期の推定は別に表示します。"
+    calculation: "「刊行待ち」はまだ収録が確認できていない物語があることを示します。複数の巻で1号がそろう場合もあります。Marvel Team-UpはMarvel Gold版で集計します。「帰郷」までの推定は下部にあります。"
   },
   zh: {
     tab: "大型合订本", title: "蜘蛛侠大型合订本", language: "本栏语言",
@@ -78,7 +78,7 @@ const collectedCopy = {
     partial: "仅节选", announced: "已公布", books: "每册收录的期号", pages: "页",
     method: "统计范围与估算方法", guide: "漫威漫画阅读指南（Panini）", plan: "2026 年出版计划（Panini）",
     scope: "根据现有美国原刊目录，每卷中完整收录的期号只计一次。独立发行的年刊和特刊单列。Panini 精装本须至少 400 页，全集、综合卷和完整合集须至少 240 页。节选不计入总数。",
-    calculation: "“待出版”表示还有故事尚未在大型合订本中查到。分散在多册中的故事也可以凑齐一期。1993–2001 年方案在“从 Web 到斯特拉辛斯基”中按故事篇章分组。其他时期另行估算。"
+    calculation: "“待出版”表示仍有故事尚未收录。分散在多册中的故事也可以凑齐一期。Marvel Team-Up 按其 Marvel Gold 系列统计。《归家》之前的估算在本栏末尾。"
   }
 };
 
@@ -119,6 +119,11 @@ const collectedAlternativeLabels = {
   de: "Auch in", ru: "Также в", ja: "別の収録巻", zh: "也收录于"
 };
 
+const annualFilterLabels = {
+  es: "Anuales", en: "Annuals", pt: "Anuais", fr: "Annuels", it: "Annuali",
+  de: "Jahrbücher", ru: "Ежегодники", ja: "年刊号", zh: "年刊"
+};
+
 const sharedCollectionLabels = {
   es: ["Estimación de tomos compartidos", "Proyección propia. Agrupa huecos del mismo año USA cuando Panini ya juntó esas series. Cada número entra en una sola combinación.", "números USA", "tomos estimados", "Tomos de referencia"],
   en: ["Estimated shared collections", "Independent estimate. It groups missing issues from the same US publication year when Panini has collected those series together before. Each issue is assigned once.", "US issues", "estimated books", "Published precedents"],
@@ -137,7 +142,7 @@ function isMainAmazing(id) {
 
 function showsSeriesEstimate(run) {
   const [first, last = first] = run.years.split("–").map(Number);
-  return ["team", "web"].includes(run.id) || (first > 2001 && (last < 2014 || first > 2015) && !isMainAmazing(run.id));
+  return !run.annual && (["team", "web"].includes(run.id) || (first > 2001 && (last < 2014 || first > 2015) && !isMainAmazing(run.id)));
 }
 
 function renderSharedCollections(panel, plans, runs, visible, lang) {
@@ -203,10 +208,13 @@ function summarizeCollectedRun(run, books, asOf) {
     const partial = expandCollectedRanges(book.partial?.[run.id]);
     if (!issues.length && !partial.length) return [];
     const announced = Boolean(book.date && book.date > asOf);
+    const inTeamUp = isTeamUpRun(run.id);
+    const primary = inTeamUp ? isTeamUpCollection(book) : book.primaryFor === run.id;
+    const reference = inTeamUp && !primary;
     const fullIssues = announced ? planned : complete;
-    issues.forEach((number) => fullIssues.add(number));
+    if (!reference) issues.forEach((number) => fullIssues.add(number));
     if (!announced) partial.forEach((number) => excerpts.add(number));
-    return [{ ...book, issues, partial, announced, primary: book.primaryFor === run.id,
+    return [{ ...book, issues, partial, announced, primary, reference,
       storyParts: book.storyParts?.[run.id] || {}, joint: [] }];
   });
   const storyTitles = collectedStoryTitles[run.id] || {};
@@ -229,11 +237,13 @@ function summarizeCollectedRun(run, books, asOf) {
   return { covered, missing, partial, announced, estimate, records };
 }
 
-function collectedBookSegments(records, missing) {
-  const byIssue = new Map(missing.map((issue) => [issue, [{ book: null, partial: false, rank: 2, span: 0 }]]));
+function collectedBookSegments(records, missing, projected = new Set()) {
+  const byIssue = new Map(missing.map((issue) => [issue, [{ book: null, partial: false, rank: 4, span: 0 }]]));
   for (const [index, book] of records.entries()) {
     for (const [numbers, partial] of [[book.issues, false], [book.partial, true]]) {
-      const rank = partial ? 3 + Number(book.announced) : Number(book.announced) - 2 * Number(Boolean(book.primary));
+      const rank = partial ? 7 + Number(book.announced)
+        : book.primary ? -2 + Number(book.announced)
+          : (book.reference ? 5 : 2 * Number(book.announced)) + Number(book.line !== "Marvel Héroes");
       const sorted = [...new Set(numbers)].sort((left, right) => left - right);
       for (const [first, last] of groupCollectedRanges(sorted)) {
         for (let issue = first; issue <= last; issue += 1) {
@@ -250,10 +260,12 @@ function collectedBookSegments(records, missing) {
     // Prefer published full issues and keep the longest contiguous span on the main card.
     candidates.sort((left, right) => left.rank - right.rank || right.span - left.span);
     const [{ book, partial }, ...other] = candidates;
-    const hasExcerpts = !book && other.length > 0;
+    const proposed = !book && projected.has(issue);
+    const hasExcerpts = !book && !proposed && other.some((item) => item.partial);
     let segment = segments.at(-1);
-    if (segment?.book !== book || segment.partial !== partial || segment.hasExcerpts !== hasExcerpts || segment.issues.at(-1) !== issue - 1) {
-      segment = { book, partial, hasExcerpts, issues: [], alternatives: new Map() };
+    if (segment?.book !== book || segment.partial !== partial || segment.hasExcerpts !== hasExcerpts
+        || segment.proposed !== proposed || segment.issues.at(-1) !== issue - 1) {
+      segment = { book, partial, hasExcerpts, proposed, issues: [], alternatives: new Map() };
       segments.push(segment);
     }
     segment.issues.push(issue);
@@ -269,16 +281,19 @@ function collectedBookSegments(records, missing) {
 
 function renderReadingPlan(panel, books, asOf, lang, mode) {
   const [cloneTitle, cloneDescription, volumeLabel, , reading, totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
-  const [title, description, before, clone, after, relaunch, parallel, boundary, blocks, toCollect, accounted] = gapGuideLabels[lang];
+  const [, description, before, clone, after, relaunch, parallel, boundary, blocks, toCollect, accounted] = gapGuideLabels[lang];
   const cloneOnly = mode === "clone";
   const heading = cloneOnly ? "h4" : "h5";
   const phases = cloneOnly ? { clone: gapPhases.clone } : gapPhases;
+  const volumeNames = gapVolumeNames[lang].split("|");
   const phaseTitles = { before, clone, after, relaunch, parallel };
   const open = panel.dataset.readingMode === mode
     ? new Set([...panel.querySelectorAll(".collected-clone-volume[open]")].map((volume) => volume.dataset.readingVolume))
     : new Set([cloneOnly ? "clone-4" : "before-1"]);
   panel.dataset.readingMode = mode;
   let remainingVolumes = 0;
+  let volumeNumber = 0;
+  let missingIssues = 0;
   const sections = Object.entries(phases).map(([phase, volumes]) => {
     const cards = volumes.map((volume, index) => {
       const bySeries = new Map();
@@ -312,11 +327,15 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
         }).join("");
         return `<li><span lang="en">${gapSeries[key][1]}</span> ${formatCollectedRanges(issues)}${references}</li>`;
       }).join("");
-      const number = index + 1;
-      const volumeId = `${phase}-${number}`;
-      if (missing > announced) remainingVolumes += 1;
+      const number = ++volumeNumber;
+      const volumeId = `${phase}-${index + 1}`;
+      if (missing > announced) {
+        remainingVolumes += 1;
+        missingIssues += missing - announced;
+      }
+      const name = cloneOnly ? volume.title : volumeNames[number - 1];
       return `<details class="collected-clone-volume collected-method" data-volume="${number}" data-reading-volume="${volumeId}" ${open.has(volumeId) ? "open" : ""}>
-        <summary><span>${missing > announced ? `${volumeLabel} ${number}` : accounted} · <span lang="en">${volume.title}</span></span></summary>
+        <summary><span>${missing > announced ? `${volumeLabel} ${number}` : accounted} · <span lang="${cloneOnly ? "en" : lang}">${escapeHtml(name)}</span></span></summary>
         <div class="collected-clone-body">
           <p class="muted">${total} ${totalLabel} · ${missing} ${missingLabel} · ${announced} ${announcedLabel}</p>
           <div class="collected-clone-lists">
@@ -333,9 +352,9 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   const sources = (cloneOnly ? cloneSagaSources : gapSources).map(sourceLink).join("");
   const start = cloneOnly ? "" : `<div class="collected-reading-phase"><h4>${boundary}</h4>
     <ul class="collected-method-sources">${gapBoundary.map(sourceLink).join("")}</ul></div>`;
-  panel.innerHTML = `<h3 id="collected-clone-title">${cloneOnly ? cloneTitle : title}</h3>
+  panel.innerHTML = `<h3 id="${panel.getAttribute("aria-labelledby")}">${cloneOnly ? cloneTitle : gapEstimateTitles[lang]}</h3>
     <p>${cloneOnly ? cloneDescription : description}</p>
-    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong></p>${sections}${start}
+    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong>${cloneOnly ? "" : ` · ${missingIssues} ${totalLabel} ${missingLabel}`}</p>${sections}${start}
     <details class="collected-method">
       <summary>${sourcesLabel}</summary><ul class="collected-method-sources">${sources}</ul>
     </details>`;
@@ -359,11 +378,12 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     }).join("");
     return entries ? `<ul class="collected-book-stories">${entries}</ul>` : "";
   }
-  function bookRow({ book, partial, hasExcerpts, issues, alternatives }) {
+  function bookRow({ book, partial, hasExcerpts, proposed, issues, alternatives }) {
     const otherEditions = [...alternatives.values()].map((item) => {
       const otherIssues = item.issues.filter((issue) => !item.book.joint.includes(issue));
       if (!otherIssues.length) return "";
-      const state = [item.partial && copy.partial, item.book.announced && copy.announced].filter(Boolean);
+      const state = [item.partial && copy.partial, item.book.announced && copy.announced,
+        item.book.reference && !item.partial && !item.book.announced && otherBook].filter(Boolean);
       return `<li>${formatCollectedRanges(otherIssues)} · <a href="${escapeUrl(item.book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(item.book.title)}</a>${state.length ? ` (${state.join(" / ")})` : ""}${storyList(item.book, otherIssues)}</li>`;
     }).join("");
     const editionsList = otherEditions
@@ -372,6 +392,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     if (!book) return `<li class="collected-book collected-book-missing">
       <span class="collected-cover collected-cover-missing" aria-hidden="true">?</span>
       <strong>${awaiting}</strong><span class="collected-book-range">${formatCollectedRanges(issues)}</span>
+      ${proposed ? `<span class="collected-book-format">${pendingTeamUp}</span>` : ""}
       ${hasExcerpts ? `<span class="collected-book-format">${copy.partial}</span>` : ""}
       ${editionsList}
     </li>`;
@@ -390,8 +411,6 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
       ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
-    const teamUpNote = run.id === "team" && !book.primary && !book.announced
-      ? `<span class="collected-book-format">${otherBook}. ${pendingTeamUp}.</span>` : "";
     return `<li class="collected-book">
       <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
         <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
@@ -401,14 +420,16 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       <span class="collected-book-range">${escapeHtml(content)}</span>
       ${storyList(book, issues)}
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
-      ${teamUpNote}${editionsList}
+      ${editionsList}
     </li>`;
   }
   const pending = result.missing.filter((issue) => !result.announced.includes(issue));
+  const projected = new Set(run.id === "team" && !result.records.some((book) => book.primary && book.issues.includes(91))
+    ? pending.filter((issue) => issue >= 91 && issue <= 115) : []);
   const gridRecords = result.records.map((book) => book.joint.length ? {
     ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
   } : book);
-  const bookList = collectedBookSegments(gridRecords, pending).map((segment) => {
+  const bookList = collectedBookSegments(gridRecords, pending, projected).map((segment) => {
     const first = bookRow(segment);
     const companions = [...segment.alternatives.values()].map((item) => {
       const issues = item.issues.filter((issue) => item.book.joint.includes(issue));
@@ -451,6 +472,7 @@ function initCollectedSection() {
   const status = document.getElementById("collected-status");
   const shared = document.getElementById("collected-shared");
   const cloneGuide = document.getElementById("collected-clone-guide");
+  const gapGuide = document.getElementById("collected-gap-guide");
   const storageKey = "spider-tracker-collected-language";
   select.value = localStorage.getItem(storageKey);
   if (!select.value) select.value = "es";
@@ -470,6 +492,8 @@ function initCollectedSection() {
   let signature = "";
   let unavailable = false;
   let loading = false;
+  let gapSnapshot;
+  let gapLanguage;
 
   const showStatus = () => {
     status.hidden = !unavailable;
@@ -490,7 +514,7 @@ function initCollectedSection() {
     document.getElementById("collected-search-label").textContent = ui.search;
     more.textContent = ui.more;
     const mode = filter.value || "main";
-    const options = [["main", ui.main], ["gap", gapGuideLabels[lang][0]], ["clone", cloneGuideLabels[lang][0]], ["covered", ui.coveredOnly], ["all", ui.all],
+    const options = [["main", ui.main], ["gap", gapGuideLabels[lang][0]], ["clone", cloneGuideLabels[lang][0]], ["annuals", annualFilterLabels[lang]], ["covered", ui.coveredOnly], ["all", ui.all],
       ...snapshot.groups.map((group) => [group.id, group.title])];
     filter.innerHTML = options.map(([value, title]) => `<option value="${escapeHtml(value)}">${escapeHtml(title)}</option>`).join("");
     filter.value = mode;
@@ -499,14 +523,20 @@ function initCollectedSection() {
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
-    cloneGuide.hidden = !["gap", "clone"].includes(mode) || Boolean(query);
+    cloneGuide.hidden = mode !== "clone" || Boolean(query);
     if (!cloneGuide.hidden) renderReadingPlan(cloneGuide, snapshot.books, snapshot.asOf, lang, mode);
+    if (gapSnapshot !== snapshot || gapLanguage !== lang) {
+      renderReadingPlan(gapGuide, snapshot.books, snapshot.asOf, lang, "gap");
+      gapSnapshot = snapshot;
+      gapLanguage = lang;
+    }
     list.hidden = mode === "gap" && !query;
     const families = [...groups.keys()];
     const priority = (run) => families.includes(run.family) ? families.indexOf(run.family) : families.length;
     const visible = snapshot.runs.filter((run) => {
       if (query) return `${run.title} ${groups.get(run.family)?.title || ""} ${run.years}`.toLocaleLowerCase(lang).includes(query);
       if (mode === "clone") return run.cloneReplacement;
+      if (mode === "annuals") return run.annual;
       if (mode === "covered") return membership.has(run.id);
       if (mode === "all") return true;
       if (mode === "main") return !run.family || priority(run) < 6;
@@ -537,7 +567,7 @@ function initCollectedSection() {
 
   async function refresh() {
     if (panel.hidden || document.hidden || loading || list.contains(document.activeElement)
-      || shared.contains(document.activeElement) || cloneGuide.contains(document.activeElement)) return;
+      || shared.contains(document.activeElement) || cloneGuide.contains(document.activeElement) || gapGuide.contains(document.activeElement)) return;
     loading = true;
     try {
       const next = await window.spiderLocalApi.api("/api/spider-collected");

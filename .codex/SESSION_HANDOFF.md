@@ -1,3 +1,10 @@
+# Anuales y estimación al pie v0.1.13 - 2026-11-29
+
+- Tomos grandes muestra los anuales por familia con contador separado y filtro propio. Team-Up Marvel Gold cubre #1–64 al corte, tiene #65–90 anunciado y propone #91–115 para el tomo 5. #96 y #101 se enlazan como otras reediciones, #100 como material parcial. La Edición definitiva de Stern/Romita Jr. se usa en #224–251 y Annual #16–17. Marvel Héroes tiene prioridad para #329–350 y otros solapamientos. D-030.
+- Al pie hay 16 tomos propuestos hasta antes del inicio de Straczynski en Amazing (1999) #30. Cada uno conserva el desglose por cabecera, el orden de lectura y la referencia a material ya publicado. Se agregaron los anuales relevantes de 1996–1998 en la secuencia. La vista habitual registró 409 números por recopilar al corte. Se mantuvieron como parciales los anuales con historias aún sin cotejar.
+- Gate local completo aprobado, 122 pruebas JS, 30 fuentes al 100% de líneas, funciones y ramas y los contratos existentes. El primer gate detectó una rama del matcher sin probar para un anual sin cabecera. Se cubrió con un caso sintético. Edge verificó las dos fichas de Stern, cuatro tapas decodificadas, Team-Up 5 con sus referencias, el filtro de anuales y el plan al pie en 33 combinaciones de vista, teclado, búsqueda, nueve idiomas, 320–1440 px y texto al 200%. Un selector relativo de la prueba de navegador se corrigió antes de verificar las cuatro portadas. Recibos privados en `data/collected-013-full.log` y `data/collected-browser-013/`.
+- Node 11000 y bot 29592 en la app habitual. W48, próxima revisión trimestral y operaciones inactivas verificados antes y después. USER_QUEUE sin pedidos pendientes.
+
 # Spider-Man Unlimited (1993) #1–2 v0.1.12 - 2026-11-29
 
 - D-029 documenta los índices impresos y la cobertura de todas las historias de #1–2 con dos tomos. La grilla muestra las dos tapas, los contenidos por número y solo #3–22 con «Falta publicar». El detalle está en la base de ediciones curadas y llega por el catálogo habitual. USER_QUEUE sin pedidos pendientes.

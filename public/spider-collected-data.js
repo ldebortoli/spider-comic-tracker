@@ -3,14 +3,36 @@ const collectedIssuesPerBook = [18, 26];
 
 const paniniSpain = "https://www.panini.es/shp_esp_es/";
 const paniniCatalog = "https://www.panini.es/media/paniniFiles/";
+const teamAnnual = "marvel-team-up-annual-1";
+const webAnnual = "web-of-spider-man-annual-1";
+const amazingAnnual = "amazing-spider-man-annual-1";
+const spectacularAnnual = "spectacular-spider-man-annual-1";
+const ultimateAnnual = "ultimate-spider-man-annual-1";
+const collectedClassicAnnuals = [
+  { id: teamAnnual, name: "Marvel Team-Up Annual", parent: "team", family: "web", order: 0.5, years: "1976–1984", spec: "1-7" },
+  { id: webAnnual, name: "Web of Spider-Man Annual", parent: "web", family: "web", order: 1.25, years: "1985–1994", spec: "1-10" },
+  { id: amazingAnnual, name: "Amazing Spider-Man Annual", parent: "amazing", family: "amazing", order: 1.25, years: "1964–2001", spec: "1-28,1996-2001" },
+  { id: spectacularAnnual, name: "Spectacular Spider-Man Annual", parent: "spectacular", family: "spectacular", order: 1.25, years: "1979–1994", spec: "1-14" }
+];
 const collectedRuns = [
   { id: "web", title: "Web of Spider-Man", years: "1985–1995", total: 129 },
   { id: "amazing", title: "The Amazing Spider-Man", years: "1963–1998", total: 441 },
   { id: "spectacular", title: "Peter Parker, The Spectacular Spider-Man", years: "1976–1998", total: 263 },
   { id: "team", title: "Marvel Team-Up", years: "1972–1985", total: 150 },
   { id: "spider", title: "Spider-Man / Peter Parker: Spider-Man", years: "1990–1998", total: 98 },
-  { id: "spider-man-unlimited-1", title: "Spider-Man Unlimited (Vol. 1)", years: "1993–1998", total: 22 }
+  { id: "spider-man-unlimited-1", title: "Spider-Man Unlimited (Vol. 1)", years: "1993–1998", total: 22 },
+  ...collectedClassicAnnuals.map(({ id, name, family, order, years, spec }) => {
+    const numbers = spec.split(",").flatMap((range) => {
+      const [first, last = first] = range.split("-").map(Number);
+      return Array.from({ length: last - first + 1 }, (_, index) => first + index);
+    });
+    return { id, title: name, family, order, years, numbers, total: numbers.length, annual: true };
+  })
 ];
+
+const isTeamUpCollection = (book) => book.primaryFor === "team"
+  || (book.line === "Marvel Gold" && /^(?:marvel gold[. :]+)?marvel team-up\s+\d+\b/i.test(book.title));
+const isTeamUpRun = (id) => id === "team" || id === teamAnnual;
 
 // Story titles follow the printed contents. The two chapters of Maximum Carnage's finale stay together.
 const collectedStoryTitles = {
@@ -29,34 +51,35 @@ const collectedBooks = [
     source: paniniSpain + "marvel-h-roes-la-telara-a-de-spiderman-el-nombre-de-la-rosa-sclmh236-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh236_9791370580551.jpg",
     distributor: "https://www.sddistribuciones.com/cmh-136-la-telarana-de-spiderman-el-nombre-de-la-rosa-id-mexsclmh236",
-    issues: { web: "71-100" },
+    issues: { web: "71-100", [webAnnual]: "9" },
     extras: { web: "Web of Spider-Man Annual #9 + Ghost Rider/Blaze: Spirits of Vengeance #5–6" }
   },
   {
     title: "La Telaraña de Spiderman: Ley y Orden",
     line: "Marvel Héroes", source: "https://tiendapanini.com.ar/marvel-heroes-la-telarana-de-spiderman-hc-01-ley-y-orden",
     cover: "https://fichas.universomarvel.com/esp/portadas/cmhp177.jpg",
-    issues: { web: "1-24", amazing: "268" }
+    issues: { web: "1-24", amazing: "268", [webAnnual]: "1-2" }
   },
   {
     title: "La Telaraña de Spiderman: Mudanza",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-la-telara-a-de-spiderman-mudanza-sclmh218-es01.html",
-    issues: { web: "25-30,34,37-46,49" }
+    issues: { web: "25-30,34,37-46,49", [webAnnual]: "3-4" }
   },
   {
     title: "El Asombroso Spiderman: La leyenda empieza de nuevo",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-la-leyenda-empieza-de-nuevo-sclmh089-es01.html",
-    issues: { web: "31-33", amazing: "293-310", spectacular: "131-133" }
+    issues: { web: "31-33", amazing: "293-310", spectacular: "131-133", [amazingAnnual]: "20" }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 1 de 3",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-espectacular-spiderman-de-gerry-conway-1-de-3-sclmh223-es01.html",
-    issues: { web: "35-36,47-48,50-52", spectacular: "137-152", amazing: "311-313" }
+    issues: { web: "35-36,47-48,50-52", spectacular: "137-152", amazing: "311-313", [spectacularAnnual]: "8" }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 2 de 3",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-espectacular-spiderman-de-gerry-conway-2-de-3-sclmh228-es01.html",
-    issues: { web: "53-61", spectacular: "153-160", amazing: "328-329" }
+    issues: { web: "53-61", spectacular: "153-160", amazing: "328-329", [webAnnual]: "5", [spectacularAnnual]: "9" },
+    partial: { [amazingAnnual]: "23" }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 3 de 3",
@@ -69,7 +92,7 @@ const collectedBooks = [
     source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-matanza-m-xima-sclmh205-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh205_1.jpg",
     issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37" },
-    partial: { "spider-man-unlimited-1": "1-2" },
+    partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "27" },
     storyParts: { "spider-man-unlimited-1": { 1: [0], 2: [0] } }
   },
   {
@@ -77,48 +100,54 @@ const collectedBooks = [
     line: "Marvel Héroes", date: "2022-11-24", pages: 744,
     source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-8-sclmh211-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh211_0.jpg",
-    issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45" },
-    partial: { "spider-man-unlimited-1": "1-2" },
+    issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45", [amazingAnnual]: "28" },
+    partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "25-27", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
     storyParts: { "spider-man-unlimited-1": { 1: [1, 2], 2: [1] } }
   },
   ...[
-    ["1-19", "1-sclam092"],
-    ["20-38", "2-sclam095"],
-    ["39-58", "3-2-edici-n-sclam100"],
-    ["59-77", "4-sclam072"],
+    ["1-19", "1-sclam092", "1"],
+    ["20-38", "2-sclam095", "2"],
+    ["39-58", "3-2-edici-n-sclam100", "3-4"],
+    ["59-77", "4-sclam072", "5"],
     ["78-99", "5-sclam084y"],
     ["100-123", "6-sclam125y"],
     ["124-150"],
-    ["151-181", "8-sclam155"],
-    ["182-202", "9-sclam177y"],
-    ["203-223", "10-sclam193y"]
-  ].map(([amazing, sku], index) => ({
+    ["151-181", "8-sclam155", "10-11"],
+    ["182-202", "9-sclam177y", "13", "1"],
+    ["203-223", "10-sclam193y", "14-15"]
+  ].map(([amazing, sku, annual, spectacular], index) => ({
     title: `El Asombroso Spiderman ${index + 1}`, line: "Marvel Gold",
     source: sku ? paniniSpain + `marvel-gold-el-asombroso-spiderman-${sku}-es01.html`
       : "https://fichas.universomarvel.com/esp/mgaspp107.html",
     cover: sku ? "" : "https://fichas.universomarvel.com/esp/portadas/mgaspp107.jpg",
-    issues: { amazing }
+    issues: { amazing, ...(annual && { [amazingAnnual]: annual }), ...(spectacular && { [spectacularAnnual]: spectacular }) }
   })),
+  {
+    title: "El Asombroso Spiderman de Roger Stern y John Romita Jr.: Edición definitiva",
+    line: "Marvel Héroes", date: "2016-03-24", pages: 760, isbn: "9788490945179",
+    source: "https://fichas.universomarvel.com/esp/cmhp169.html",
+    cover: "https://fichas.universomarvel.com/esp/portadas/cmhp169.jpg",
+    issues: { amazing: "224-251", [amazingAnnual]: "16-17" }
+  },
   ...[
-    ["224-251", "de Roger Stern y John Romita Jr.", "de-roger-stern-y-john-romita-jr-sclmh044"],
-    ["252-274", "La era del traje negro", "la-era-del-traje-negro-sclmh057", { spectacular: "111", web: "6" }],
-    ["275-292", "La identidad del Duende", "la-identidad-del-duende-sclmh058y"],
-    ["311-329", "El superhéroe cósmico no mutante", "el-superh-roe-c-smico-no-mutante-sclmh095"],
-    ["330-350", "El regreso de los Seis Siniestros", "el-regreso-de-los-seis-siniestros-sclmh098"],
-    ["351-365", "El nacimiento de Matanza", "el-nacimiento-de-matanza-sclmh203"]
-  ].map(([amazing, subtitle, sku, crossovers]) => ({
+    ["252-274", "La era del traje negro", "la-era-del-traje-negro-sclmh057", { spectacular: "111", web: "6", [amazingAnnual]: "18-19" }],
+    ["275-292", "La identidad del Duende", "la-identidad-del-duende-sclmh058y", { [amazingAnnual]: "21", [spectacularAnnual]: "7" }],
+    ["311-329", "El superhéroe cósmico no mutante", "el-superh-roe-c-smico-no-mutante-sclmh095", { [amazingAnnual]: "22-23" }, { [spectacularAnnual]: "10" }],
+    ["330-350", "El regreso de los Seis Siniestros", "el-regreso-de-los-seis-siniestros-sclmh098", { [amazingAnnual]: "24", [webAnnual]: "6", [spectacularAnnual]: "10" }],
+    ["351-365", "El nacimiento de Matanza", "el-nacimiento-de-matanza-sclmh203", {}, { [amazingAnnual]: "25-26", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" }]
+  ].map(([amazing, subtitle, sku, crossovers, partial]) => ({
     title: `El Asombroso Spiderman: ${subtitle}`, line: "Marvel Héroes",
     source: paniniSpain + `marvel-h-roes-el-asombroso-spiderman-${sku}-es01.html`,
-    issues: { amazing, ...crossovers }
+    issues: { amazing, ...crossovers }, partial
   })),
   ...[
     ["1-24", "207"],
-    ["25-42", "219"],
-    ["43-63", "232"]
-  ].map(([spectacular, sku], index) => ({
+    ["25-42", "219", "1", "13"],
+    ["43-63", "232", "2-3"]
+  ].map(([spectacular, sku, annual, amazing], index) => ({
     title: `Peter Parker, el Espectacular Spiderman ${index + 1}`, line: "Marvel Gold",
     source: paniniSpain + `marvel-gold-peter-parker-el-espectacular-spiderman-${index + 1}-sclam${sku}-es01.html`,
-    issues: { spectacular }
+    issues: { spectacular, ...(annual && { [spectacularAnnual]: annual }), ...(amazing && { [amazingAnnual]: amazing }) }
   })),
   {
     title: "Peter Parker, el Espectacular Spiderman: Noches de Nueva York",
@@ -128,33 +157,33 @@ const collectedBooks = [
   {
     title: "Peter Parker, el Espectacular Spiderman: Punto de ruptura",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-peter-parker-el-espectacular-spiderman-punto-de-ruptura-sclmh074-es01.html",
-    issues: { spectacular: "90-110", web: "1" }
+    issues: { spectacular: "90-110", web: "1", [spectacularAnnual]: "4-5" }
   },
   {
     title: "Peter Parker, el Espectacular Spiderman: La Caza de la Araña",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-peter-parker-el-espectacular-spiderman-la-caza-de-la-ara-a-sclmh080-es01.html",
-    issues: { spectacular: "112-130,134-136" }
+    issues: { spectacular: "112-130,134-136", [spectacularAnnual]: "6" }
   },
   {
     title: "El Espectacular Spiderman de J.M. DeMatteis y Sal Buscema",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-espectacular-spiderman-de-j-m-dematteis-y-sal-buscema-sclmh215-es01.html",
-    issues: { spectacular: "178-200", spider: "38-40" }, partial: { amazing: "368-370,400" }
+    issues: { spectacular: "178-200", spider: "38-40", [spectacularAnnual]: "13-14" }, partial: { amazing: "368-370,400" }
   },
   ...[
     ["1-22", "187"],
     ["23-40", "198"],
-    ["41-64", "217"]
-  ].map(([team, sku], index) => ({
+    ["41-64", "217", "1"]
+  ].map(([team, sku, annual], index) => ({
     title: `Marvel Team-Up ${index + 1}`, line: "Marvel Gold", primaryFor: "team",
     source: paniniSpain + `marvel-gold-marvel-team-up-${index + 1}-sclam${sku}-es01.html`,
-    issues: { team }
+    issues: { team, ...(annual && { [teamAnnual]: annual }) }
   })),
   {
     title: "Marvel Team-Up 4", line: "Marvel Gold", primaryFor: "team",
     date: "2026-12-03", pages: 624, isbn: "9791370582166",
     source: paniniSpain + "marvel-gold-marvel-team-up-4-sclam236-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclam236_9791370582166.jpg",
-    issues: { team: "65-90", "marvel-team-up-annual-1": "2" },
+    issues: { team: "65-90", [teamAnnual]: "2" },
     extras: { team: "Marvel Team-Up Annual #2 + Marvel Treasury Edition #25" }
   },
   {
@@ -177,7 +206,7 @@ const collectedBooks = [
     title: "Los Nuevos Mutantes 1: Tercera génesis",
     line: "Marvel Gold", isbn: "9788411019194",
     source: paniniSpain + "marvel-gold-los-nuevos-mutantes-1-sclam166y-es01.html",
-    issues: {}, partial: { team: "100" }
+    issues: { [teamAnnual]: "6" }, partial: { team: "100" }
   },
   {
     title: "Howard el Pato: Metamorfosis", line: "Marvel Limited Edition", pages: 400, isbn: "9788415830979",
@@ -224,11 +253,11 @@ const collectedBooks = [
   ...[
     ["1-13", "1-smain014"], ["14-27", "2-smain017"],
     ["28-39", "4-smain025"], ["40-46", "5-smain027"], ["47-59", "6-smain029"],
-    ["60-71", "7-smain036"], ["72-85", "8-smain039"], ["86-96", "9-smain041"], ["97-111", "10-smain043"]
-  ].map(([issues, sku]) => ({
+    ["60-71", "7-smain036"], ["72-85", "8-smain039"], ["86-96", "9-smain041", "1-2"], ["97-111", "10-smain043"]
+  ].map(([issues, sku, annual]) => ({
     title: `Ultimate Integral. Ultimate Spiderman ${sku.split("-")[0]}`, line: "Ultimate Integral",
     source: paniniSpain + `ultimate-integral-ultimate-spiderman-${sku}-es01.html`,
-    issues: { "ultimate-spider-man-1": issues }
+    issues: { "ultimate-spider-man-1": issues, ...(annual && { [ultimateAnnual]: annual }) }
   })),
   ...[
     ["1-12", "1-smain026", "ultimate-comics-spider-man-1"],
@@ -253,4 +282,4 @@ const collectedBooks = [
   }))
 ];
 
-if (typeof module === "object") module.exports = { collectedAsOf, collectedRuns, collectedBooks };
+if (typeof module === "object") module.exports = { collectedAsOf, collectedRuns, collectedBooks, collectedClassicAnnuals };

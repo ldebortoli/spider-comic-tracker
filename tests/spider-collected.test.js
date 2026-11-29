@@ -57,8 +57,8 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   assert.deepEqual(metrics("amazing"), ["393/441", "48"]);
   assert.match(row("amazing").querySelector(".collected-ranges").textContent, /Solo fragmentos\s*#400/);
   assert.deepEqual(metrics("spectacular"), ["204/263", "59"]);
-  assert.deepEqual(metrics("team"), ["69/150", "81", "3–4"]);
-  assert.match(row("team").querySelector(".collected-ranges").textContent, /Ya anunciados\s*#65–68, #71–88, #90/);
+  assert.deepEqual(metrics("team"), ["64/150", "86", "3–4"]);
+  assert.match(row("team").querySelector(".collected-ranges").textContent, /Ya anunciados\s*#65–90/);
   assert.deepEqual(metrics("spider"), ["29/98", "69"]);
   const teamCards = [...row("team").querySelectorAll(".collected-book")];
   const team4 = teamCards.find((card) => card.querySelector(".collected-book-link")?.lastElementChild.textContent === "Marvel Team-Up 4");
@@ -71,13 +71,27 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   assert.equal(team4.querySelector(".collected-book-alternatives").open, false);
   const pendingRanges = (id) => [...row(id).querySelectorAll(".collected-book-missing .collected-book-range")].map(el => el.textContent);
   assert.deepEqual(pendingRanges("web"), ["#104–111", "#113–129"]);
-  assert.deepEqual(pendingRanges("team"), ["#91–95", "#97–99", "#100", "#102–150"]);
-  const loose = teamCards.find((card) => card.querySelector(".collected-book-range").textContent === "#96");
-  assert.match(loose.textContent, /Howard el Pato[\s\S]*Publicado en otro tomo/);
+  assert.deepEqual(pendingRanges("team"), ["#91–115", "#116–150"]);
+  const next = teamCards.find((card) => card.querySelector(".collected-book-range").textContent === "#91–115");
+  assert.match(next.textContent, /Marvel Team-Up 5 \(estimado\)/);
+  assert.match(next.textContent, /#96 · Howard el Pato[\s\S]*Publicado en otro tomo/);
+  assert.match(next.textContent, /#101 · Los Defensores[\s\S]*Publicado en otro tomo/);
+  assert.match(next.textContent, /#100 · Pantera Negra[\s\S]*Solo fragmentos/);
   for (const card of row("team").querySelectorAll(".collected-book-missing")) {
     assert.match(card.textContent, /\?[\s\S]*Falta publicar/);
     assert.equal(card.querySelector(".collected-cover").getAttribute("aria-hidden"), "true");
   }
+  assert.deepEqual(metrics("marvel-team-up-annual-1"), ["1/7", "6"]);
+  const webAnnuals = row("web-of-spider-man-annual-1");
+  assert.match(webAnnuals.querySelector(".collected-ranges").textContent, /Cubiertos\s*#1–6, #9[\s\S]*Faltan\s*#7–8, #10/);
+  assert.match(webAnnuals.querySelector(".collected-book-missing .collected-book-alternatives").textContent, /Matanza[\s\S]*Triunfo|Triunfo[\s\S]*Matanza/);
+  const amazingCards = [...row("amazing").querySelectorAll(".collected-book")];
+  const definitive = amazingCards.find((card) => card.querySelector(".collected-book-range").textContent === "#224–251");
+  assert.match(definitive.textContent, /Edición definitiva/);
+  assert.match(definitive.querySelector("img").src, /cmhp169\.jpg$/);
+  assert.match(row("amazing-spider-man-annual-1").querySelector('a[href$="/cmhp169.html"]').textContent, /Edición definitiva/);
+  assert.ok(amazingCards.some((card) => shortCard(card)[1] === "#311–329" && /superhéroe cósmico/.test(card.textContent)));
+  assert.ok(amazingCards.some((card) => shortCard(card)[1] === "#330–350" && /Seis Siniestros/.test(card.textContent)));
   const unlimited = row("spider-man-unlimited-1");
   assert.deepEqual(metrics("spider-man-unlimited-1"), ["2/22", "20"]);
   assert.match(unlimited.querySelector(".collected-ranges").textContent, /Cubiertos\s*#1–2[\s\S]*Faltan\s*#3–22/);
@@ -98,7 +112,10 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   const bounds = JSON.parse(run(`JSON.stringify(collectedBooks.flatMap((book) =>
     [book.issues, book.partial || {}].flatMap((mapping) => Object.entries(mapping)
       .filter(([id]) => collectedRuns.some(run => run.id === id)).map(([id, spec]) =>
-        expandCollectedRanges(spec).every((issue) => issue > 0 && issue <= collectedRuns.find((run) => run.id === id).total)))
+        expandCollectedRanges(spec).every((issue) => {
+          const run = collectedRuns.find((run) => run.id === id);
+          return run.numbers ? run.numbers.includes(issue) : issue > 0 && issue <= run.total;
+        })))
   ))`));
   assert.ok(bounds.every(Boolean));
 });
@@ -121,6 +138,21 @@ test("a split issue waits for all verified stories to be published and counts on
     [[], [1, 2], [1, 2, 3], [[], []]],
     [[1, 2], [], [3], [[2], [], [2]]]
   ]);
+});
+
+test("a verified Team-Up 5 replaces the proposal on announcement and counts only after release", (t) => {
+  const { run } = loadSection(t);
+  const result = JSON.parse(run(`JSON.stringify((() => {
+    const series = collectedRuns.find(run => run.id === "team");
+    const next = { title: "Marvel Gold. Marvel Team-Up 5", line: "Marvel Gold", date: "2027-01-21",
+      source: "https://www.panini.es/example", issues: { team: "91-112", [teamAnnual]: "3" } };
+    const books = [...collectedBooks, next];
+    const announcement = summarizeCollectedRun(series, books, "2026-12-15");
+    const publication = summarizeCollectedRun(series, books, "2027-01-21");
+    return [announcement.announced, publication.covered.length, publication.missing[0],
+      renderCollectedRun(series, announcement, collectedCopy.es, () => "", true, true).includes("Marvel Team-Up 5 (estimado)")];
+  })())`));
+  assert.deepEqual(result, [Array.from({ length: 22 }, (_, i) => i + 91), 112, 113, false]);
 });
 
 test("coverage estimates handle the publication day, complete runs and an empty verified record", (t) => {
@@ -223,7 +255,10 @@ test("the Clone Saga proposal includes the full main sequence and interleaves al
 test("the gap proposal includes every main issue through #29 of the relaunch and distinguishes sourced reading from missing issues", (t) => {
   const { document, run, fire } = loadSection(t);
   const filter = document.querySelector("#collected-filter");
-  const guide = document.querySelector("#collected-clone-guide");
+  const guide = document.querySelector("#collected-gap-guide");
+  assert.equal(document.querySelector("#tomos-spiderman").lastElementChild, guide);
+  assert.equal(guide.hidden, false);
+  assert.equal(guide.querySelector("h3").textContent, "Tomos estimados hasta Vuelta a casa");
   filter.value = "gap";
   fire(filter, "change");
   assert.equal(document.querySelector("#collected-series").hidden, true);
@@ -231,6 +266,8 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
   assert.equal(guide.querySelectorAll(".collected-clone-volume").length, 16);
   const card = (id) => guide.querySelector(`[data-reading-volume="${id}"]`);
   assert.equal(card("before-1").open, true);
+  assert.match(card("before-1").querySelector("summary").textContent, /Tomo estimado 1 · La telaraña se rompe/);
+  assert.match(card("parallel-1").querySelector("summary").textContent, /Tomo estimado 16 · Historias en los márgenes/);
   assert.match(card("before-1").querySelector(".collected-clone-lists ul").textContent, /Web of Spider-Man #104–111/);
   assert.doesNotMatch(card("before-1").querySelector(".collected-clone-lists ul").textContent, /The Amazing Spider-Man/);
   const chapters = (id) => [...card(id).querySelectorAll("ol > li")].map((el) => [el.firstElementChild.textContent, el.childNodes[1].textContent.trim()]);
@@ -253,7 +290,7 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
   }
   filter.value = "clone";
   fire(filter, "change");
-  assert.equal(card("clone-4").open, true);
+  assert.equal(document.querySelector('#collected-clone-guide [data-reading-volume="clone-4"]').open, true);
   filter.value = "gap";
   fire(filter, "change");
   assert.equal(card("before-1").open, true);
@@ -262,12 +299,16 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
     {id:"web-of-spider-man-2",years:"2009–2010"}, {id:"marvel-team-up-4",years:"2019"},
     {id:"other-1",years:"2014–2015"}, {id:"other-2",years:"2011–2014"}, {id:"other-3",years:"2016"}
   ].map(showsSeriesEstimate))`)), [false, false, true, true, false, false, true]);
-  run(`renderReadingPlan(document.getElementById("collected-clone-guide"), gapPhases.before[0].order.map(([key, first, last = first]) => ({
+  run(`renderReadingPlan(document.getElementById("collected-gap-guide"), gapPhases.before[0].order.map(([key, first, last = first]) => ({
     title: "Published example", source: "https://www.panini.es/example", issues: { [gapSeries[key][0]]: first + "-" + last }
   })), collectedAsOf, "es", "gap")`);
   assert.match(card("before-1").querySelector("summary").textContent, /Ruta ya cubierta o anunciada/);
   assert.match(card("before-1").querySelector(".collected-clone-lists p").textContent, /Ruta ya cubierta o anunciada/);
   assert.match(guide.textContent, /Bloques con números por publicar: 15/);
+  filter.value = "annuals";
+  fire(filter, "change");
+  assert.ok(document.querySelector('[data-collected-run="web-of-spider-man-annual-1"]'));
+  assert.equal(document.querySelector('[data-collected-run="web"]'), null);
 });
 
 test("all nine locales have the same keys and language changes preserve expanded series", (t) => {
@@ -295,6 +336,8 @@ test("all nine locales have the same keys and language changes preserve expanded
     assert.equal(run(`cloneGuideLabels.${lang}.length === cloneGuideLabels.es.length && cloneGuideLabels.${lang}.every(Boolean)`), true);
     assert.ok(run(`collectedAlternativeLabels.${lang}`));
     assert.equal(run(`gapGuideLabels.${lang}.length === gapGuideLabels.es.length && gapGuideLabels.${lang}.every(Boolean)`), true);
+    assert.equal(run(`gapVolumeNames.${lang}.split("|").length === 16 && gapVolumeNames.${lang}.split("|").every(Boolean)`), true);
+    assert.ok(run(`annualFilterLabels.${lang} && gapEstimateTitles.${lang}`));
     assert.equal(run(`collectedAvailabilityLabels.${lang}.length === collectedAvailabilityLabels.es.length && collectedAvailabilityLabels.${lang}.every(Boolean)`), true);
   }
 });
