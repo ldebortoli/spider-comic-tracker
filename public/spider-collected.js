@@ -137,15 +137,15 @@ const annualFilterLabels = {
 };
 
 const sharedCollectionLabels = {
-  es: ["Estimación de tomos compartidos", "Proyección propia. Agrupa huecos del mismo año USA cuando Panini ya juntó esas series. Cada número entra en una sola combinación.", "números USA", "tomos estimados", "Tomos de referencia"],
-  en: ["Estimated shared collections", "Independent estimate. It groups missing issues from the same US publication year when Panini has collected those series together before. Each issue is assigned once.", "US issues", "estimated books", "Published precedents"],
-  pt: ["Estimativa de coletâneas compartilhadas", "Projeção própria. Reúne lacunas do mesmo ano de publicação nos EUA quando a Panini já publicou essas séries juntas. Cada edição entra uma vez.", "edições dos EUA", "volumes estimados", "Coletâneas de referência"],
-  fr: ["Estimation des tomes partagés", "Projection indépendante. Elle regroupe les numéros manquants de la même année américaine lorsque Panini a déjà réuni ces séries. Chaque numéro est attribué une seule fois.", "numéros américains", "tomes estimés", "Tomes de référence"],
-  it: ["Stima dei volumi condivisi", "Stima indipendente. Raggruppa i numeri mancanti dello stesso anno USA quando Panini ha già raccolto insieme quelle serie. Ogni numero viene assegnato una volta.", "numeri USA", "volumi stimati", "Volumi di riferimento"],
-  de: ["Geschätzte gemeinsame Sammelbände", "Eigene Schätzung. Fehlende Ausgaben aus demselben US-Jahr werden gemeinsam gerechnet, wenn Panini die Reihen schon zusammen gesammelt hat. Jede Ausgabe wird einmal zugeordnet.", "US-Ausgaben", "geschätzte Bände", "Veröffentlichte Vorbilder"],
-  ru: ["Оценка совместных сборников", "Самостоятельная оценка. Выпуски одного года в США сгруппированы, если Panini уже издавала эти серии вместе. Каждый выпуск входит только в одну комбинацию.", "выпусков США", "томов по оценке", "Примеры опубликованных томов"],
-  ja: ["合同総集編の推定", "独自の推定です。Paniniが過去に一緒に収録したシリーズについて、米国で同じ年に出た未収録号をまとめます。各号は1組にだけ含めます。", "米国版の号数", "推定巻数", "参考となる刊行済みの巻"],
-  zh: ["合编册数估算", "这是独立估算。若 Panini 曾将相关系列合编，则按同一美国出版年份归入一组。每期只分配一次。", "期美国原刊", "预计册数", "已出版的参考合订本"]
+  es: ["Posibles tomos que reunirían varias series", "Estos números todavía están pendientes en tomos grandes. Estimamos cuántos tomos harían falta si Panini volviera a reunir estas series. Para calcular el tamaño usamos como ejemplo tomos ya publicados. Este cálculo va por separado de la guía hasta Vuelta a casa.", "números USA", "tomos estimados", "Ejemplos de tomos ya publicados", "números USA pendientes"],
+  en: ["Possible collections combining several series", "These issues are still missing from large collected editions. We estimate how many books it would take if Panini collected these series together again. Published examples give us an idea of their size. This estimate is separate from the reading guide up to Coming Home.", "US issues", "estimated books", "Examples of published collections", "pending US issues"],
+  pt: ["Possíveis coletâneas com várias séries", "Essas edições ainda não saíram em coletâneas de grande formato. Estimamos quantos volumes seriam necessários se a Panini reunisse essas séries novamente. O tamanho é calculado com base em volumes já publicados. Essa estimativa é separada do guia de leitura até De Volta para Casa.", "edições dos EUA", "volumes estimados", "Exemplos de volumes já publicados", "edições dos EUA pendentes"],
+  fr: ["Tomes qui pourraient réunir plusieurs séries", "Ces numéros restent à paraître en intégrale. Nous estimons combien de tomes il faudrait si Panini réunissait à nouveau ces séries. Les tomes déjà publiés servent de référence pour la taille. Ce calcul est distinct du guide de lecture jusqu’à Retour au foyer.", "numéros américains", "tomes estimés", "Exemples de tomes déjà publiés", "numéros américains à paraître"],
+  it: ["Possibili volumi per più serie", "Questi numeri non sono ancora usciti in volumi di grande formato. Stimiamo quanti ne servirebbero se Panini riunisse di nuovo queste serie. Per calcolare la dimensione prendiamo a esempio i volumi già pubblicati. La stima è separata dalla guida di lettura fino a Tornando a casa.", "numeri USA", "volumi stimati", "Esempi di volumi già pubblicati", "numeri USA ancora da raccogliere"],
+  de: ["Mögliche Sammelbände für mehrere Reihen", "Diese Hefte fehlen noch in großformatigen Sammelbänden. Wir schätzen, wie viele Bände nötig wären, wenn Panini diese Reihen erneut gemeinsam veröffentlichen würde. Für den Umfang dienen veröffentlichte Bände als Beispiel. Die Schätzung ist unabhängig vom Leseführer bis zur Heimkehr.", "US-Ausgaben", "geschätzte Bände", "Beispiele veröffentlichter Sammelbände", "noch nicht gesammelte US-Ausgaben"],
+  ru: ["Возможные сборники нескольких серий", "Эти выпуски пока не выходили в больших сборниках. Мы оцениваем, сколько томов понадобится, если Panini снова объединит эти серии. Объём оценивается по уже изданным сборникам. Этот расчёт ведётся отдельно от путеводителя по чтению до «Возвращения домой».", "выпусков США", "томов по оценке", "Примеры изданных сборников", "выпусков США ещё не в сборниках"],
+  ja: ["複数シリーズをまとめる場合の巻数", "以下の号は大型の総集編に未収録です。Paniniがこれらのシリーズを再びまとめた場合に何巻必要か、刊行済みの巻の収録数を参考に見積もっています。この見積もりは『帰郷』までの読書ガイドとは別です。", "米国版の号数", "推定巻数", "刊行済みの総集編の例", "未収録の米国版の号数"],
+  zh: ["可能收录多个系列的合订本", "这些期数尚未收入大型合订本。我们参考已出版合订本的收录量，估算如果 Panini 再次合编这些系列，需要多少册。此估算与截至《归家》的阅读指南分开计算。", "期美国原刊", "预计册数", "已出版的合订本示例", "期尚未收录的美国原刊"]
 };
 
 function isMainAmazing(id) {
@@ -158,7 +158,7 @@ function showsSeriesEstimate(run) {
 }
 
 function renderSharedCollections(panel, plans, runs, visible, lang) {
-  const [title, description, issues, books, precedents] = sharedCollectionLabels[lang];
+  const [title, description, issues, books, precedents, pendingIssues] = sharedCollectionLabels[lang];
   const runTitles = new Map(runs.map((run) => [run.id, run.title]));
   const matches = new Set(visible.map((run) => run.id));
   const relevant = plans.filter((plan) =>
@@ -177,7 +177,7 @@ function renderSharedCollections(panel, plans, runs, visible, lang) {
       `<li><a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a> (${book.size} ${issues})</li>`).join("");
     return `<section class="collected-plan">
       <h4>${plan.years.join(", ")} (${estimate} ${books})</h4>
-      <p>${plan.size} ${issues}</p><ul>${ranges}</ul>
+      <p>${plan.size} ${pendingIssues}</p><ul>${ranges}</ul>
       <details><summary>${precedents}</summary><ul>${sources}</ul></details>
     </section>`;
   }).join("");
@@ -298,7 +298,7 @@ function collectedBookSegments(records, missing, projected = new Set()) {
   return segments;
 }
 
-function renderReadingIndex(routes, lang, format) {
+function renderReadingIndex(routes, lang, format, open) {
   const [title, classic, , flashbacks] = gapIndexLabels[lang];
   const volumeLabel = cloneGuideLabels[lang][2];
   const names = gapVolumeNames[lang].split("|");
@@ -319,7 +319,7 @@ function renderReadingIndex(routes, lang, format) {
     const names = [...ranges].filter(([, numbers]) => numbers.includes(-1)).map(([key]) => `${gapSeries[key][1]} #-1`);
     return names.length ? [[readingId, number, `<span lang="en">${escapeHtml(names.join(", "))}</span>`]] : [];
   });
-  return `<details class="collected-method collected-reading-index" open><summary>${title}</summary>
+  return `<details class="collected-method collected-reading-index" ${open ? "open" : ""}><summary>${title}</summary>
     <p><button type="button" class="collected-jump" data-reading-jump="team-5">${classic} #91–150</button></p>
     ${bySeries}<h4>${flashbacks}</h4>${routeList(specials)}</details>`;
 }
@@ -364,10 +364,7 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   const notes = gapBookNotes[lang].split("|");
   const routes = [];
   const phaseTitles = { before, clone, after, relaunch, parallel };
-  const open = panel.dataset.readingMode === mode
-    ? new Set([...panel.querySelectorAll("details[data-reading-volume][open]")].map((volume) => volume.dataset.readingVolume))
-    : new Set([cloneOnly ? "clone-4" : "before-1"]);
-  panel.dataset.readingMode = mode;
+  const open = new Set([...panel.querySelectorAll("details[data-reading-volume][open]")].map((volume) => volume.dataset.readingVolume));
   let remainingVolumes = 0;
   let volumeNumber = 0;
   let missingIssues = 0;
@@ -438,7 +435,7 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   const sources = (cloneOnly ? cloneSagaSources : gapSources).map(sourceLink).join("");
   const start = cloneOnly ? "" : `<div class="collected-reading-phase"><h4>${boundary}</h4>
     <ul class="collected-method-sources">${gapBoundary.map(sourceLink).join("")}</ul></div>`;
-  const index = cloneOnly ? "" : renderReadingIndex(routes, lang, readingRanges);
+  const index = cloneOnly ? "" : renderReadingIndex(routes, lang, readingRanges, Boolean(panel.querySelector(".collected-reading-index[open]")));
   const teamEstimates = cloneOnly ? "" : renderTeamUpEstimates(books, asOf, lang, notes, open);
   panel.innerHTML = `<h3 id="${panel.getAttribute("aria-labelledby")}">${cloneOnly ? cloneTitle : gapEstimateTitles[lang]}</h3>
     <p>${cloneOnly ? cloneDescription : description}</p>
@@ -580,6 +577,7 @@ function initCollectedSection() {
   let loading = false;
   let gapSnapshot;
   let gapLanguage;
+  let tabWasHidden = panel.hidden;
   const familyStates = new Map();
 
   const showStatus = () => {
@@ -587,7 +585,7 @@ function initCollectedSection() {
     status.textContent = unavailable ? collectedUi(select.value).unavailable : "";
   };
 
-  function render() {
+  function render({ expandMatches = false } = {}) {
     const lang = select.value;
     const copy = collectedCopy[lang];
     const ui = collectedUi(lang);
@@ -609,10 +607,10 @@ function initCollectedSection() {
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
+    const visibleFamilyStates = new Map([...list.querySelectorAll(".collected-family")]
+      .map((family) => [family.dataset.collectedFamily, family.open]));
     if (!list.dataset.searching) {
-      for (const family of list.querySelectorAll(".collected-family")) {
-        familyStates.set(family.dataset.collectedFamily, family.open);
-      }
+      for (const [id, expanded] of visibleFamilyStates) familyStates.set(id, expanded);
     }
     list.dataset.searching = query ? "true" : "";
     cloneGuide.hidden = mode !== "clone" || Boolean(query);
@@ -633,12 +631,17 @@ function initCollectedSection() {
       if (mode === "all") return true;
       if (mode === "main") return !run.family || priority(run) < 6;
       return mode === run.family;
-    }).sort((left, right) => priority(left) - priority(right)
-      || (left.family === right.family ? (left.order ?? 0) - (right.order ?? 0) : left.title.localeCompare(right.title)));
+    }).sort((left, right) => {
+      const leftPriority = priority(left);
+      const rightPriority = priority(right);
+      if (leftPriority !== rightPriority) return leftPriority - rightPriority;
+      const byYear = Number.parseInt(left.years, 10) - Number.parseInt(right.years, 10);
+      const editorialOrder = leftPriority < families.length ? left.order - right.order : 0;
+      return byYear || editorialOrder || left.title.localeCompare(right.title, "en");
+    });
     renderSharedCollections(shared, snapshot.plans, snapshot.runs, visible, lang);
     const open = new Set([...list.querySelectorAll(".collected-run[open]")].map((row) => row.dataset.collectedRun));
     const openBooks = new Set([...list.querySelectorAll(".collected-booklist[open]")].map((row) => row.closest(".collected-run").dataset.collectedRun));
-    if (!list.children.length) open.add("web");
     const sections = new Map();
     for (const run of visible) {
       const family = mode === "clone" ? "clone" : groups.has(run.family) ? run.family : "other";
@@ -653,7 +656,7 @@ function initCollectedSection() {
         ? `<p class="collected-reading muted"><strong>${ui.reading}</strong> ${escapeHtml(family.reading)}
           ${family.source ? `<a href="${escapeUrl(family.source)}" target="_blank" rel="noopener noreferrer">${ui.source}</a>` : ""}</p>` : "";
       const title = id === "clone" ? cloneSagaTitles[lang] : family?.title || ui.other;
-      const expanded = query || familyStates.get(id) !== false;
+      const expanded = query ? expandMatches || visibleFamilyStates.get(id) === true : familyStates.get(id) === true;
       return `<details class="collected-family" data-collected-family="${escapeHtml(id)}" ${expanded ? "open" : ""}>
         <summary><h3>${escapeHtml(title)}</h3></summary>${reading}${html}</details>`;
     }).join("") || `<p class="muted">${ui.empty}</p>`;
@@ -692,7 +695,7 @@ function initCollectedSection() {
     familyStates.set(filter.value, true);
     render();
   });
-  search.addEventListener("input", render);
+  search.addEventListener("input", () => render({ expandMatches: true }));
   gapGuide.addEventListener("click", (event) => {
     const jump = event.target.closest("[data-reading-jump]");
     if (!jump) return;
@@ -705,7 +708,14 @@ function initCollectedSection() {
     event.target.hidden = true;
     event.target.nextElementSibling.hidden = false;
   }, true);
-  document.addEventListener("spider-tab-change", refresh);
+  document.addEventListener("spider-tab-change", () => {
+    if (tabWasHidden && !panel.hidden) {
+      for (const details of panel.querySelectorAll("details[open]")) details.open = false;
+      familyStates.clear();
+    }
+    tabWasHidden = panel.hidden;
+    refresh();
+  });
   document.addEventListener("visibilitychange", refresh);
   window.setInterval(refresh, 60_000);
   render();

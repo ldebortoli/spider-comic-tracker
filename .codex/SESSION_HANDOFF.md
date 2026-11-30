@@ -1,3 +1,10 @@
+# Tomos grandes plegado, orden y fondo v0.1.18 - 2026-11-30
+
+- D-035. Entrada por enlace y regreso desde otra pestaña con todas las solapas cerradas. El texto de búsqueda y el filtro permanecen al regresar. Las 702 cabeceras siguen disponibles y se ordenan por año dentro de su grupo. El Carnage de 2010 precede a Black Cat de 2020.
+- El cálculo de tomos mixtos aclara su carácter estimado, el uso de tomos publicados como referencia y los números pendientes en los nueve idiomas. El panel texturado tiene relieve visible detrás de la grilla. Se revisaron los tres iconos PNG/ICO existentes: sin EXIF ni campos de texto privados. No hay activos nuevos.
+- Navegador habitual verificado de 320 a 1440 px en los nueve idiomas, con texto al 200 %, foco, enlace del índice, búsqueda y diez portadas Web decodificadas. La pestaña quedó abierta con todas sus solapas cerradas. La verificación acotada de DOM completó la inspección cuando la primera lectura global excedió el tiempo. El servidor lee los archivos estáticos desde el disco. Node 3832 y estados W48 y trimestral intactos.
+- Validación local completa con 123 pruebas JavaScript, 30 archivos al 100 % de líneas, ramas y funciones, Python, C#, PowerShell, CMD y Bash aprobados. Contrato AppleScript estático en Windows. Recibo privado en `data/collected-018-full-pass.log`. USER_QUEUE sin pendientes.
+
 # Estimaciones, catálogo completo y fondo v0.1.17 - 2026-11-30
 
 - App habitual en `/#tomos-spiderman` con 702 series disponibles al abrir, sin paginación. Solapas con las continuaciones en los títulos, Vol. 1 explícito y fondo texturado en CSS. Los 16 tomos del puente tienen 418 números pendientes y 11 anuales al corte. Team-Up clásico tiene tres propuestas adicionales y el índice sitúa Sensational (1996), Team-Up y los seis números Flashback de interés en el corte. D-034. USER_QUEUE sin pedidos nuevos.

@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-11-30] Tomos grandes v0.1.18. Todas las solapas cerradas al entrar y regresar. Orden por año inicial y título en Otras series y especiales. Estimación de tomos mixtos aclarada y trama visible en el panel, con revisión de navegación, tamaños y gate local completo. D-035.
 - [2026-11-30] Tomos grandes v0.1.17. Dieciséis tomos del puente con sinopsis y tres propuestas de Team-Up clásico. Team-Up de 1997 completo, Sensational y Flashback localizables por índice. Catálogo completo sin paginación, familias con nombres de continuaciones, Vol. 1 y grano en el fondo. D-034.
 - [2026-11-30] Tomos grandes v0.1.16. Amazing Annual #27 completo en Matanza Máxima, con las cuatro historias comprobadas en el índice impreso y 24/34 anuales cubiertos. Team Up Reseñas queda registrado como fuente para futuras dudas de tomos grandes. D-033.
 - [2026-11-30] Tomos grandes v0.1.15. Familias plegables con búsqueda y teclado. Doce anuales clásicos completos entre dos tomos, con ambas tapas y desglose. Orden de lectura marcado con origen de cada número y distinción explícita de Spectacular Annual #13. D-032.
