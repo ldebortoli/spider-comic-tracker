@@ -3,14 +3,14 @@
 - P2 [BLOCKED: el indice publicado https://fichas.universomarvel.com/mletpbhomhorhomgigp_v1.html responde404real al2026-11-05; no hay sustitucion verificada]: restaurar descubrimiento de Marvel Limited Edition TPB Hombre Hormiga/Hombre Gigante cuando la fuente repare su enlace; conservar errores honestos y rotacion existente.
 - P2: investigar la latencia de /api/system/metrics con datos locales grandes: se observo timeout4s y el muestreo recorre data/ de forma sincrona. Causa/perfil pendientes; para operar se verifico cURL y dashboard sin esa consulta. No bloquea la correccion del resumen.
 - P2: revisar limites de nombres completos en el matcher de series: The Last Wolverine se reconoce parcialmente como Wolverine (unresolved_json del cohorte), aunque no genero vinculos en las11fichas revisadas. No ejecutar una reparacion amplia de otros productos sin auditar primero las correspondencias afectadas.
+- P2 [BLOCKED: SD enumera Amazing Annual #27 en Matanza Máxima sin detallar sus cuatro historias. El índice visible de Triunfo y tragedia no identifica relatos de #27 pese a la mención global. Falta el índice impreso de Matanza Máxima o una bibliografía historia por historia]: confirmar la cobertura íntegra de Amazing Annual #27 en tomos grandes.
 - [BLOCKED 2026-10-23] Adopcion Linux timer: host desconocido; no desplegar. Cierre nativo Linux/macOS y compilacion AppleScript requieren esos entornos.
 
 # IN PROGRESS
 
-No hay tareas en curso.
-
 # DONE
 
+- [2026-11-30] Tomos grandes v0.1.15. Familias plegables con búsqueda y teclado. Doce anuales clásicos completos entre dos tomos, con ambas tapas y desglose. Orden de lectura marcado con origen de cada número y distinción explícita de Spectacular Annual #13. D-032.
 - [2026-11-29] Tomos grandes v0.1.14. Once anuales pendientes intercalados en los 16 tomos propuestos hasta Vuelta a casa. El índice de Panini confirma dos Untold Tales y Amazing 1997, que se enlazan como cubiertos dentro de la lectura paralela. D-031.
 - [2026-11-29] Tomos grandes v0.1.13. Anuales por familia y filtro propio. Marvel Team-Up 5 propuesto para #91–115, con reediciones sueltas de referencia. Edición definitiva de Stern/Romita, prioridad Marvel Héroes en solapamientos y 16 tomos con nombre y desglose al pie hasta Vuelta a casa. D-030.
 - [2026-11-29] Tomos grandes v0.1.12. Los índices USA y de las ediciones Panini completan Unlimited vol. 1 #1–2 entre Matanza Máxima y Triunfo y tragedia. Dos tapas y desglose por historia, 2/22 cubiertos y #3–22 pendientes. D-029.

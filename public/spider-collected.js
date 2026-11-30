@@ -119,6 +119,18 @@ const collectedAlternativeLabels = {
   de: "Auch in", ru: "Также в", ja: "別の収録巻", zh: "也收录于"
 };
 
+const readingPlanLabels = {
+  es: ["Orden de lectura completo", "En este tomo estimado", "Ya publicado en", "Repartido entre tomos"],
+  en: ["Full reading order", "In this estimated volume", "Already published in", "Split across volumes"],
+  pt: ["Ordem de leitura completa", "Neste volume estimado", "Já publicado em", "Dividido entre volumes"],
+  fr: ["Ordre de lecture complet", "Dans ce tome estimé", "Déjà publié dans", "Réparti entre plusieurs tomes"],
+  it: ["Ordine di lettura completo", "In questo volume stimato", "Già pubblicato in", "Suddiviso tra più volumi"],
+  de: ["Vollständige Lesereihenfolge", "In diesem geschätzten Band", "Bereits erschienen in", "Auf mehrere Bände verteilt"],
+  ru: ["Полный порядок чтения", "В этом предполагаемом томе", "Уже опубликовано в", "Распределено по томам"],
+  ja: ["全体の読む順番", "この推定巻に収録", "収録済みの巻", "複数の巻に分けて収録"],
+  zh: ["完整阅读顺序", "拟收入本卷", "已收录于", "分卷收录"]
+};
+
 const annualFilterLabels = {
   es: "Anuales", en: "Annuals", pt: "Anuais", fr: "Annuels", it: "Annuali",
   de: "Jahrbücher", ru: "Ежегодники", ja: "年刊号", zh: "年刊"
@@ -221,11 +233,17 @@ function summarizeCollectedRun(run, books, asOf) {
   for (const [number, titles] of Object.entries(storyTitles)) {
     const issue = Number(number);
     if (complete.has(issue)) continue;
-    const contributors = records.filter((book) => !book.announced && book.storyParts[issue]);
+    const contributors = records.filter((book) => !book.announced && !book.reference && book.storyParts[issue])
+      .sort((left, right) => right.storyParts[issue].length - left.storyParts[issue].length);
     const parts = new Set(contributors.flatMap((book) => book.storyParts[issue]));
     if (!titles.every((_, index) => parts.has(index))) continue;
     complete.add(issue);
-    for (const book of contributors) book.joint.push(issue);
+    for (const book of contributors) {
+      const remaining = book.storyParts[issue].filter((index) => parts.has(index));
+      if (!remaining.length) continue;
+      book.joint.push(issue);
+      remaining.forEach((index) => parts.delete(index));
+    }
   }
   const regular = run.numbers || Array.from({ length: run.total }, (_, index) => index + 1);
   const covered = regular.filter((number) => complete.has(number));
@@ -262,10 +280,11 @@ function collectedBookSegments(records, missing, projected = new Set()) {
     const [{ book, partial }, ...other] = candidates;
     const proposed = !book && projected.has(issue);
     const hasExcerpts = !book && !proposed && other.some((item) => item.partial);
+    const joint = Boolean(book?.joint?.includes(issue));
     let segment = segments.at(-1);
     if (segment?.book !== book || segment.partial !== partial || segment.hasExcerpts !== hasExcerpts
-        || segment.proposed !== proposed || segment.issues.at(-1) !== issue - 1) {
-      segment = { book, partial, hasExcerpts, proposed, issues: [], alternatives: new Map() };
+        || segment.proposed !== proposed || segment.joint !== joint || segment.issues.at(-1) !== issue - 1) {
+      segment = { book, partial, hasExcerpts, proposed, joint, issues: [], alternatives: new Map() };
       segments.push(segment);
     }
     segment.issues.push(issue);
@@ -280,8 +299,9 @@ function collectedBookSegments(records, missing, projected = new Set()) {
 }
 
 function renderReadingPlan(panel, books, asOf, lang, mode) {
-  const [cloneTitle, cloneDescription, volumeLabel, , reading, totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
+  const [cloneTitle, cloneDescription, volumeLabel, , , totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
   const [, description, before, clone, after, relaunch, parallel, boundary, blocks, toCollect, accounted] = gapGuideLabels[lang];
+  const [reading, proposedLabel, publishedLabel, splitLabel] = readingPlanLabels[lang];
   const cloneOnly = mode === "clone";
   const heading = cloneOnly ? "h4" : "h5";
   const phases = cloneOnly ? { clone: gapPhases.clone } : gapPhases;
@@ -321,14 +341,18 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
       }).join("");
       const order = chapters.map(({ key, issues }) => {
         const result = coverage.get(key);
+        const pending = issues.filter((issue) => result.missing.includes(issue) && !result.announced.includes(issue));
+        const proposed = pending.length ? `<small class="collected-order-source collected-missing">${proposedLabel} · ${readingRanges(pending)}</small>` : "";
         const references = result.records.map((book) => {
-          const overlap = issues.filter((issue) => book.issues.includes(issue));
+          const contents = new Set([...book.issues, ...book.joint]);
+          const overlap = issues.filter((issue) => contents.has(issue));
           if (!overlap.length) return "";
           const link = `<a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a>`;
-          const state = book.announced ? collectedCopy[lang].announced : collectedCopy[lang].covered;
-          return `<small class="collected-order-source">${state} ${readingRanges(overlap)} (${link})</small>`;
+          const state = book.announced ? collectedCopy[lang].announced
+            : overlap.some((issue) => book.joint.includes(issue)) ? splitLabel : publishedLabel;
+          return `<small class="collected-order-source">${state} ${link} · ${readingRanges(overlap)}</small>`;
         }).join("");
-        return `<li><span lang="en">${gapSeries[key][1]}</span> ${readingRanges(issues)}${references}</li>`;
+        return `<li><span lang="en">${gapSeries[key][1]}</span> ${readingRanges(issues)}${proposed}${references}</li>`;
       }).join("");
       const number = ++volumeNumber;
       const volumeId = `${phase}-${index + 1}`;
@@ -421,6 +445,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
         <span>${escapeHtml(book.title)}</span>
       </a>
       <span class="collected-book-range">${escapeHtml(content)}</span>
+      ${issues.some((issue) => book.joint.includes(issue)) ? `<span class="collected-book-format">${readingPlanLabels[ui.lang][3]}</span>` : ""}
       ${storyList(book, issues)}
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
       ${editionsList}
@@ -497,6 +522,7 @@ function initCollectedSection() {
   let loading = false;
   let gapSnapshot;
   let gapLanguage;
+  const familyStates = new Map();
 
   const showStatus = () => {
     status.hidden = !unavailable;
@@ -526,6 +552,12 @@ function initCollectedSection() {
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
+    if (!list.dataset.searching) {
+      for (const family of list.querySelectorAll(".collected-family")) {
+        familyStates.set(family.dataset.collectedFamily, family.open);
+      }
+    }
+    list.dataset.searching = query ? "true" : "";
     cloneGuide.hidden = mode !== "clone" || Boolean(query);
     if (!cloneGuide.hidden) renderReadingPlan(cloneGuide, snapshot.books, snapshot.asOf, lang, mode);
     if (gapSnapshot !== snapshot || gapLanguage !== lang) {
@@ -563,7 +595,10 @@ function initCollectedSection() {
       const reading = family?.reading
         ? `<p class="collected-reading muted"><strong>${ui.reading}</strong> ${escapeHtml(family.reading)}
           ${family.source ? `<a href="${escapeUrl(family.source)}" target="_blank" rel="noopener noreferrer">${ui.source}</a>` : ""}</p>` : "";
-      return `<section class="collected-family"><h3>${escapeHtml(id === "clone" ? cloneSagaTitles[lang] : family?.title || ui.other)}</h3>${reading}${html}</section>`;
+      const title = id === "clone" ? cloneSagaTitles[lang] : family?.title || ui.other;
+      const expanded = query || familyStates.get(id) !== false;
+      return `<details class="collected-family" data-collected-family="${escapeHtml(id)}" ${expanded ? "open" : ""}>
+        <summary><h3>${escapeHtml(title)}</h3></summary>${reading}${html}</details>`;
     }).join("") || `<p class="muted">${ui.empty}</p>`;
     more.hidden = visible.length <= limit;
   }
@@ -600,6 +635,10 @@ function initCollectedSection() {
   });
   filter.addEventListener("change", () => {
     search.value = "";
+    const family = [...list.querySelectorAll(".collected-family")]
+      .find((item) => item.dataset.collectedFamily === filter.value);
+    if (family) family.open = true;
+    familyStates.set(filter.value, true);
     applyFilter();
   });
   search.addEventListener("input", applyFilter);

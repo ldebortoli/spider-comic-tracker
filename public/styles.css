@@ -1328,13 +1328,23 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   min-width: 0;
 }
 
-.collected-series > section + section {
+.collected-family + .collected-family {
   margin-top: 28px;
 }
 
-.collected-family > h3 {
-  margin: 0 0 8px;
+.collected-family > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 5px;
+}
+
+.collected-family > summary h3 {
+  margin: 0;
   font-size: 1.25rem;
+  overflow-wrap: anywhere;
 }
 
 .collected-reading {
@@ -1442,6 +1452,7 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 .collected-run > summary,
+.collected-family > summary,
 .collected-method > summary,
 .collected-booklist > summary {
   cursor: pointer;
@@ -1449,12 +1460,14 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 .collected-run > summary::-webkit-details-marker,
+.collected-family > summary::-webkit-details-marker,
 .collected-method > summary::-webkit-details-marker,
 .collected-booklist > summary::-webkit-details-marker {
   display: none;
 }
 
 .collected-run > summary::before,
+.collected-family > summary::before,
 .collected-method > summary::before,
 .collected-booklist > summary::before {
   content: "";
@@ -1479,6 +1492,7 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 }
 
 .collected-run > summary:hover,
+.collected-family > summary:hover,
 .collected-method > summary:hover,
 .collected-booklist > summary:hover {
   background: var(--panel-solid);
