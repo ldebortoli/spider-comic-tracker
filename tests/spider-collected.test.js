@@ -77,14 +77,43 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   assert.match(next.textContent, /#96 · Howard el Pato[\s\S]*Publicado en otro tomo/);
   assert.match(next.textContent, /#101 · Los Defensores[\s\S]*Publicado en otro tomo/);
   assert.match(next.textContent, /#100 · Pantera Negra[\s\S]*Solo fragmentos/);
+  assert.match(next.textContent, /Nuevos Mutantes[\s\S]*And Introducing—Karma!/);
+  assert.match(next.textContent, /Pantera Negra[\s\S]*¡Grita venganza!/);
   for (const card of row("team").querySelectorAll(".collected-book-missing")) {
     assert.match(card.textContent, /\?[\s\S]*Falta publicar/);
     assert.equal(card.querySelector(".collected-cover").getAttribute("aria-hidden"), "true");
   }
   assert.deepEqual(metrics("marvel-team-up-annual-1"), ["1/7", "6"]);
   const webAnnuals = row("web-of-spider-man-annual-1");
-  assert.match(webAnnuals.querySelector(".collected-ranges").textContent, /Cubiertos\s*#1–6, #9[\s\S]*Faltan\s*#7–8, #10/);
-  assert.match(webAnnuals.querySelector(".collected-book-missing .collected-book-alternatives").textContent, /Matanza[\s\S]*Triunfo|Triunfo[\s\S]*Matanza/);
+  assert.match(webAnnuals.querySelector(".collected-ranges").textContent, /Cubiertos\s*#1–9[\s\S]*Faltan\s*#10/);
+  assert.deepEqual(pendingRanges("web-of-spider-man-annual-1"), ["#10"]);
+  for (const [series, range, storyCounts] of [
+    ["web", "#7–8", [5, 4]], ["amazing", "#25–26", [4, 4]], ["spectacular", "#11–12", [3, 4]]
+  ]) {
+    const annuals = row(`${series}-spider-man-annual-1`.replace(/^web-/, "web-of-"));
+    const shared = [...annuals.querySelectorAll(".collected-book")].filter((card) =>
+      card.querySelector(".collected-book-range").textContent === range && /Repartido entre tomos/.test(card.textContent));
+    assert.deepEqual(shared.map(shortCard), [["El nacimiento de Matanza", range], ["Triunfo y tragedia", range]]);
+    assert.deepEqual(shared.map((card) => [...card.querySelectorAll(".collected-book-stories li")].map((entry) => entry.querySelectorAll("span").length)),
+      [[1, 1], storyCounts]);
+    assert.match(shared[0].textContent, /La Vendetta Vibránium[\s\S]*El asesino de héroes/);
+    assert.match(shared[0].querySelector("img").src, /sclmh203/);
+    assert.match(shared[1].querySelector("img").src, /sclmh211/);
+  }
+  for (const [runId, issue, books] of [
+    ["amazing-spider-man-annual-1", 22, ["leyenda empieza de nuevo", "La Guerra de la Evolución"]],
+    ["amazing-spider-man-annual-1", 23, ["Atlantis Ataca", "superhéroe cósmico no mutante"]],
+    ["spectacular-spider-man-annual-1", 8, ["La Guerra de la Evolución", "Gerry Conway 1"]],
+    ["spectacular-spider-man-annual-1", 9, ["Atlantis Ataca", "Gerry Conway 2"]],
+    ["web-of-spider-man-annual-1", 4, ["Mudanza", "La Guerra de la Evolución"]],
+    ["web-of-spider-man-annual-1", 5, ["Atlantis Ataca", "Gerry Conway 2"]]
+  ]) {
+    const shared = [...row(runId).querySelectorAll(".collected-book")].filter((card) =>
+      card.querySelector(".collected-book-range").textContent === `#${issue}` && /Repartido entre tomos/.test(card.textContent));
+    assert.equal(shared.length, 2, `${runId} #${issue}`);
+    for (const title of books) assert.ok(shared.some((card) => card.querySelector(".collected-book-link").textContent.includes(title)), title);
+  }
+  assert.match(row("amazing-spider-man-annual-1").querySelector('.collected-book-stories li:has(strong)').textContent, /#22/);
   const amazingCards = [...row("amazing").querySelectorAll(".collected-book")];
   const definitive = amazingCards.find((card) => card.querySelector(".collected-book-range").textContent === "#224–251");
   assert.match(definitive.textContent, /Edición definitiva/);
@@ -215,10 +244,10 @@ test("the Clone Saga proposal includes the full main sequence and interleaves al
   assert.equal(guide.hidden, false);
   const volumes = () => [...guide.querySelectorAll(".collected-clone-volume")];
   assert.equal(volumes().length, 6);
-  assert.equal(volumes()[0].querySelector("ol li").textContent, "Spider-Man: The Lost Years #1–3");
+  const order = (volume) => [...volume.querySelectorAll("ol li")].map((entry) => entry.firstElementChild.textContent + entry.childNodes[1].textContent);
+  assert.equal(order(volumes()[0])[0], "Spider-Man: The Lost Years #1–3");
   assert.equal(volumes()[3].open, true);
   const fourth = volumes()[3];
-  const order = (volume) => [...volume.querySelectorAll("ol li")].map((entry) => entry.textContent);
   assert.deepEqual(order(fourth).slice(2, 9), ["Scarlet Spider Unlimited #1", "Web of Scarlet Spider #1",
     "Amazing Scarlet Spider #1", "Scarlet Spider #1", "Spectacular Scarlet Spider #1", "Web of Scarlet Spider #2", "Amazing Scarlet Spider #2"]);
   assert.deepEqual(order(fourth).slice(11, 20), ["Scarlet Spider #2", "Spectacular Scarlet Spider #2",
@@ -241,7 +270,7 @@ test("the Clone Saga proposal includes the full main sequence and interleaves al
   change("en");
   assert.equal(volumes()[3].open, false);
   assert.equal(volumes()[5].open, true);
-  assert.match(volumes()[5].textContent, /Reading order/);
+  assert.match(volumes()[5].textContent, /Full reading order/);
   const search = document.querySelector("#collected-search");
   search.value = "Web";
   fire(search, "input");
@@ -275,7 +304,23 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
     ["Spider-Man", "#45"], ["The Spectacular Spider-Man", "#211"],
     ["Web of Spider-Man", "#112"], ["The Amazing Spider-Man", "#389"]
   ]);
-  assert.match(card("before-2").querySelector("ol").textContent, /Web of Spider-Man #112Cubiertos #112 \(El Asombroso Spiderman 8: Triunfo y tragedia\)/);
+  assert.match(card("before-2").querySelector("ol").textContent, /Web of Spider-Man #112Ya publicado en El Asombroso Spiderman 8: Triunfo y tragedia · #112/);
+  const first = card("before-1");
+  const annual13 = [...first.querySelectorAll("ol li")].find((entry) => entry.textContent.startsWith("The Spectacular Spider-Man Annual #13"));
+  assert.match(annual13.textContent, /Ya publicado en El Espectacular Spiderman de J.M. DeMatteis y Sal Buscema · #13/);
+  assert.doesNotMatch(annual13.textContent, /En este tomo estimado/);
+  assert.doesNotMatch(first.querySelector(".collected-clone-lists ul").textContent, /Spectacular Spider-Man Annual #13/);
+  assert.match(first.querySelector("ol").textContent, /En este tomo estimado · #104/);
+  run(`{
+    const order = gapPhases.before[0].order;
+    order.push(["spectacularAnnual", 11]);
+    renderReadingPlan(document.getElementById("collected-gap-guide"), collectedBooks, collectedAsOf, "es", "gap");
+    order.pop();
+  }`);
+  const split = [...card("before-1").querySelectorAll("ol li")].find((entry) => entry.textContent.startsWith("The Spectacular Spider-Man Annual #11"));
+  assert.deepEqual([...split.querySelectorAll("small a")].map((entry) => entry.textContent),
+    ["El Asombroso Spiderman: El nacimiento de Matanza", "El Asombroso Spiderman 8: Triunfo y tragedia"]);
+  assert.match(split.textContent, /Repartido entre tomos/);
   assert.match(card("before-2").querySelector(".collected-clone-lists ul").textContent, /Web of Spider-Man #113–116/);
   assert.deepEqual(chapters("after-4").slice(-4).map((entry) => entry[1]), ["#441", "#97", "#263", "#98"]);
   assert.match(guide.textContent, /The Amazing Spider-Man \(1999\) #30 \(471\)[\s\S]*Vuelta a casa/);
@@ -334,6 +379,7 @@ test("all nine locales have the same keys and language changes preserve expanded
     assert.equal(run(`sharedCollectionLabels.${lang}.length === sharedCollectionLabels.es.length && sharedCollectionLabels.${lang}.every(Boolean)`), true);
     assert.ok(run(`cloneSagaTitles.${lang}`));
     assert.equal(run(`cloneGuideLabels.${lang}.length === cloneGuideLabels.es.length && cloneGuideLabels.${lang}.every(Boolean)`), true);
+    assert.equal(run(`Object.keys(readingPlanLabels).join() === Object.keys(collectedCopy).join() && readingPlanLabels.${lang}.length === readingPlanLabels.es.length && readingPlanLabels.${lang}.every(Boolean)`), true);
     assert.ok(run(`collectedAlternativeLabels.${lang}`));
     assert.equal(run(`gapGuideLabels.${lang}.length === gapGuideLabels.es.length && gapGuideLabels.${lang}.every(Boolean)`), true);
     assert.equal(run(`gapVolumeNames.${lang}.split("|").length === 16 && gapVolumeNames.${lang}.split("|").every(Boolean)`), true);
@@ -385,7 +431,7 @@ test("the reading bridge interleaves the eleven pending annuals and credits veri
   assert.deepEqual(chapters(16).slice(-3),
     ["Untold Tales of Spider-Man Annual 1996", "Untold Tales of Spider-Man Annual 1997", "The Amazing Spider-Man Annual 1997"]);
   assert.equal(card(16).querySelectorAll('ol a[href*="sclmh086"]').length, 3);
-  assert.match(card(2).querySelector("ol").textContent, /Annual #28Cubiertos #28/);
+  assert.match(card(2).querySelector("ol").textContent, /Annual #28Ya publicado en [^·]+· #28/);
   run(`renderReadingPlan(document.getElementById("collected-gap-guide"), [...collectedBooks, {
     title: "Added on the next weekly review", source: "https://www.panini.es/example",
     issues: { "peter-parker-spider-man-annual-1": "2000" }
@@ -484,6 +530,21 @@ test("live data refreshes coverage without losing open ranges or working offline
 
   const filter = panel.querySelector("#collected-filter");
   const search = panel.querySelector("#collected-search");
+  const webFamily = () => panel.querySelector('[data-collected-family="web"]');
+  assert.equal(webFamily().open, true);
+  webFamily().open = false;
+  h.change("en");
+  assert.equal(webFamily().open, false);
+  search.value = "Web of Spider-Man";
+  h.fire(search, "input");
+  assert.equal(webFamily().open, true);
+  search.value = "";
+  h.fire(search, "input");
+  assert.equal(webFamily().open, false);
+  filter.value = "web";
+  h.fire(filter, "change");
+  assert.equal(webFamily().open, true);
+  h.change("es");
   const shown = () => [...panel.querySelectorAll("[data-collected-run]")];
   for (const [mode, count] of [["clone", 1], ["covered", 1], ["web", 2], ["all", 30]]) {
     filter.value = mode;
@@ -509,7 +570,7 @@ test("live data refreshes coverage without losing open ranges or working offline
   payload = { ...payload, asOf: "2026-12-08" };
   await reload();
   assert.match(coverage(), /18 sin tomo completo verificado · 0 anunciados$/);
-  assert.match(panel.querySelector('[data-volume="4"] ol').textContent, /Cubiertos #1 \(Clone Saga fixture\)/);
+  assert.match(panel.querySelector('[data-volume="4"] ol').textContent, /Ya publicado en Clone Saga fixture · #1/);
   filter.value = "all";
   h.fire(filter, "change");
   h.fire(panel.querySelector("#collected-more"), "click");

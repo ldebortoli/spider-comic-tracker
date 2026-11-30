@@ -36,6 +36,43 @@ const isTeamUpRun = (id) => id === "team" || id === teamAnnual;
 
 // Story titles follow the printed contents. The two chapters of Maximum Carnage's finale stay together.
 const collectedStoryTitles = {
+  [amazingAnnual]: {
+    22: [["Se recrudece la guerra de las drogas", "es"], ["El que ríe...", "es"], ["El Alto Evolucionador, capítulo 6: Almas gemelas", "es"]],
+    23: [["¡Abominaciones!", "es"], ["Mi trabajo de ciencias", "es"], ["El misterioso sentido arácnido de Spiderman", "es"],
+      ["Normas de comportamiento", "es"], ["La lista de los 30 principales supervillanos de Spiderman", "es"],
+      ["¡Spidey contra J.J.J.!", "es"], ["La saga de la Corona Serpiente, capítulo 4: Cataclismo", "es"]],
+    25: [["La Vendetta Vibránium, parte 1", "es"], ["El origen del Asombroso Spiderman", "es"],
+      ["Justicia forajida, parte 1", "es"], ["¡La parada de la muerte!", "es"], ["¡Segunda oportunidad!", "es"]],
+    26: [["El asesino de héroes, parte 1", "es"], ["¡Primera muerte!, parte 1", "es"],
+      ["El hombre equivocado", "es"], ["Poniendo nota", "es"], ["La luz del mal, parte 1", "es"]]
+  },
+  [spectacularAnnual]: {
+    8: [["Un fantasma del pasado", "es"], ["Opposing Forces", "en"], ["The Young Gods Fact Pages!", "en"],
+      ["El Alto Evolucionador, capítulo 10: El hijo de la Tierra", "es"]],
+    9: [["La serpiente en las sombras", "es"], ["Caída libre", "es"],
+      ["Revelaciones de Spiderman: ¡Las 25 mujeres más importantes de mi vida!", "es"], ["Dulce venganza", "es"],
+      ["La saga de la Corona Serpiente, capítulo 6: La serpiente de oro", "es"]],
+    10: [["La aventura diminuta de Spidey, parte 2: En el Microverso", "es"], ["El Merodeador en: Reflejo pálido", "es"],
+      ["La decisión", "es"], ["Lo que hice en mis vacaciones de verano", "es"]],
+    11: [["La Vendetta Vibránium, parte 2", "es"], ["Justicia forajida, parte 2", "es"],
+      ["¡Obsesionado!", "es"], ["¡Hacer de canguro conlleva una gran responsabilidad!", "es"]],
+    12: [["El asesino de héroes, parte 2", "es"], ["¡Primera muerte!, parte 2", "es"],
+      ["Los hijos del Tigre", "es"], ["Los diez momentos más embarazosos de Spiderman", "es"], ["La luz del mal, parte 2", "es"]]
+  },
+  [webAnnual]: {
+    4: [["¡Dulce veneno!", "es"], ["Night Stalking!", "en"], ["El Alto Evolucionador, capítulo 8: Todos mis hijos", "es"]],
+    5: [["Zona de guerra: Nueva York", "es"], ["Un milagro aleatorio", "es"],
+      ["Petey: ¡Las aventuras de Peter Parker antes de convertirse en Spiderman!", "es"], ["Los accesorios más dudosos de Spiderman", "es"],
+      ["Una muda plegaria para oídos sordos", "es"], ["La saga de la Corona Serpiente, capítulo 11", "es"]],
+    7: [["La Vendetta Vibránium, parte 3", "es"], ["Rauda rivalidad II: La venganza de Demonio Veloz", "es"],
+      ["El origen de Veneno", "es"], ["El origen del Duende Verde: Los pecados del padre", "es"],
+      ["El origen del Duende: El precio del poder", "es"], ["Justicia forajida, parte 3", "es"]],
+    8: [["El asesino de héroes, parte 3", "es"], ["¡Primera muerte!, parte 3", "es"],
+      ["Desafío de seguridad", "es"], ["Por el callejón de los recuerdos", "es"], ["La luz del mal, parte 3", "es"]]
+  },
+  team: {
+    100: [["And Introducing—Karma! She Possesses People!", "en"], ["¡Grita venganza!", "es"]]
+  },
   "spider-man-unlimited-1": {
     1: [["¡Matanza creciente!", "es"], ["Repetición", "es"], ["¡La larga caída!", "es"]],
     2: [["The Hatred, the Horror and the Hero!", "en"], ["Los sueños de los otros", "es"]]
@@ -63,28 +100,55 @@ const collectedBooks = [
   {
     title: "La Telaraña de Spiderman: Mudanza",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-la-telara-a-de-spiderman-mudanza-sclmh218-es01.html",
-    issues: { web: "25-30,34,37-46,49", [webAnnual]: "3-4" }
+    issues: { web: "25-30,34,37-46,49", [webAnnual]: "3" },
+    partial: { [webAnnual]: "4" }, storyParts: { [webAnnual]: { 4: [0, 1] } }
   },
   {
     title: "El Asombroso Spiderman: La leyenda empieza de nuevo",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-la-leyenda-empieza-de-nuevo-sclmh089-es01.html",
-    issues: { web: "31-33", amazing: "293-310", spectacular: "131-133", [amazingAnnual]: "20" }
+    issues: { web: "31-33", amazing: "293-310", spectacular: "131-133", [amazingAnnual]: "20" },
+    partial: { [amazingAnnual]: "22" }, storyParts: { [amazingAnnual]: { 22: [0, 1] } }
+  },
+  {
+    title: "La Guerra de la Evolución", line: "Marvel Omnibus", pages: 480, isbn: "9788416986958",
+    source: "https://fichas.universomarvel.com/esp/momniguerraevolucionp.html",
+    cover: "https://fichas.universomarvel.com/esp/portadas/momniguerraevolucionp.jpg",
+    issues: {}, partial: { [amazingAnnual]: "22", [spectacularAnnual]: "8", [webAnnual]: "4" },
+    storyParts: { [amazingAnnual]: { 22: [0, 2] }, [spectacularAnnual]: { 8: [0, 3] }, [webAnnual]: { 4: [0, 2] } }
+  },
+  {
+    title: "Atlantis Ataca", line: "Marvel Omnibus", pages: 552, isbn: "9788418814174",
+    source: "https://fichas.universomarvel.com/esp/momniatlantisatp.html",
+    cover: "https://fichas.universomarvel.com/esp/portadas/momniatlantisatp.jpg",
+    issues: {}, partial: { [amazingAnnual]: "23", [spectacularAnnual]: "9", [webAnnual]: "5" },
+    storyParts: { [amazingAnnual]: { 23: [0, 6] }, [spectacularAnnual]: { 9: [0, 4] }, [webAnnual]: { 5: [0, 5] } }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 1 de 3",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-espectacular-spiderman-de-gerry-conway-1-de-3-sclmh223-es01.html",
-    issues: { web: "35-36,47-48,50-52", spectacular: "137-152", amazing: "311-313", [spectacularAnnual]: "8" }
+    issues: { web: "35-36,47-48,50-52", spectacular: "137-152", amazing: "311-313" },
+    partial: { [spectacularAnnual]: "8" }, storyParts: { [spectacularAnnual]: { 8: [0, 1, 2] } }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 2 de 3",
     line: "Marvel Héroes", source: paniniSpain + "marvel-h-roes-el-espectacular-spiderman-de-gerry-conway-2-de-3-sclmh228-es01.html",
-    issues: { web: "53-61", spectacular: "153-160", amazing: "328-329", [webAnnual]: "5", [spectacularAnnual]: "9" },
-    partial: { [amazingAnnual]: "23" }
+    issues: { web: "53-61", spectacular: "153-160", amazing: "328-329" },
+    partial: { [amazingAnnual]: "23", [spectacularAnnual]: "9", [webAnnual]: "5" },
+    storyParts: { [amazingAnnual]: { 23: [0, 1, 3] }, [spectacularAnnual]: { 9: [0, 1, 2, 3] }, [webAnnual]: { 5: [0, 1, 2, 3, 4] } }
   },
   {
     title: "El Espectacular Spiderman de Gerry Conway 3 de 3",
     line: "Marvel Héroes", source: paniniSpain + "el-espectacular-spiderman-de-gerry-conway-3-sclmh234-es01.html",
     issues: { web: "62-70", spectacular: "161-177" }
+  },
+  {
+    title: "El Asombroso Spiderman: El nacimiento de Matanza",
+    line: "Marvel Héroes", date: "2021-04-15", pages: 624, isbn: "9788413348582",
+    source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-el-nacimiento-de-matanza-sclmh203-es01.html",
+    cover: "https://www.panini.es/media/catalog/product/s/c/sclmh203_1.jpg",
+    issues: { amazing: "351-365" },
+    partial: { [amazingAnnual]: "25-26", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
+    storyParts: { [amazingAnnual]: { 25: [0], 26: [0] }, [spectacularAnnual]: { 11: [0], 12: [0] }, [webAnnual]: { 7: [0], 8: [0] } }
   },
   {
     title: "El Asombroso Spiderman: Matanza Máxima",
@@ -102,7 +166,12 @@ const collectedBooks = [
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh211_0.jpg",
     issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45", [amazingAnnual]: "28" },
     partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "25-27", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
-    storyParts: { "spider-man-unlimited-1": { 1: [1, 2], 2: [1] } }
+    storyParts: {
+      "spider-man-unlimited-1": { 1: [1, 2], 2: [1] },
+      [amazingAnnual]: { 25: [1, 2, 3, 4], 26: [1, 2, 3, 4] },
+      [spectacularAnnual]: { 11: [1, 2, 3], 12: [1, 2, 3, 4] },
+      [webAnnual]: { 7: [1, 2, 3, 4, 5], 8: [1, 2, 3, 4] }
+    }
   },
   {
     title: "Las historias jamás contadas de Spiderman",
@@ -140,13 +209,14 @@ const collectedBooks = [
   ...[
     ["252-274", "La era del traje negro", "la-era-del-traje-negro-sclmh057", { spectacular: "111", web: "6", [amazingAnnual]: "18-19" }],
     ["275-292", "La identidad del Duende", "la-identidad-del-duende-sclmh058y", { [amazingAnnual]: "21", [spectacularAnnual]: "7" }],
-    ["311-329", "El superhéroe cósmico no mutante", "el-superh-roe-c-smico-no-mutante-sclmh095", { [amazingAnnual]: "22-23" }, { [spectacularAnnual]: "10" }],
-    ["330-350", "El regreso de los Seis Siniestros", "el-regreso-de-los-seis-siniestros-sclmh098", { [amazingAnnual]: "24", [webAnnual]: "6", [spectacularAnnual]: "10" }],
-    ["351-365", "El nacimiento de Matanza", "el-nacimiento-de-matanza-sclmh203", {}, { [amazingAnnual]: "25-26", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" }]
-  ].map(([amazing, subtitle, sku, crossovers, partial]) => ({
+    ["311-329", "El superhéroe cósmico no mutante", "el-superh-roe-c-smico-no-mutante-sclmh095", {},
+      { [amazingAnnual]: "22-23", [spectacularAnnual]: "10" },
+      { [amazingAnnual]: { 23: [0, 1, 2, 3, 4, 5] }, [spectacularAnnual]: { 10: [1] } }],
+    ["330-350", "El regreso de los Seis Siniestros", "el-regreso-de-los-seis-siniestros-sclmh098", { [amazingAnnual]: "24", [webAnnual]: "6", [spectacularAnnual]: "10" }]
+  ].map(([amazing, subtitle, sku, crossovers, partial, storyParts]) => ({
     title: `El Asombroso Spiderman: ${subtitle}`, line: "Marvel Héroes",
     source: paniniSpain + `marvel-h-roes-el-asombroso-spiderman-${sku}-es01.html`,
-    issues: { amazing, ...crossovers }, partial
+    issues: { amazing, ...crossovers }, partial, storyParts
   })),
   ...[
     ["1-24", "207"],
@@ -202,19 +272,19 @@ const collectedBooks = [
   {
     title: "Pantera Negra 1",
     line: "Marvel Gold", source: paniniSpain + "marvel-gold-pantera-negra-1-sclam163-es01.html",
-    issues: {}, partial: { team: "100" }
+    issues: {}, partial: { team: "100" }, storyParts: { team: { 100: [1] } }
   },
   {
     title: "La Imposible Patrulla-X 2: Días del futuro pasado",
     line: "Marvel Gold", isbn: "9788498858327",
     source: paniniSpain + "marvel-gold-la-imposible-patrulla-x-2-sclam042-es01.html",
-    issues: {}, partial: { team: "100" }
+    issues: {}, partial: { team: "100" }, storyParts: { team: { 100: [1] } }
   },
   {
     title: "Los Nuevos Mutantes 1: Tercera génesis",
     line: "Marvel Gold", isbn: "9788411019194",
     source: paniniSpain + "marvel-gold-los-nuevos-mutantes-1-sclam166y-es01.html",
-    issues: { [teamAnnual]: "6" }, partial: { team: "100" }
+    issues: { [teamAnnual]: "6" }, partial: { team: "100" }, storyParts: { team: { 100: [0] } }
   },
   {
     title: "Howard el Pato: Metamorfosis", line: "Marvel Limited Edition", pages: 400, isbn: "9788415830979",

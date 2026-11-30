@@ -1,3 +1,10 @@
+# Familias plegables y anuales repartidos v0.1.15 - 2026-11-30
+
+- La ruta habitual `/#tomos-spiderman` agrupa las series en solapas plegables. Web Annual #7–8 se completa entre El nacimiento de Matanza y Triunfo y tragedia. Web Annual muestra 9/10. Se verificaron doce anuales completos repartidos en dos tomos, con fuentes y criterio en D-032. Amazing Annual #27 queda como parcial por el bloqueo de evidencia registrado en BACKLOG. Team-Up #100 conserva el Tomo 5 como pendiente de su Marvel Gold y muestra el nombre de las historias duplicadas en otras ediciones.
+- La estima conserva 16 tomos. El primer tomo distingue Spectacular Annual #13 como publicado en DeMatteis y Buscema dentro del orden de lectura. La propuesta y el catálogo se verificaron en Edge a 320, 390, 568, 768 y 1440 px, con los nueve idiomas, teclado, búsqueda, texto al 200% y diez imágenes decodificadas en Web Annual. Evidencia privada en `data/collected-browser-015/`.
+- Gate local completo aprobado con 123 pruebas JavaScript y 30 fuentes al 100% de líneas, ramas y funciones, más Python, C#, PowerShell, Bash y contratos de lanzadores. AppleScript se verificó de forma estática en Windows.
+- API habitual en 8787 con Node 34720 y bot 31432. Operaciones inactivas y revisión W48 y trimestral intactas tras el reinicio. USER_QUEUE sin pedidos pendientes.
+
 # Anuales en el itinerario hasta Vuelta a casa v0.1.14 - 2026-11-29
 
 - El plan al pie conserva los 16 tomos y registra 11 anuales pendientes dentro de los 409 números por recopilar. Los anuales aparecen con los números regulares y su posición en el orden de lectura. Los de Untold Tales 1996 y 1997 y Amazing 1997 se verificaron en el índice impreso de Las historias jamás contadas y se acreditan como cubiertos en el tomo 16. D-031.
