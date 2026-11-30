@@ -1,3 +1,9 @@
+# Tomos grandes por protagonista v0.1.19 - 2026-11-30
+
+- D-036. La grilla habitual contiene 702 cabeceras únicas. Otras series y especiales incluye 621, con 51 grupos de protagonista y una solapa para 161 cruces o elencos. Verificado el orden por año y título. El retiro de la proyección mixta se limita a la interfaz. Siguen las 16 propuestas hasta Vuelta a casa y el contrato JSON de cobertura.
+- En la aplicación habitual se validaron teclado, búsqueda por Felicia Hardy, cierre al regresar, 320–1440 px, nueve idiomas, texto al 200 % y portada de Spider-Woman decodificada. Vista dejada abierta con las solapas cerradas. Nodo 3832 y estado semanal y trimestral comprobados. Los tres iconos preexistentes solo tienen metadatos de representación. Sin activos nuevos.
+- Aprobado el gate local completo de JS, Python, C#, PowerShell, Bash y lanzadores. Se repitió JS completo tras aclarar la identidad de Fred Myers, con 123 pruebas y 30 archivos al 100 % de líneas, ramas y funciones. AppleScript cuenta con comprobación estática en Windows. Recibos privados `data/protagonists-019-full.log` y `data/protagonists-019-node-final.log`. USER_QUEUE sin pendientes.
+
 # Tomos grandes plegado, orden y fondo v0.1.18 - 2026-11-30
 
 - D-035. Entrada por enlace y regreso desde otra pestaña con todas las solapas cerradas. El texto de búsqueda y el filtro permanecen al regresar. Las 702 cabeceras siguen disponibles y se ordenan por año dentro de su grupo. El Carnage de 2010 precede a Black Cat de 2020.

@@ -136,17 +136,85 @@ const annualFilterLabels = {
   de: "Jahrbücher", ru: "Ежегодники", ja: "年刊号", zh: "年刊"
 };
 
-const sharedCollectionLabels = {
-  es: ["Posibles tomos que reunirían varias series", "Estos números todavía están pendientes en tomos grandes. Estimamos cuántos tomos harían falta si Panini volviera a reunir estas series. Para calcular el tamaño usamos como ejemplo tomos ya publicados. Este cálculo va por separado de la guía hasta Vuelta a casa.", "números USA", "tomos estimados", "Ejemplos de tomos ya publicados", "números USA pendientes"],
-  en: ["Possible collections combining several series", "These issues are still missing from large collected editions. We estimate how many books it would take if Panini collected these series together again. Published examples give us an idea of their size. This estimate is separate from the reading guide up to Coming Home.", "US issues", "estimated books", "Examples of published collections", "pending US issues"],
-  pt: ["Possíveis coletâneas com várias séries", "Essas edições ainda não saíram em coletâneas de grande formato. Estimamos quantos volumes seriam necessários se a Panini reunisse essas séries novamente. O tamanho é calculado com base em volumes já publicados. Essa estimativa é separada do guia de leitura até De Volta para Casa.", "edições dos EUA", "volumes estimados", "Exemplos de volumes já publicados", "edições dos EUA pendentes"],
-  fr: ["Tomes qui pourraient réunir plusieurs séries", "Ces numéros restent à paraître en intégrale. Nous estimons combien de tomes il faudrait si Panini réunissait à nouveau ces séries. Les tomes déjà publiés servent de référence pour la taille. Ce calcul est distinct du guide de lecture jusqu’à Retour au foyer.", "numéros américains", "tomes estimés", "Exemples de tomes déjà publiés", "numéros américains à paraître"],
-  it: ["Possibili volumi per più serie", "Questi numeri non sono ancora usciti in volumi di grande formato. Stimiamo quanti ne servirebbero se Panini riunisse di nuovo queste serie. Per calcolare la dimensione prendiamo a esempio i volumi già pubblicati. La stima è separata dalla guida di lettura fino a Tornando a casa.", "numeri USA", "volumi stimati", "Esempi di volumi già pubblicati", "numeri USA ancora da raccogliere"],
-  de: ["Mögliche Sammelbände für mehrere Reihen", "Diese Hefte fehlen noch in großformatigen Sammelbänden. Wir schätzen, wie viele Bände nötig wären, wenn Panini diese Reihen erneut gemeinsam veröffentlichen würde. Für den Umfang dienen veröffentlichte Bände als Beispiel. Die Schätzung ist unabhängig vom Leseführer bis zur Heimkehr.", "US-Ausgaben", "geschätzte Bände", "Beispiele veröffentlichter Sammelbände", "noch nicht gesammelte US-Ausgaben"],
-  ru: ["Возможные сборники нескольких серий", "Эти выпуски пока не выходили в больших сборниках. Мы оцениваем, сколько томов понадобится, если Panini снова объединит эти серии. Объём оценивается по уже изданным сборникам. Этот расчёт ведётся отдельно от путеводителя по чтению до «Возвращения домой».", "выпусков США", "томов по оценке", "Примеры изданных сборников", "выпусков США ещё не в сборниках"],
-  ja: ["複数シリーズをまとめる場合の巻数", "以下の号は大型の総集編に未収録です。Paniniがこれらのシリーズを再びまとめた場合に何巻必要か、刊行済みの巻の収録数を参考に見積もっています。この見積もりは『帰郷』までの読書ガイドとは別です。", "米国版の号数", "推定巻数", "刊行済みの総集編の例", "未収録の米国版の号数"],
-  zh: ["可能收录多个系列的合订本", "这些期数尚未收入大型合订本。我们参考已出版合订本的收录量，估算如果 Panini 再次合编这些系列，需要多少册。此估算与截至《归家》的阅读指南分开计算。", "期美国原刊", "预计册数", "已出版的合订本示例", "期尚未收录的美国原刊"]
+const collectedLeadLabels = {
+  es: ["Cruces y elencos compartidos", "Protagonista por identificar"],
+  en: ["Crossovers and ensemble casts", "Lead character to be identified"],
+  pt: ["Crossovers e elencos compartilhados", "Protagonista a identificar"],
+  fr: ["Crossovers et récits choraux", "Personnage principal à identifier"],
+  it: ["Crossover e storie corali", "Protagonista da identificare"],
+  de: ["Crossover und Geschichten mit mehreren Hauptfiguren", "Hauptfigur noch zu bestimmen"],
+  ru: ["Кроссоверы и истории с несколькими главными героями", "Главный герой пока не определён"],
+  ja: ["クロスオーバー・群像劇", "主人公を確認中"],
+  zh: ["跨界联动与群像故事", "主角待确认"]
 };
+
+// These volumes share a title or a mantle with other characters.
+const collectedLeadVolumes = new Map([
+  ["spider-girl-2", "Araña (Anya Corazon)"],
+  ["spider-girl-3", "Spider-Girl (Maka Akana)"],
+  ["spider-woman-2", "Spider-Woman (Julia Carpenter)"],
+  ["spider-woman-3", "Spider-Woman (Mattie Franklin)"],
+  ["scarlet-spider-2", "Scarlet Spider (Kaine Parker)"],
+  ["venom-1", "Venom (Patricia Robertson)"],
+  ["venom-2", "Agent Venom (Flash Thompson)"],
+  ["venom-5", "ensemble"],
+  ["venom-6", "Mary Jane Watson"],
+  ["web-of-venom-1", "Comeback (Fred Myers)"]
+]);
+
+// Check named leads and shared casts before using the broad Spider-Man or Venom titles.
+const collectedLeadRules = [
+  ["Black Cat (Felicia Hardy)", /^(?:(?:giant-size |amazing spider-man presents: |felicia hardy: the )?black cat\b|marvel's spider-man: the black cat strikes\b)/i],
+  ["Silk (Cindy Moon)", /^silk\b/i],
+  ["Araña (Anya Corazon)", /^(?:araña\b|spider-island: the amazing spider-girl\b)/i],
+  ["Spider-Girl (Mayday Parker)", /^spider-girl(?:: the end!| battlebook:)/i],
+  ["Spider-Gwen (Gwen Stacy)", /^(?:giant-size )?spider-gwen\b/i],
+  ["Spider-Woman (Jessica Drew)", /^(?:(?:giant-size |astonishing tales: |spider-island: )?spider-woman\b|santa's world: the origin of spider-woman\b)(?![,s])/i],
+  ["Scarlet Spider (Ben Reilly)", /^(?:ben reilly\b|spider-man: (?:the lost years|redemption)\b)/i],
+  ["Spider-Man 2099 (Miguel O'Hara)", /^(?:miguel o'hara\b|(?:symbiote )?spider-man 2099\b(?! meets)|timestorm 2009\/2099: spider-man\b)/i],
+  ["Spider-Man (Miles Morales)", /^(?:(?:astonishing )?miles morales\b|absolute carnage: miles morales\b|ultimate spider-man: incursion\b)/i],
+  ["Spider-Man India (Pavitr Prabhakar)", /^spider-man: india\b/i],
+  ["Spider-Man Noir", /^spider-(?:man noir|noir)\b/i],
+  ["Spider-Punk (Hobie Brown)", /^spider-punk\b/i],
+  ["Spider-Ham (Peter Porker)", /^(?:spider-ham\b|marvel tails starring peter porker\b|peter porker\b|ultimate civil war: spider-ham\b)/i],
+  ["Spider-Boy (Bailey Briggs)", /^spider-boy\b(?! team-up)/i],
+  ["Spider-Monkey", /^marvel apes: amazing spider-monkey\b/i],
+  ["Spider-Bot", /^spider-bot\b/i],
+  ["Nightcrawler (Kurt Wagner)", /^uncanny spider-man\b/i],
+  ["Mary Jane Watson", /^(?:spider-man loves mary jane|all-new venom)\b/i],
+  ["Doctor Octopus (Otto Octavius)", /^(?:(?:inhumanity: )?superior spider-man\b|spider-man\/doctor octopus: year one\b)/i],
+  ["Yu Onomae", /^spider-man: fake red\b/i],
+  ["Goofy", /^marvel & disney:.*goofy became spider-man\b/i],
+  ["Silver Sable", /^(?:silver sable\b|venom war: lethal protectors\b)/i],
+  ["Jackpot", /^amazing spider-man presents: jackpot\b/i],
+  ["Anti-Venom (Eddie Brock)", /^amazing spider-man presents: anti-venom\b/i],
+  ["Agent Venom (Flash Thompson)", /^venom: space knight\b/i],
+  ["Carnage", /^(?:(?:axis: |absolute |superior |venom war: |web of |ruins of ravencroft: |what if\.\.\.\? dark: )?carnage\b(?! vs\.|:\s*(?:avengers|captain marvel|immortal hulk|lethal protectors|miles morales|scream|separation anxiety|symbiote|weapon plus))|web of venom: carnage born\b)/i],
+  ["Carnage (Eddie Brock)", /^eddie brock: carnage\b/i],
+  ["Scream", /^(?:scream:|(?:absolute|extreme) carnage: scream\b|web of venom: funeral pyre\b)/i],
+  ["Black Widow (Natasha Romanoff)", /^venom war: venomous\b/i],
+  ["Captain Marvel (Carol Danvers)", /^absolute carnage: captain marvel\b/i],
+  ["Hulk (Bruce Banner)", /^absolute carnage: immortal hulk\b/i],
+  ["Shang-Chi", /^spider-island: deadly hands of kung fu\b/i],
+  ["Jeff the Land Shark", /^venom war: it's jeff\b/i],
+  ["Kid Venom", /^kid venom\b/i],
+  ["Comeback (Fred Myers)", /^amazing venom\b/i],
+  ["Toxin", /^extreme carnage: toxin\b/i],
+  ["Agony", /^extreme carnage: agony\b/i],
+  ["Lasher", /^extreme carnage: lasher\b/i],
+  ["Phage", /^extreme carnage: phage\b/i],
+  ["Riot", /^extreme carnage: riot\b/i],
+  ["Misery (Liz Allan)", /^cult of carnage: misery\b/i],
+  ["Wraith", /^web of venom: wraith\b/i],
+  ["Dylan Brock", /^web of venom: the good son\b/i],
+  ["Venom (Mac Gargan)", /^dark reign: the sinister spider-man\b/i],
+  ["ensemble", /^(?:spider-(?:force|geddon|girls|island|society|verse|women)\b|(?:edge of |web of )spider-(?:geddon|verse)\b|marvel's voices: spider-verse\b|web warriors\b)/i],
+  ["ensemble", /^(?:(?:absolute|extreme|minimum) carnage\b|(?:cult of carnage|web of venom):|venom war\b|amazing spider-man presents: american son\b|amazing spider-man: renew your vows\b|spider-man: (?:enter the spider-verse|maximum clonage|octopus girl|the clone saga)\b)/i],
+  ["ensemble", /^(?:(?:marvel age spider-man|spider-boy|spider-man) team-up\b|generations:|(?:peter parker & miles morales: )?spider-men\b|spectacular spider-men\b|ultimate marvel team up\b)/i],
+  ["ensemble", /(?:spider-man|venom|carnage|black cat)\s*(?:\/| vs\.? )|(?:\/|&| and | vs\.? )\s*(?:spider-man|silk|spider-woman|black cat|venom|carnage|spider-boy)\b|spider-man (?:&|and|,|versus)\s|spider-man 2099 meets spider-man/i],
+  ["Venom", /^(?:venom\b|marvel megamorphs: venom\b|what if\.\.\.\? (?:dark: )?venom\b|queen in black: venom unchained\b)/i],
+  ["Spider-Man (Peter Parker)", /\b(?:spider-man|spiderman)\b|^(?:amazing fantasy|webspinners):?/i]
+];
 
 function isMainAmazing(id) {
   return /^amazing(?:-\d+)?$/.test(id);
@@ -157,30 +225,14 @@ function showsSeriesEstimate(run) {
   return !run.annual && (["team", "web"].includes(run.id) || (first > 2001 && (last < 2014 || first > 2015) && !isMainAmazing(run.id)));
 }
 
-function renderSharedCollections(panel, plans, runs, visible, lang) {
-  const [title, description, issues, books, precedents, pendingIssues] = sharedCollectionLabels[lang];
-  const runTitles = new Map(runs.map((run) => [run.id, run.title]));
-  const matches = new Set(visible.map((run) => run.id));
-  const relevant = plans.filter((plan) =>
-    plan.years.every((year) => Number(year) > 2001 && ![2014, 2015].includes(Number(year)))
-    && !plan.members.some(isMainAmazing)
-    && plan.members.some((id) => matches.has(id)));
-  panel.hidden = !relevant.length;
-  panel.querySelector("#collected-shared-title").textContent = title;
-  panel.querySelector("#collected-shared-description").textContent = description;
-  panel.querySelector("#collected-shared-list").innerHTML = relevant.map((plan) => {
-    const [min, max] = plan.estimate;
-    const estimate = min === max ? min : `${min}–${max}`;
-    const ranges = plan.members.map((id) =>
-      `<li><span lang="en">${escapeHtml(runTitles.get(id))}</span> ${formatCollectedRanges(plan.issues[id])}</li>`).join("");
-    const sources = plan.precedents.map((book) =>
-      `<li><a href="${escapeUrl(book.source)}" lang="es" target="_blank" rel="noopener noreferrer">${escapeHtml(book.title)}</a> (${book.size} ${issues})</li>`).join("");
-    return `<section class="collected-plan">
-      <h4>${plan.years.join(", ")} (${estimate} ${books})</h4>
-      <p>${plan.size} ${pendingIssues}</p><ul>${ranges}</ul>
-      <details><summary>${precedents}</summary><ul>${sources}</ul></details>
-    </section>`;
-  }).join("");
+function collectedLead(run, lang) {
+  const [shared, unknown] = collectedLeadLabels[lang];
+  const title = run.title.replace(/ \(Vol\. \d+\)$/i, "");
+  const lead = collectedLeadVolumes.get(run.id) ?? collectedLeadRules.find(([, rule]) => rule.test(title))?.[0];
+  if (lead === "ensemble") return ["ensemble", shared, 1];
+  if (!lead) return ["unidentified", unknown, 2];
+  const id = lead.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+  return [id, lead, 0];
 }
 
 function collectedUi(lang) {
@@ -555,7 +607,6 @@ function initCollectedSection() {
   const filter = document.getElementById("collected-filter");
   const search = document.getElementById("collected-search");
   const status = document.getElementById("collected-status");
-  const shared = document.getElementById("collected-shared");
   const cloneGuide = document.getElementById("collected-clone-guide");
   const gapGuide = document.getElementById("collected-gap-guide");
   const storageKey = "spider-tracker-collected-language";
@@ -571,7 +622,7 @@ function initCollectedSection() {
     "collected-guide": "guide",
     "collected-plan": "plan"
   };
-  let snapshot = { runs: collectedRuns, books: collectedBooks, asOf: collectedAsOf, groups: [], plans: [] };
+  let snapshot = { runs: collectedRuns, books: collectedBooks, asOf: collectedAsOf, groups: [] };
   let signature = "";
   let unavailable = false;
   let loading = false;
@@ -605,6 +656,8 @@ function initCollectedSection() {
     showStatus();
 
     const groups = new Map(snapshot.groups.map((group) => [group.id, group]));
+    const leads = new Map(snapshot.runs.filter((run) => !groups.has(run.family))
+      .map((run) => [run.id, collectedLead(run, lang)]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
     const query = search.value.toLocaleLowerCase(lang).trim();
     const visibleFamilyStates = new Map([...list.querySelectorAll(".collected-family")]
@@ -624,7 +677,10 @@ function initCollectedSection() {
     const families = [...groups.keys()];
     const priority = (run) => families.includes(run.family) ? families.indexOf(run.family) : families.length;
     const visible = snapshot.runs.filter((run) => {
-      if (query) return `${run.title} ${groups.get(run.family)?.title || ""} ${run.years}`.toLocaleLowerCase(lang).includes(query);
+      if (query) {
+        const path = groups.get(run.family)?.title || leads.get(run.id)[1];
+        return `${run.title} ${path} ${run.years}`.toLocaleLowerCase(lang).includes(query);
+      }
       if (mode === "clone") return run.cloneReplacement;
       if (mode === "annuals") return run.annual;
       if (mode === "covered") return membership.has(run.id);
@@ -639,32 +695,48 @@ function initCollectedSection() {
       const editorialOrder = leftPriority < families.length ? left.order - right.order : 0;
       return byYear || editorialOrder || left.title.localeCompare(right.title, "en");
     });
-    renderSharedCollections(shared, snapshot.plans, snapshot.runs, visible, lang);
     const open = new Set([...list.querySelectorAll(".collected-run[open]")].map((row) => row.dataset.collectedRun));
     const openBooks = new Set([...list.querySelectorAll(".collected-booklist[open]")].map((row) => row.closest(".collected-run").dataset.collectedRun));
     const sections = new Map();
+    const otherSeries = new Map();
     for (const run of visible) {
       const family = mode === "clone" ? "clone" : groups.has(run.family) ? run.family : "other";
       const result = summarizeCollectedRun(run, snapshot.books, snapshot.asOf);
       const html = renderCollectedRun(run, result, copy, date, open.has(run.id), openBooks.has(run.id), ui);
-      sections.set(family, (sections.get(family) || "") + html);
+      if (groups.size && family === "other") {
+        const [id, title, rank] = leads.get(run.id);
+        const section = otherSeries.get(id) || { id, title, rank, html: "" };
+        section.html += html;
+        otherSeries.set(id, section);
+      } else {
+        sections.set(family, (sections.get(family) || "") + html);
+      }
     }
-    list.innerHTML = [...sections].map(([id, html]) => {
+    const disclosure = (id, title, heading, classes, body) => {
+      const expanded = query ? expandMatches || visibleFamilyStates.get(id) === true : familyStates.get(id) === true;
+      return `<details class="${classes}" data-collected-family="${escapeHtml(id)}" ${expanded ? "open" : ""}>
+        <summary><${heading}>${escapeHtml(title)}</${heading}></summary>${body}</details>`;
+    };
+    const familySections = [...sections].map(([id, html]) => {
       const family = groups.get(id);
-      if (!snapshot.groups.length) return html;
+      if (!groups.size) return html;
       const reading = family?.reading
         ? `<p class="collected-reading muted"><strong>${ui.reading}</strong> ${escapeHtml(family.reading)}
           ${family.source ? `<a href="${escapeUrl(family.source)}" target="_blank" rel="noopener noreferrer">${ui.source}</a>` : ""}</p>` : "";
-      const title = id === "clone" ? cloneSagaTitles[lang] : family?.title || ui.other;
-      const expanded = query ? expandMatches || visibleFamilyStates.get(id) === true : familyStates.get(id) === true;
-      return `<details class="collected-family" data-collected-family="${escapeHtml(id)}" ${expanded ? "open" : ""}>
-        <summary><h3>${escapeHtml(title)}</h3></summary>${reading}${html}</details>`;
-    }).join("") || `<p class="muted">${ui.empty}</p>`;
+      const title = id === "clone" ? cloneSagaTitles[lang] : family.title;
+      return disclosure(id, title, "h3", "collected-family", reading + html);
+    });
+    if (otherSeries.size) {
+      const characters = [...otherSeries.values()].sort((left, right) => left.rank - right.rank || left.title.localeCompare(right.title, lang))
+        .map(({ id, title, html }) => disclosure(`character-${id}`, title, "h4", "collected-family collected-character", html)).join("");
+      familySections.push(disclosure("other", ui.other, "h3", "collected-family", characters));
+    }
+    list.innerHTML = familySections.join("") || `<p class="muted">${ui.empty}</p>`;
   }
 
   async function refresh() {
     if (panel.hidden || document.hidden || loading || list.contains(document.activeElement)
-      || shared.contains(document.activeElement) || cloneGuide.contains(document.activeElement) || gapGuide.contains(document.activeElement)) return;
+      || cloneGuide.contains(document.activeElement) || gapGuide.contains(document.activeElement)) return;
     loading = true;
     try {
       const next = await window.spiderLocalApi.api("/api/spider-collected");

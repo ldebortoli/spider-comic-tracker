@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.18**)
+## Version actual y validacion (version **0.1.19**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -278,9 +278,9 @@ lleva el conteo de su colección Marvel Gold y enlaza las reediciones en
 otras colecciones bajo «También en».
 
 Las solapas se cierran al entrar en la pestaña. Las series se ordenan por año
-de inicio. Si coinciden, las familias conservan el orden editorial y «Otras
-series» se ordena por título. «Posibles tomos que reunirían varias series»
-usa ejemplos publicados para estimar el tamaño de futuras recopilaciones.
+de inicio. «Otras series y especiales» reúne los títulos por protagonista,
+con los cruces de reparto compartido en su propia solapa. Dentro de cada
+personaje, los títulos del mismo año van en orden alfabético.
 
 **Tomos estimados hasta Vuelta a casa**, al final de la pestaña y accesible
 también desde el filtro **De Web a Straczynski**, propone nombres, números
@@ -291,9 +291,9 @@ La ficha de cada tomo distingue los números que faltan de las ediciones que
 ya permiten seguir la lectura.
 Los anuales del tramo aparecen intercalados con los números regulares y
 los ya recopilados se enlazan dentro del orden de lectura.
-La colección principal de Amazing y los tramos que abarcan 2014–2015 se
-consultan fuera de la proyección general
-posterior a 2001. El índice está en `public/spider-reading-gap.js`.
+Las estimaciones por cabecera para etapas posteriores a 2001 omiten la
+colección principal de Amazing y los tramos de 2014–2015. El índice está en
+`public/spider-reading-gap.js`.
 
 El inventario inicial y las correspondencias verificadas están en
 `public/spider-collected-data.js`. El servicio actualiza la cobertura al leer los
