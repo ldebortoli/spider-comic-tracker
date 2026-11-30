@@ -68,6 +68,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - El filtro Saga del Clon muestra una propuesta de lectura curada por número USA y tomo. Mantener `public/spider-clone-saga.js` cuando se corrija una lectura y usar la cobertura vigente al renderizar sus cifras. La grilla de ediciones de todas las series se ordena por tramos consecutivos de la edición principal. D-027.
 - De Web a Straczynski amplía la lectura curada a 1993–2001. Mantener sus contenidos en `public/spider-reading-gap.js`; la propuesta comparte los seis tomos del Clon y usa el inventario semanal. Las fichas con «?» se calculan por tramos pendientes, no por una lista fija. D-028.
 - La vista inicial carga todas las series. «Dónde está cada serie» lleva a los tomos del puente con Sensational, Team-Up o Flashback. Las propuestas de Marvel Team-Up clásico siguen su propia colección. Mantener títulos de familia con las continuaciones y las sinopsis de los tomos en los nueve idiomas. D-034.
+- Al abrir Tomos grandes o regresar desde otra pestaña, cerrar todas las solapas sin borrar el filtro ni la búsqueda. Ordenar las series por año inicial dentro de cada grupo. Los empates de Otras series se resuelven por título y las familias documentadas respetan su orden editorial dentro del mismo año. D-035.
 
 ## Convenciones
 

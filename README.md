@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.17**)
+## Version actual y validacion (version **0.1.18**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -276,6 +276,11 @@ se pueden consultar con el filtro «Anuales». Las ediciones de Marvel Héroes
 tienen prioridad cuando hay recopilaciones equivalentes. Marvel Team-Up
 lleva el conteo de su colección Marvel Gold y enlaza las reediciones en
 otras colecciones bajo «También en».
+
+Las solapas se cierran al entrar en la pestaña. Las series se ordenan por año
+de inicio. Si coinciden, las familias conservan el orden editorial y «Otras
+series» se ordena por título. «Posibles tomos que reunirían varias series»
+usa ejemplos publicados para estimar el tamaño de futuras recopilaciones.
 
 **Tomos estimados hasta Vuelta a casa**, al final de la pestaña y accesible
 también desde el filtro **De Web a Straczynski**, propone nombres, números

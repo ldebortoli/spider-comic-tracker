@@ -38,7 +38,7 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   const { document, run } = loadSection(t);
   const row = (id) => document.querySelector(`[data-collected-run="${id}"]`);
   const metrics = (id) => [...row(id).querySelectorAll("summary strong")].map((element) => element.textContent);
-  assert.equal(row("web").open, true);
+  assert.equal(row("web").open, false);
   assert.equal(row("web").querySelector(".collected-booklist").open, false);
   assert.equal(row("web").querySelector(".collected-featured"), null);
   assert.match(row("web").querySelector(".collected-book").textContent, /Ley y Orden[\s\S]*#1–24/);
@@ -253,7 +253,7 @@ test("the Clone Saga proposal includes the full main sequence and interleaves al
   assert.equal(volumes().length, 6);
   const order = (volume) => [...volume.querySelectorAll("ol li")].map((entry) => entry.firstElementChild.textContent + entry.childNodes[1].textContent);
   assert.equal(order(volumes()[0])[0], "Spider-Man: The Lost Years #1–3");
-  assert.equal(volumes()[3].open, true);
+  assert.equal(volumes()[3].open, false);
   const fourth = volumes()[3];
   assert.deepEqual(order(fourth).slice(2, 9), ["Scarlet Spider Unlimited #1", "Web of Scarlet Spider #1",
     "Amazing Scarlet Spider #1", "Scarlet Spider #1", "Spectacular Scarlet Spider #1", "Web of Scarlet Spider #2", "Amazing Scarlet Spider #2"]);
@@ -301,7 +301,8 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
   assert.equal(guide.hidden, false);
   assert.equal(guide.querySelectorAll(".collected-clone-volume").length, 16);
   const card = (id) => guide.querySelector(`[data-reading-volume="${id}"]`);
-  assert.equal(card("before-1").open, true);
+  assert.equal(card("before-1").open, false);
+  assert.equal(guide.querySelector(".collected-reading-index").open, false);
   assert.match(card("before-1").querySelector("summary").textContent, /Tomo estimado 1 · La telaraña se rompe/);
   assert.match(card("parallel-1").querySelector("summary").textContent, /Tomo estimado 16 · Historias en los márgenes/);
   assert.match(card("before-1").querySelector(".collected-clone-lists ul").textContent, /Web of Spider-Man #104–111/);
@@ -345,7 +346,8 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
   assert.deepEqual(chapters("after-1").slice(-4).map((entry) => entry[1]), ["#-1", "#-1", "#-1", "#-1"]);
   assert.deepEqual(chapters("after-3").at(-1), ["Marvel Team-Up (1997)", "#8–11"]);
   assert.match(guide.querySelector(".collected-reading-index").textContent, /The Sensational Spider-Man \(1996\)[\s\S]+Tomo estimado 9[^#]+#-1, #12–17/);
-  fire(guide.querySelector(".collected-reading-index summary"), "click");
+  guide.querySelector(".collected-reading-index summary").click();
+  assert.equal(guide.querySelector(".collected-reading-index").open, true);
   let focused = false;
   card("after-1").querySelector("summary").focus = () => { focused = true; };
   fire(guide.querySelector('button[data-reading-jump="after-1"]'), "click");
@@ -369,10 +371,10 @@ test("the gap proposal includes every main issue through #29 of the relaunch and
   assert.match(card("team-5").querySelector("ol").textContent, /Ya anunciados · #115/);
   filter.value = "clone";
   fire(filter, "change");
-  assert.equal(document.querySelector('#collected-clone-guide [data-reading-volume="clone-4"]').open, true);
+  assert.equal(document.querySelector('#collected-clone-guide [data-reading-volume="clone-4"]').open, false);
   filter.value = "gap";
   fire(filter, "change");
-  assert.equal(card("before-1").open, true);
+  assert.equal(card("before-1").open, false);
   assert.deepEqual(JSON.parse(run(`JSON.stringify([
     {id:"amazing-2",years:"1999–2023"}, {id:"amazing-5",years:"2018–2022"},
     {id:"web-of-spider-man-2",years:"2009–2010"}, {id:"marvel-team-up-4",years:"2019"},
@@ -499,7 +501,10 @@ test("live data refreshes coverage without losing open ranges or working offline
     { id: "scarlet", title: "Amazing Scarlet Spider", years: "1995", family: "amazing", cloneReplacement: true, total: 2 },
     { id: "other", title: "Spider-Girl", years: "1998", family: "other", total: 10 },
     { id: "unknown", title: "Ulterior", years: "1999", family: "unknown", total: 2 },
-    ...Array.from({ length: 32 }, (_, i) => ({ id: `test-${i}`, title: `Spider test ${i}`, years: "2010", family: i === 0 ? "web" : "side", order: i < 2 ? undefined : 3, total: 2 }))
+    { id: "black-cat", title: "Black Cat", years: "2020–2021", family: "black-cat", total: 2 },
+    { id: "carnage", title: "Carnage", years: "2010", family: "carnage", total: 2 },
+    { id: "carnage-later", title: "Carnage: Later", years: "2020", family: "carnage", total: 2 },
+    ...Array.from({ length: 32 }, (_, i) => ({ id: `test-${i}`, title: `Spider test ${i}`, years: i === 0 ? "1985" : "2010", family: i === 0 ? "web" : "side", order: i === 1 ? undefined : 3, total: 2 }))
   ];
   const discovered = {
     title: "<img onerror=invalid()> Panini fixture", issues: { web: "104,112" }, line: "Marvel Héroes",
@@ -520,7 +525,13 @@ test("live data refreshes coverage without losing open ranges or working offline
   await flush();
   const panel = h.document.getElementById("tomos-spiderman");
   assert.match(panel.querySelector("#collected-shared").textContent, /1–2 tomos estimados/);
+  assert.match(panel.querySelector("#collected-shared").textContent, /3 números USA pendientes/);
+  assert.match(panel.querySelector("#collected-shared-description").textContent, /por separado de la guía hasta Vuelta a casa/);
   assert.ok(panel.querySelector("#collected-shared-list a"));
+  assert.equal(panel.querySelectorAll("details[open]").length, 0);
+  assert.deepEqual([...panel.querySelectorAll('[data-collected-family="other"] .collected-run')].map((run) => run.dataset.collectedRun),
+    ["other", "unknown", "carnage", "black-cat", "carnage-later"]);
+  assert.equal(panel.querySelector('[data-collected-family="web"] .collected-run').dataset.collectedRun, "web");
   const row = () => panel.querySelector("[data-collected-run=web]");
   const metrics = () => [...row().querySelectorAll("summary strong")].map(el => el.textContent);
   const reload = async () => { h.fire(h.document, "spider-tab-change"); await flush(); };
@@ -567,7 +578,7 @@ test("live data refreshes coverage without losing open ranges or working offline
   const filter = panel.querySelector("#collected-filter");
   const search = panel.querySelector("#collected-search");
   const webFamily = () => panel.querySelector('[data-collected-family="web"]');
-  assert.equal(webFamily().open, true);
+  assert.equal(webFamily().open, false);
   webFamily().open = false;
   h.change("en");
   assert.equal(webFamily().open, false);
@@ -608,6 +619,35 @@ test("live data refreshes coverage without losing open ranges or working offline
   await reload();
   assert.match(coverage(), /18 sin tomo completo verificado · 0 anunciados$/);
   assert.match(panel.querySelector('[data-volume="4"] ol').textContent, /Ya publicado en Clone Saga fixture · #1/);
+
+  const readingIndex = () => panel.querySelector(".collected-reading-index");
+  readingIndex().open = true;
+  h.change("en");
+  assert.equal(readingIndex().open, true);
+  filter.value = "all";
+  h.fire(filter, "change");
+  webFamily().open = true;
+  search.value = "Amazing";
+  h.fire(search, "input");
+  assert.equal(panel.querySelector('[data-collected-family="amazing"]').open, true);
+  panel.querySelector(".collected-run").open = true;
+  panel.querySelector(".collected-booklist").open = true;
+  panel.querySelector("#collected-method-title").parentElement.open = true;
+  panel.querySelector("#collected-shared").open = true;
+  panel.querySelector(".collected-plan details").open = true;
+  panel.querySelector("#collected-clone-guide details").open = true;
+  panel.hidden = true;
+  await reload();
+  panel.hidden = false;
+  await reload();
+  assert.equal(panel.querySelectorAll("details[open]").length, 0);
+  assert.equal(search.value, "Amazing");
+  h.change("es");
+  assert.equal(panel.querySelectorAll("details[open]").length, 0);
+  search.value = "";
+  h.fire(search, "input");
+  assert.equal(webFamily().open, false);
+  assert.equal(panel.querySelectorAll("details[open]").length, 0);
   filter.value = "all";
   h.fire(filter, "change");
   assert.equal(panel.querySelector("#collected-more"), null);
