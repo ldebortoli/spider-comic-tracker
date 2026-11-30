@@ -14,12 +14,15 @@ const collectedClassicAnnuals = [
   { id: amazingAnnual, name: "Amazing Spider-Man Annual", parent: "amazing", family: "amazing", order: 1.25, years: "1964–2001", spec: "1-28,1996-2001" },
   { id: spectacularAnnual, name: "Spectacular Spider-Man Annual", parent: "spectacular", family: "spectacular", order: 1.25, years: "1979–1994", spec: "1-14" }
 ];
+const withFlashback = (id, title, years, last) => ({
+  id, title, years, total: last + 1, numbers: [-1, ...Array.from({ length: last }, (_, index) => index + 1)]
+});
 const collectedRuns = [
-  { id: "web", title: "Web of Spider-Man", years: "1985–1995", total: 129 },
-  { id: "amazing", title: "The Amazing Spider-Man", years: "1963–1998", total: 441 },
-  { id: "spectacular", title: "Peter Parker, The Spectacular Spider-Man", years: "1976–1998", total: 263 },
-  { id: "team", title: "Marvel Team-Up", years: "1972–1985", total: 150 },
-  { id: "spider", title: "Spider-Man / Peter Parker: Spider-Man", years: "1990–1998", total: 98 },
+  { id: "web", title: "Web of Spider-Man (Vol. 1)", years: "1985–1995", total: 129 },
+  withFlashback("amazing", "The Amazing Spider-Man (Vol. 1)", "1963–1998", 441),
+  withFlashback("spectacular", "Peter Parker, The Spectacular Spider-Man (Vol. 1)", "1976–1998", 263),
+  { id: "team", title: "Marvel Team-Up (Vol. 1)", years: "1972–1985", total: 150 },
+  withFlashback("spider", "Spider-Man / Peter Parker: Spider-Man (Vol. 1)", "1990–1998", 98),
   { id: "spider-man-unlimited-1", title: "Spider-Man Unlimited (Vol. 1)", years: "1993–1998", total: 22 },
   ...collectedClassicAnnuals.map(({ id, name, family, order, years, spec }) => {
     const numbers = spec.split(",").flatMap((range) => {
@@ -180,7 +183,7 @@ const collectedBooks = [
     line: "Marvel Héroes", date: "2018-04-26", pages: 816, isbn: "9788491673699",
     source: paniniSpain + "marvel-h-roes-las-historias-jam-s-contadas-de-spiderman-sclmh086-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh086_0_1_xcsiznsbqfwo34eo.jpg",
-    issues: { "untold-tales-of-spider-man-1": "1-25", "untold-tales-of-spider-man-annual-1": "1996-1997", [amazingAnnual]: "1997" },
+    issues: { "untold-tales-of-spider-man-1": "-1,1-25", "untold-tales-of-spider-man-annual-1": "1996-1997", [amazingAnnual]: "1997" },
     partial: { "amazing-spider-man-annual-2": "37" }
   },
   ...[

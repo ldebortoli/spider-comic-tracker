@@ -1,3 +1,10 @@
+# Estimaciones, catálogo completo y fondo v0.1.17 - 2026-11-30
+
+- App habitual en `/#tomos-spiderman` con 702 series disponibles al abrir, sin paginación. Solapas con las continuaciones en los títulos, Vol. 1 explícito y fondo texturado en CSS. Los 16 tomos del puente tienen 418 números pendientes y 11 anuales al corte. Team-Up clásico tiene tres propuestas adicionales y el índice sitúa Sensational (1996), Team-Up y los seis números Flashback de interés en el corte. D-034. USER_QUEUE sin pedidos nuevos.
+- Edge verificó los 702 registros de la API contra la grilla, las 19 sinopsis, la navegación con teclado, el #−1 en cobertura y la vista local a 320–1440 px con los nueve idiomas y texto al 200%. Se comprobó la ficha del #−1 de Untold Tales en el índice impreso y una entrada semanal sintética conservó #-1, #0 y #1. Evidencia privada en `data/collected-browser-017/`.
+- Control local completo aprobado con 123 pruebas JavaScript, 30 archivos al 100% de líneas, ramas y funciones y los controles de Python, C#, PowerShell, Bash y lanzadores. AppleScript se verificó de forma estática en Windows. Registro privado `data/collected-017-full-final.log`.
+- Servidor habitual Node 3832 y bot 28436. Cinco operaciones inactivas, revisión W48 y próxima trimestral verificadas antes y después del reinicio.
+
 # Amazing Annual #27 verificado v0.1.16 - 2026-11-30
 
 - Team Up Reseñas muestra el índice impreso de Matanza Máxima cerca de 4:00. Amazing Annual #27 completo en ese tomo con cuatro historias en las páginas 321, 346, 354 y 362. La grilla de Amazing Annual muestra 24/34 y la ficha posee la portada y los cuatro títulos. D-033. CONTEXT recoge la preferencia de Lucas de usar Team Up Reseñas ante dudas editoriales.

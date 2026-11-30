@@ -1,5 +1,11 @@
 :root {
   --bg: #06111a;
+  --bg-edge: #040a12;
+  --bg-sheen: #33485c52;
+  --bg-blue-light: #367a9c2b;
+  --bg-warm-light: #a55f4623;
+  --bg-grain-light: #eff7ff09;
+  --bg-grain-shadow: #0000001a;
   --panel: rgba(10, 21, 34, 0.82);
   --panel-solid: #0c1725;
   --border: rgba(183, 214, 255, 0.12);
@@ -28,10 +34,10 @@ body {
   font-family: "Space Grotesk", "Trebuchet MS", "Segoe UI Variable", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(244, 63, 94, 0.18), transparent 30%),
-    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.2), transparent 26%),
-    radial-gradient(circle at bottom center, rgba(255, 122, 24, 0.14), transparent 25%),
-    linear-gradient(180deg, var(--bg) 0%, #03070d 100%);
+    radial-gradient(ellipse at 18% 0%, var(--bg-warm-light), transparent 48rem),
+    radial-gradient(ellipse at 86% 0%, var(--bg-blue-light), transparent 54rem),
+    linear-gradient(113deg, var(--bg-edge) 3%, var(--bg-sheen) 47%, transparent 71%, var(--bg-edge) 99%),
+    var(--bg);
 }
 
 html.modal-open,
@@ -55,11 +61,9 @@ dialog[open] {
 .backdrop {
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(circle at center, black, transparent 90%);
+  background:
+    repeating-linear-gradient(116deg, var(--bg-grain-light) 0 1px, transparent 1px 4px, var(--bg-grain-shadow) 4px 5px, transparent 5px 7px),
+    radial-gradient(var(--bg-grain-light) 1px, transparent 1.7px) 0 0 / 8px 8px;
   pointer-events: none;
 }
 
@@ -1352,14 +1356,6 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   line-height: 1.5;
 }
 
-#collected-more {
-  margin: 12px 0;
-}
-
-#collected-more[hidden] {
-  display: none;
-}
-
 #collected-shared,
 #collected-clone-guide {
   margin-bottom: 22px;
@@ -1389,6 +1385,38 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   padding: 0 8px 14px;
 }
 
+.collected-volume-note {
+  max-width: 66ch;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.collected-reading-index {
+  margin-bottom: 20px;
+}
+
+.collected-reading-index h4 {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.collected-reading-index ul {
+  margin: 4px 0 12px;
+  padding-inline-start: 1.3em;
+}
+
+.collected-jump {
+  padding: 4px 3px;
+  color: var(--collected-accent);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
 .collected-clone-lists {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
@@ -1407,6 +1435,10 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 
 .collected-reading-phase + .collected-reading-phase {
   margin-top: 22px;
+}
+
+.collected-team-estimates {
+  margin-bottom: 18px;
 }
 
 .collected-reading-phase > h4 {
