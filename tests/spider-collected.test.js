@@ -114,6 +114,13 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
     for (const title of books) assert.ok(shared.some((card) => card.querySelector(".collected-book-link").textContent.includes(title)), title);
   }
   assert.match(row("amazing-spider-man-annual-1").querySelector('.collected-book-stories li:has(strong)').textContent, /#22/);
+  const annual27 = [...row("amazing-spider-man-annual-1").querySelectorAll(".collected-book")].find((card) =>
+    card.querySelector(".collected-book-stories li strong")?.textContent === "#27");
+  assert.deepEqual(shortCard(annual27), ["Matanza Máxima", "#27"]);
+  assert.deepEqual([...annual27.querySelectorAll(".collected-book-stories li span")].map((entry) => entry.textContent),
+    ["Prepárate para... Anexo", "Duelo a muerte", "Hay que destruir al Lagarto", "Separaciones y reuniones"]);
+  assert.equal(annual27.querySelector(".collected-book-alternatives"), null);
+  assert.deepEqual(metrics("amazing-spider-man-annual-1"), ["24/34", "10"]);
   const amazingCards = [...row("amazing").querySelectorAll(".collected-book")];
   const definitive = amazingCards.find((card) => card.querySelector(".collected-book-range").textContent === "#224–251");
   assert.match(definitive.textContent, /Edición definitiva/);
