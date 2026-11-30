@@ -69,6 +69,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - De Web a Straczynski amplía la lectura curada a 1993–2001. Mantener sus contenidos en `public/spider-reading-gap.js`; la propuesta comparte los seis tomos del Clon y usa el inventario semanal. Las fichas con «?» se calculan por tramos pendientes, no por una lista fija. D-028.
 - La vista inicial carga todas las series. «Dónde está cada serie» lleva a los tomos del puente con Sensational, Team-Up o Flashback. Las propuestas de Marvel Team-Up clásico siguen su propia colección. Mantener títulos de familia con las continuaciones y las sinopsis de los tomos en los nueve idiomas. D-034.
 - Al abrir Tomos grandes o regresar desde otra pestaña, cerrar todas las solapas sin borrar el filtro ni la búsqueda. Ordenar las series por año inicial dentro de cada grupo. Los empates de Otras series se resuelven por título y las familias documentadas respetan su orden editorial dentro del mismo año. D-035.
+- «Otras series y especiales» contiene solapas por protagonista. La búsqueda encuentra también el nombre de esos personajes. Los cruces de reparto compartido tienen su propia solapa. La proyección general de tomos mixtos se retiró de la interfaz. D-036.
 
 ## Convenciones
 

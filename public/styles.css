@@ -1364,12 +1364,26 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   overflow-wrap: anywhere;
 }
 
+.collected-character {
+  margin-inline-start: clamp(8px, 1.5vw, 20px);
+  border-top: 1px solid var(--border);
+}
+
+.collected-character + .collected-character {
+  margin-top: 0;
+}
+
+.collected-character > summary h4 {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
 .collected-reading {
   margin: 0 0 12px;
   line-height: 1.5;
 }
 
-#collected-shared,
 #collected-clone-guide {
   margin-bottom: 22px;
 }
@@ -1470,25 +1484,6 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
 
 .collected-clone-lists li + li {
   margin-top: 4px;
-}
-
-.collected-plan {
-  border-top: 1px solid var(--border);
-  padding: 12px 6px;
-}
-
-.collected-plan h4,
-.collected-plan p {
-  margin: 0 0 5px;
-}
-
-.collected-plan ul {
-  margin: 5px 0 8px;
-  padding-inline-start: 1.25em;
-}
-
-.collected-plan summary {
-  cursor: pointer;
 }
 
 .collected-run,

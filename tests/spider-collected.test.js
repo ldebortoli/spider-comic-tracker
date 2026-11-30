@@ -412,7 +412,7 @@ test("all nine locales have the same keys and language changes preserve expanded
     assert.equal(rows()[3].querySelector(".collected-booklist").open, true);
     assert.equal(run(`Object.keys(collectedCopy.${lang}).join() === Object.keys(collectedCopy.es).join()`), true);
     assert.equal(run(`collectedLabels.${lang}.length === collectedLabels.es.length && collectedLabels.${lang}.every(Boolean)`), true);
-    assert.equal(run(`sharedCollectionLabels.${lang}.length === sharedCollectionLabels.es.length && sharedCollectionLabels.${lang}.every(Boolean)`), true);
+    assert.equal(run(`Object.keys(collectedLeadLabels).join() === Object.keys(collectedCopy).join() && collectedLeadLabels.${lang}.length === 2 && collectedLeadLabels.${lang}.every(Boolean)`), true);
     assert.ok(run(`cloneSagaTitles.${lang}`));
     assert.equal(run(`cloneGuideLabels.${lang}.length === cloneGuideLabels.es.length && cloneGuideLabels.${lang}.every(Boolean)`), true);
     assert.equal(run(`Object.keys(readingPlanLabels).join() === Object.keys(collectedCopy).join() && readingPlanLabels.${lang}.length === readingPlanLabels.es.length && readingPlanLabels.${lang}.every(Boolean)`), true);
@@ -504,33 +504,37 @@ test("live data refreshes coverage without losing open ranges or working offline
     { id: "black-cat", title: "Black Cat", years: "2020–2021", family: "black-cat", total: 2 },
     { id: "carnage", title: "Carnage", years: "2010", family: "carnage", total: 2 },
     { id: "carnage-later", title: "Carnage: Later", years: "2020", family: "carnage", total: 2 },
+    { id: "carnage-a", title: "Carnage: Alpha", years: "2020", family: "carnage-a", total: 2 },
+    { id: "felicia", title: "Amazing Spider-Man Presents: Black Cat", years: "2010", family: "felicia", total: 2 },
+    { id: "carnage-bruce", title: "Absolute Carnage: Immortal Hulk", years: "2019", family: "event", total: 2 },
+    { id: "venom-crossover", title: "Spider-Man & Venom: Double Trouble", years: "2020", family: "team", total: 2 },
+    { id: "spider-girl-2", title: "Spider-Girl (Vol. 2)", years: "2010–2011", family: "spider-girl", total: 2 },
+    { id: "web-of-venom-1", title: "Web of Venom (Vol. 1)", years: "2026", family: "web of venom", total: 1 },
+    { id: "amazing-venom-1", title: "Amazing Venom (Vol. 1)", years: "2026", family: "amazing venom", total: 1 },
     ...Array.from({ length: 32 }, (_, i) => ({ id: `test-${i}`, title: `Spider test ${i}`, years: i === 0 ? "1985" : "2010", family: i === 0 ? "web" : "side", order: i === 1 ? undefined : 3, total: 2 }))
   ];
   const discovered = {
     title: "<img onerror=invalid()> Panini fixture", issues: { web: "104,112" }, line: "Marvel Héroes",
     date: "2026-12-07", source: "https://www.panini.es/comics/fixture", cover: "https://www.panini.es/media/catalog/product/test.jpg"
   };
-  const precedents = [{ title: "Matanza de prueba", size: 25, source: "https://www.panini.es/shp_esp_es/synthetic.html" }];
-  const plans = [
-    { members: ["web", "other"], estimate: [1, 2], years: ["2009"], issues: { web: [104], other: [1, 2] }, size: 3, precedents },
-    { members: ["web", "scarlet"], estimate: [1, 1], years: ["2008"], issues: { web: [112], scarlet: [1, 2] }, size: 3, precedents },
-    { members: ["web", "other"], estimate: [9, 9], years: ["1995", "2010"], issues: {}, size: 0, precedents },
-    { members: ["web", "other"], estimate: [9, 9], years: ["2014"], issues: {}, size: 0, precedents },
-    { members: ["web", "other"], estimate: [9, 9], years: ["2015"], issues: {}, size: 0, precedents },
-    { members: ["web", "amazing-3"], estimate: [9, 9], years: ["2017"], issues: {}, size: 0, precedents }
-  ];
-  payload = { asOf: "2026-12-06", groups, runs, plans, books: [discovered, {
+  payload = { asOf: "2026-12-06", groups, runs, books: [discovered, {
     ...discovered, date: "2026-11-26", title: "Previous release", issues: { web: "103,112" }, cover: "javascript:alert(1)"
   }] };
   await flush();
   const panel = h.document.getElementById("tomos-spiderman");
-  assert.match(panel.querySelector("#collected-shared").textContent, /1–2 tomos estimados/);
-  assert.match(panel.querySelector("#collected-shared").textContent, /3 números USA pendientes/);
-  assert.match(panel.querySelector("#collected-shared-description").textContent, /por separado de la guía hasta Vuelta a casa/);
-  assert.ok(panel.querySelector("#collected-shared-list a"));
+  assert.equal(panel.querySelector("#collected-shared"), null);
+  assert.equal(panel.querySelectorAll("#collected-gap-guide .collected-clone-volume").length, 16);
   assert.equal(panel.querySelectorAll("details[open]").length, 0);
-  assert.deepEqual([...panel.querySelectorAll('[data-collected-family="other"] .collected-run')].map((run) => run.dataset.collectedRun),
-    ["other", "unknown", "carnage", "black-cat", "carnage-later"]);
+  const otherSeries = () => panel.querySelector('[data-collected-family="other"]');
+  const character = (id) => otherSeries().querySelector(`[data-collected-family="character-${id}"]`);
+  const characterRuns = (id) => [...character(id).querySelectorAll(".collected-run")].map((run) => run.dataset.collectedRun);
+  assert.deepEqual(characterRuns("carnage"), ["carnage", "carnage-a", "carnage-later"]);
+  assert.deepEqual(characterRuns("black-cat-felicia-hardy"), ["felicia", "black-cat"]);
+  assert.deepEqual(characterRuns("hulk-bruce-banner"), ["carnage-bruce"]);
+  assert.deepEqual(characterRuns("ensemble"), ["venom-crossover"]);
+  assert.deepEqual(characterRuns("arana-anya-corazon"), ["spider-girl-2"]);
+  assert.deepEqual(characterRuns("comeback-fred-myers"), ["amazing-venom-1", "web-of-venom-1"]);
+  assert.deepEqual(characterRuns("unidentified"), ["other", "unknown"]);
   assert.equal(panel.querySelector('[data-collected-family="web"] .collected-run').dataset.collectedRun, "web");
   const row = () => panel.querySelector("[data-collected-run=web]");
   const metrics = () => [...row().querySelectorAll("summary strong")].map(el => el.textContent);
@@ -566,10 +570,6 @@ test("live data refreshes coverage without losing open ranges or working offline
   await reload();
   assert.equal(requests, prior);
   row().querySelector("summary").blur();
-  panel.querySelector("#collected-shared-title").focus();
-  await reload();
-  assert.equal(requests, prior);
-  panel.querySelector("#collected-shared-title").blur();
   h.fire(h.document, "spider-tab-change");
   h.fire(h.document, "visibilitychange");
   await flush();
@@ -627,14 +627,21 @@ test("live data refreshes coverage without losing open ranges or working offline
   filter.value = "all";
   h.fire(filter, "change");
   webFamily().open = true;
+  otherSeries().open = true;
+  character("black-cat-felicia-hardy").open = true;
+  h.change("es");
+  assert.equal(character("black-cat-felicia-hardy").open, true);
+  search.value = "Felicia Hardy";
+  h.fire(search, "input");
+  assert.deepEqual(characterRuns("black-cat-felicia-hardy"), ["felicia", "black-cat"]);
+  assert.equal(otherSeries().open, true);
+  assert.equal(character("black-cat-felicia-hardy").open, true);
   search.value = "Amazing";
   h.fire(search, "input");
   assert.equal(panel.querySelector('[data-collected-family="amazing"]').open, true);
   panel.querySelector(".collected-run").open = true;
   panel.querySelector(".collected-booklist").open = true;
   panel.querySelector("#collected-method-title").parentElement.open = true;
-  panel.querySelector("#collected-shared").open = true;
-  panel.querySelector(".collected-plan details").open = true;
   panel.querySelector("#collected-clone-guide details").open = true;
   panel.hidden = true;
   await reload();
@@ -654,7 +661,7 @@ test("live data refreshes coverage without losing open ranges or working offline
   assert.equal(shown().length, runs.length);
   search.value = "Spider-Girl";
   h.fire(search, "input");
-  assert.equal(shown()[0].dataset.collectedRun, "other");
+  assert.deepEqual(new Set(shown().map((element) => element.dataset.collectedRun)), new Set(["other", "spider-girl-2"]));
   search.value = "missing";
   h.fire(search, "input");
   assert.match(panel.querySelector("#collected-series").textContent, /Sin resultados/);
