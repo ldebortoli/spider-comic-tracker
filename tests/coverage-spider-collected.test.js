@@ -59,10 +59,17 @@ test("the expanded US catalog groups continuations and keeps distinct volume and
   const result = read();
   const run = id => result.runs.find(item => item.id === id);
   assert.deepEqual(result.runs.filter(item => /^amazing(?:-\d)?$/.test(item.id)).map(item => item.total).sort((a, b) => a - b),
-    [2, 18, 44, 70, 93, 259, 441]);
+    [2, 18, 44, 70, 93, 259, 442]);
   assert.deepEqual(run("amazing-7").numbers, [12, 1004]);
   assert.equal(run("web").family, run("team").family);
-  assert.equal(run("spectacular").total, 263);
+  assert.equal(run("spectacular").total, 264);
+  for (const id of ["amazing", "spectacular", "spider", "sensational-spider-man-1", "untold-tales-of-spider-man-1", "venom-seed-of-darkness-1"]) {
+    assert.equal(run(id).numbers[0], -1, id);
+  }
+  assert.equal(run("sensational-spider-man-1").numbers[1], 0);
+  assert.match(run("amazing").title, /\(Vol\. 1\)$/);
+  assert.match(result.groups.find(group => group.id === "amazing").title, /Amazing Scarlet Spider \/ Superior Spider-Man/);
+  assert.match(result.groups.find(group => group.id === "web").title, /Web of Scarlet Spider \/ The Sensational Spider-Man/);
   assert.equal(run("amazing-2").numbers.includes(59), false);
   assert.equal(run("ultimate-spider-man-3").total, 24);
   assert.notEqual(run("ultimate-spider-man-1").family, run("ultimate-spider-man-3").family);

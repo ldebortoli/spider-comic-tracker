@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-11-30] Tomos grandes v0.1.17. Dieciséis tomos del puente con sinopsis y tres propuestas de Team-Up clásico. Team-Up de 1997 completo, Sensational y Flashback localizables por índice. Catálogo completo sin paginación, familias con nombres de continuaciones, Vol. 1 y grano en el fondo. D-034.
 - [2026-11-30] Tomos grandes v0.1.16. Amazing Annual #27 completo en Matanza Máxima, con las cuatro historias comprobadas en el índice impreso y 24/34 anuales cubiertos. Team Up Reseñas queda registrado como fuente para futuras dudas de tomos grandes. D-033.
 - [2026-11-30] Tomos grandes v0.1.15. Familias plegables con búsqueda y teclado. Doce anuales clásicos completos entre dos tomos, con ambas tapas y desglose. Orden de lectura marcado con origen de cada número y distinción explícita de Spectacular Annual #13. D-032.
 - [2026-11-29] Tomos grandes v0.1.14. Once anuales pendientes intercalados en los 16 tomos propuestos hasta Vuelta a casa. El índice de Panini confirma dos Untold Tales y Amazing 1997, que se enlazan como cubiertos dentro de la lectura paralela. D-031.

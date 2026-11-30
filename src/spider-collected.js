@@ -6,11 +6,11 @@ const { estimateSharedCollections } = require("./spider-collected-estimates");
 
 const spanishToday = new Intl.DateTimeFormat("sv-SE", { dateStyle: "short", timeZone: "Europe/Madrid" });
 const families = [
-  ["web", "Marvel Team-Up / Web of Spider-Man", "Marvel Team-Up #150 → Web of Spider-Man #1–129 → Web of Scarlet Spider #1–4 → The Sensational Spider-Man #0", "https://www.comics.org/series/3059/"],
-  ["amazing", "The Amazing Spider-Man", "Amazing #406 → Amazing Scarlet Spider #1–2 → Amazing #407 / Amazing #700 → Superior Spider-Man (2013) → Amazing (2014)", "https://www.comics.org/series/10341/"],
-  ["spectacular", "The Spectacular Spider-Man", "Spectacular #229 → Spectacular Scarlet Spider #1–2 → Spectacular #230", "https://www.comics.org/series/14047/"],
-  ["spider", "Spider-Man / Peter Parker: Spider-Man", "Spider-Man #63 → Scarlet Spider #1–2 → Spider-Man #64 / Spider-Man #75 → Peter Parker: Spider-Man", "https://marvel.fandom.com/wiki/Scarlet_Spider_Vol_1_2"],
-  ["unlimited", "Spider-Man Unlimited", "Spider-Man Unlimited #10 → Scarlet Spider Unlimited #1 → Spider-Man Unlimited #11", "https://www.comics.org/issue/246355/?display=grid"],
+  ["web", "Marvel Team-Up / Web of Spider-Man / Web of Scarlet Spider / The Sensational Spider-Man", "Marvel Team-Up #150 → Web of Spider-Man #1–129 → Web of Scarlet Spider #1–4 → The Sensational Spider-Man #0", "https://www.comics.org/series/3059/", "Marvel Team-Up / Web of Spider-Man"],
+  ["amazing", "The Amazing Spider-Man / Amazing Scarlet Spider / Superior Spider-Man", "Amazing #406 → Amazing Scarlet Spider #1–2 → Amazing #407 / Amazing #700 → Superior Spider-Man (2013) → Amazing (2014)", "https://www.comics.org/series/10341/", "The Amazing Spider-Man"],
+  ["spectacular", "The Spectacular Spider-Man / Spectacular Scarlet Spider", "Spectacular #229 → Spectacular Scarlet Spider #1–2 → Spectacular #230", "https://www.comics.org/series/14047/", "The Spectacular Spider-Man"],
+  ["spider", "Spider-Man / Scarlet Spider / Peter Parker: Spider-Man", "Spider-Man #63 → Scarlet Spider #1–2 → Spider-Man #64 / Spider-Man #75 → Peter Parker: Spider-Man", "https://marvel.fandom.com/wiki/Scarlet_Spider_Vol_1_2", "Spider-Man / Peter Parker: Spider-Man"],
+  ["unlimited", "Spider-Man Unlimited / Scarlet Spider Unlimited", "Spider-Man Unlimited #10 → Scarlet Spider Unlimited #1 → Spider-Man Unlimited #11", "https://www.comics.org/issue/246355/?display=grid", "Spider-Man Unlimited"],
   ["knights", "Marvel Knights Spider-Man / The Sensational Spider-Man", "Marvel Knights Spider-Man #22 → The Sensational Spider-Man #23"],
   ["ultimate", "Ultimate Spider-Man (2000–2014)", "Ultimate Spider-Man (2000) #1–133 → Ultimate Spider-Man (2009) #1–15, #150–160"],
   ["ultimate-2024", "Ultimate Spider-Man (2024)"],
@@ -27,7 +27,9 @@ const continuities = new Map([
   ["marvel team-up@4", ["marvel-team-up-4", "web", 8, "1-6", 2019]],
   ["web of spider-man@1", ["web", "web", 1]],
   ["web of scarlet spider@1", ["web-of-scarlet-spider-1", "web", 2, "1-4"]],
-  ["sensational spider-man@1", ["sensational-spider-man-1", "web", 3, "0-33", 1996]],
+  ["sensational spider-man@1", ["sensational-spider-man-1", "web", 3, "-1,0-33", 1996]],
+  ["untold tales of spider-man@1", ["untold-tales-of-spider-man-1", "untold tales of spider-man", 1, "-1,1-25", 1995]],
+  ["venom: seed of darkness@1", ["venom-seed-of-darkness-1", "venom", 1, "-1", 1997]],
   ["web of spider-man@2", ["web-of-spider-man-2", "web", 6, "1-12", 2009]],
   ["web of spider-man@3", ["web-of-spider-man-3", "web", 9, "1", 2024]],
   ["amazing spider-man@1", ["amazing", "amazing", 1]],
@@ -89,7 +91,7 @@ const isoDay = /^\d{4}-\d{2}-\d{2}$/;
 
 function rangeNumbers(spec) {
   return spec.split(",").flatMap((part) => {
-    const [start, end = start] = part.split("-").map(Number);
+    const [start, end = start] = part.split(/(?<=\d)-/).map(Number);
     return Array.from({ length: Math.max(0, Math.min(end - start + 1, 500)) }, (_, index) => start + index);
   });
 }
@@ -188,7 +190,7 @@ function aliasesFor(runs) {
   return { aliases, pattern };
 }
 
-const issueItem = "#?\\d{1,4}(?![\\da-z]|\\.[\\da-z])";
+const issueItem = "#?-?\\d{1,4}(?![\\da-z]|\\.[\\da-z])";
 const issueSpan = `${issueItem}(?:\\s*(?:-|a)\\s*${issueItem})?`;
 const issueList = `${issueSpan}(?:\\s*(?:,|\\by\\b|\\band\\b)\\s*${issueSpan})*`;
 const trailingAnnual = new RegExp(`^(?:${issueList}\\s*(?:,|\\by\\b|\\band\\b)?\\s*)?annuals?\\s+`, "i");
@@ -257,7 +259,7 @@ function readManualBooks(dataDir, runs) {
     const issues = book.issues || {};
     const validIssues = Object.keys(issues).length && Object.entries(issues).every(([id, spec]) => {
       const run = runs.find((item) => item.id === id);
-      return run && typeof spec === "string" && /^\d{1,4}(?:-\d{1,4})?(?:,\d{1,4}(?:-\d{1,4})?)*$/.test(spec)
+      return run && typeof spec === "string" && /^-?\d{1,4}(?:--?\d{1,4})?(?:,-?\d{1,4}(?:--?\d{1,4})?)*$/.test(spec)
         && rangeNumbers(spec).length > 0 && rangeNumbers(spec).every((issue) => run.numbers.includes(issue));
     });
     if (!source || typeof book.title !== "string" || !book.title.trim() || !isoDay.test(book.date) || !validIssues) {
@@ -291,7 +293,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
       books.push({ title, line, date, pages, source, cover: cover || product.cover, isbn, issues });
     }
   }
-  const groups = families.map(([id, title, reading, source]) => ({ id, title, reading, source }));
+  const groups = families.map(([id, title, reading, source, filterTitle]) => ({ id, title, reading, source, filterTitle }));
   return { asOf: asOf < collectedAsOf ? collectedAsOf : asOf, groups, books,
     plans: estimateSharedCollections(runs.filter((run) => !run.annual), books, asOf, rangeNumbers),
     runs: runs.map(({ dates, year, name, ...run }) => ({ ...run, cloneReplacement: cloneReplacements.includes(run.id) })) };

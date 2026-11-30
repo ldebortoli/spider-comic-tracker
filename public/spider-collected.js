@@ -83,15 +83,15 @@ const collectedCopy = {
 };
 
 const collectedLabels = {
-  es: ["Mostrar", "Cabeceras principales", "Con tomos", "Todas las series", "Buscar en todas las series", "Ver más series", "Otras series y especiales", "Sin resultados", "Sin tomos verificados", "Tapa no disponible", "Cobertura al", "Mostrando la última cobertura disponible.", "Continuación editorial", "Fuente", "Los tomos nuevos se incorporan con la revisión semanal de Panini cuando la ficha identifica el contenido USA."],
-  en: ["Show", "Main titles", "With collections", "All series", "Search all series", "Show more series", "Other series and specials", "No matches", "No verified collections", "Cover unavailable", "Coverage as of", "Showing the latest available coverage.", "Publication sequence", "Source", "New collections appear after the weekly Panini review when the listing identifies their US contents."],
-  pt: ["Mostrar", "Títulos principais", "Com coletâneas", "Todas as séries", "Buscar em todas as séries", "Ver mais séries", "Outras séries e especiais", "Sem resultados", "Sem coletâneas verificadas", "Capa indisponível", "Cobertura em", "Mostrando a cobertura mais recente disponível.", "Continuação editorial", "Fonte", "Novas coletâneas aparecem após a revisão semanal da Panini quando a ficha identifica o conteúdo dos EUA."],
-  fr: ["Afficher", "Titres principaux", "Avec intégrales", "Toutes les séries", "Rechercher dans toutes les séries", "Afficher plus de séries", "Autres séries et hors-séries", "Aucun résultat", "Aucune intégrale vérifiée", "Couverture indisponible", "Couverture au", "Derniers relevés disponibles.", "Suite éditoriale", "Source", "Les nouvelles intégrales apparaissent après la vérification hebdomadaire de Panini lorsque la fiche indique leur contenu américain."],
-  it: ["Mostra", "Testate principali", "Con raccolte", "Tutte le serie", "Cerca in tutte le serie", "Mostra altre serie", "Altre serie e speciali", "Nessun risultato", "Nessuna raccolta verificata", "Copertina non disponibile", "Copertura al", "Visualizzazione degli ultimi dati disponibili.", "Successione editoriale", "Fonte", "Le nuove raccolte vengono aggiunte dopo il controllo settimanale di Panini se la scheda identifica i numeri USA inclusi."],
-  de: ["Anzeigen", "Hauptreihen", "Mit Sammelbänden", "Alle Reihen", "Alle Reihen durchsuchen", "Weitere Reihen anzeigen", "Weitere Reihen und Sonderhefte", "Keine Treffer", "Keine bestätigten Sammelbände", "Kein Cover verfügbar", "Stand", "Zuletzt verfügbare Daten.", "Veröffentlichungsfolge", "Quelle", "Neue Sammelbände erscheinen nach der wöchentlichen Panini-Prüfung, wenn die enthaltenen US-Ausgaben angegeben sind."],
-  ru: ["Показать", "Основные серии", "Со сборниками", "Все серии", "Поиск по всем сериям", "Показать ещё серии", "Другие серии и спецвыпуски", "Ничего не найдено", "Подтверждённых сборников нет", "Обложка недоступна", "Данные на", "Показаны последние доступные данные.", "Порядок публикации", "Источник", "Новые сборники добавляются после еженедельной проверки Panini, если в карточке указаны американские выпуски."],
-  ja: ["表示", "主要シリーズ", "総集編あり", "すべてのシリーズ", "全シリーズを検索", "さらに表示", "その他のシリーズと特別号", "該当なし", "確認済み総集編なし", "表紙画像なし", "集計日", "最新の取得済みデータを表示しています。", "刊行の流れ", "出典", "Paniniの週次確認で米国版の収録号を特定できた総集編を追加します。"],
-  zh: ["显示", "主要系列", "有合订本", "全部系列", "搜索全部系列", "查看更多系列", "其他系列与特刊", "没有结果", "暂无已核实合订本", "封面暂缺", "统计日期", "正在显示最近可用的数据。", "出版顺序", "来源", "每周核对 Panini 书目，若书目注明所收录的美国原刊，即可加入对应合订本。"]
+  es: ["Mostrar", "Cabeceras principales", "Con tomos", "Todas las series", "Buscar en todas las series", "Otras series y especiales", "Sin resultados", "Sin tomos verificados", "Tapa no disponible", "Cobertura al", "Mostrando la última cobertura disponible.", "Continuación editorial", "Fuente", "Los tomos nuevos se incorporan con la revisión semanal de Panini cuando la ficha identifica el contenido USA."],
+  en: ["Show", "Main titles", "With collections", "All series", "Search all series", "Other series and specials", "No matches", "No verified collections", "Cover unavailable", "Coverage as of", "Showing the latest available coverage.", "Publication sequence", "Source", "New collections appear after the weekly Panini review when the listing identifies their US contents."],
+  pt: ["Mostrar", "Títulos principais", "Com coletâneas", "Todas as séries", "Buscar em todas as séries", "Outras séries e especiais", "Sem resultados", "Sem coletâneas verificadas", "Capa indisponível", "Cobertura em", "Mostrando a cobertura mais recente disponível.", "Continuação editorial", "Fonte", "Novas coletâneas aparecem após a revisão semanal da Panini quando a ficha identifica o conteúdo dos EUA."],
+  fr: ["Afficher", "Titres principaux", "Avec intégrales", "Toutes les séries", "Rechercher dans toutes les séries", "Autres séries et hors-séries", "Aucun résultat", "Aucune intégrale vérifiée", "Couverture indisponible", "Couverture au", "Derniers relevés disponibles.", "Suite éditoriale", "Source", "Les nouvelles intégrales apparaissent après la vérification hebdomadaire de Panini lorsque la fiche indique leur contenu américain."],
+  it: ["Mostra", "Testate principali", "Con raccolte", "Tutte le serie", "Cerca in tutte le serie", "Altre serie e speciali", "Nessun risultato", "Nessuna raccolta verificata", "Copertina non disponibile", "Copertura al", "Visualizzazione degli ultimi dati disponibili.", "Successione editoriale", "Fonte", "Le nuove raccolte vengono aggiunte dopo il controllo settimanale di Panini se la scheda identifica i numeri USA inclusi."],
+  de: ["Anzeigen", "Hauptreihen", "Mit Sammelbänden", "Alle Reihen", "Alle Reihen durchsuchen", "Weitere Reihen und Sonderhefte", "Keine Treffer", "Keine bestätigten Sammelbände", "Kein Cover verfügbar", "Stand", "Zuletzt verfügbare Daten.", "Veröffentlichungsfolge", "Quelle", "Neue Sammelbände erscheinen nach der wöchentlichen Panini-Prüfung, wenn die enthaltenen US-Ausgaben angegeben sind."],
+  ru: ["Показать", "Основные серии", "Со сборниками", "Все серии", "Поиск по всем сериям", "Другие серии и спецвыпуски", "Ничего не найдено", "Подтверждённых сборников нет", "Обложка недоступна", "Данные на", "Показаны последние доступные данные.", "Порядок публикации", "Источник", "Новые сборники добавляются после еженедельной проверки Panini, если в карточке указаны американские выпуски."],
+  ja: ["表示", "主要シリーズ", "総集編あり", "すべてのシリーズ", "全シリーズを検索", "その他のシリーズと特別号", "該当なし", "確認済み総集編なし", "表紙画像なし", "集計日", "最新の取得済みデータを表示しています。", "刊行の流れ", "出典", "Paniniの週次確認で米国版の収録号を特定できた総集編を追加します。"],
+  zh: ["显示", "主要系列", "有合订本", "全部系列", "搜索全部系列", "其他系列与特刊", "没有结果", "暂无已核实合订本", "封面暂缺", "统计日期", "正在显示最近可用的数据。", "出版顺序", "来源", "每周核对 Panini 书目，若书目注明所收录的美国原刊，即可加入对应合订本。"]
 };
 
 const cloneSagaTitles = {
@@ -184,14 +184,14 @@ function renderSharedCollections(panel, plans, runs, visible, lang) {
 }
 
 function collectedUi(lang) {
-  const [filter, main, coveredOnly, all, search, more, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly] = collectedLabels[lang];
-  return { lang, filter, main, coveredOnly, all, search, more, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly };
+  const [filter, main, coveredOnly, all, search, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly] = collectedLabels[lang];
+  return { lang, filter, main, coveredOnly, all, search, other, empty, noBooks, noCover, asOf, unavailable, reading, source, weekly };
 }
 
 function expandCollectedRanges(ranges) {
   if (!ranges) return [];
   return ranges.split(",").flatMap((range) => {
-    const [first, last = first] = range.split("-").map(Number);
+    const [first, last = first] = range.split(/(?<=\d)-/).map(Number);
     return Array.from({ length: last - first + 1 }, (_, offset) => first + offset);
   });
 }
@@ -200,7 +200,7 @@ function groupCollectedRanges(numbers) {
   const ranges = [];
   for (const number of numbers) {
     const previous = ranges.at(-1);
-    if (previous && previous[1] === number - 1) previous[1] = number;
+    if (previous && previous[1] >= 0 && previous[1] === number - 1) previous[1] = number;
     else ranges.push([number, number]);
   }
   return ranges;
@@ -298,6 +298,61 @@ function collectedBookSegments(records, missing, projected = new Set()) {
   return segments;
 }
 
+function renderReadingIndex(routes, lang, format) {
+  const [title, classic, , flashbacks] = gapIndexLabels[lang];
+  const volumeLabel = cloneGuideLabels[lang][2];
+  const names = gapVolumeNames[lang].split("|");
+  const tracks = [
+    ["Spider-Man Team-Up (1995)", ["teamUp"]], ["Marvel Team-Up (1997)", ["teamUp2"]],
+    ["The Sensational Spider-Man (1996)", ["sensational", "sensationalAnnual"]]
+  ];
+  const routeList = (entries) => `<ul>${entries.map(([readingId, number, text]) =>
+    `<li><button type="button" class="collected-jump" data-reading-jump="${readingId}">${volumeLabel} ${number} · ${escapeHtml(names[number - 1])}</button> ${text}</li>`).join("")}</ul>`;
+  const bySeries = tracks.map(([name, keys]) => {
+    const entries = routes.flatMap(([readingId, number, ranges]) => {
+      const parts = keys.flatMap((key) => ranges.has(key) ? [`${key === "sensationalAnnual" ? '<span lang="en">Annual</span> ' : ""}${format(ranges.get(key))}`] : []);
+      return parts.length ? [[readingId, number, parts.join(" + ")]] : [];
+    });
+    return `<h4 lang="en">${name}</h4>${routeList(entries)}`;
+  }).join("");
+  const specials = routes.flatMap(([readingId, number, ranges]) => {
+    const names = [...ranges].filter(([, numbers]) => numbers.includes(-1)).map(([key]) => `${gapSeries[key][1]} #-1`);
+    return names.length ? [[readingId, number, `<span lang="en">${escapeHtml(names.join(", "))}</span>`]] : [];
+  });
+  return `<details class="collected-method collected-reading-index" open><summary>${title}</summary>
+    <p><button type="button" class="collected-jump" data-reading-jump="team-5">${classic} #91–150</button></p>
+    ${bySeries}<h4>${flashbacks}</h4>${routeList(specials)}</details>`;
+}
+
+function renderTeamUpEstimates(books, asOf, lang, notes, open) {
+  const [, title, description, , ...names] = gapIndexLabels[lang];
+  const copy = collectedCopy[lang];
+  const proposed = readingPlanLabels[lang][1];
+  const state = ([first, last]) => {
+    const annual = last === undefined;
+    const id = annual ? teamAnnual : "team";
+    const name = annual ? "Marvel Team-Up Annual" : "Marvel Team-Up";
+    const numbers = Array.from({ length: (last ?? first) - first + 1 }, (_, offset) => first + offset);
+    const result = summarizeCollectedRun({ id, numbers }, books, asOf);
+    const unannounced = result.missing.filter((issue) => !result.announced.includes(issue));
+    const labels = [[proposed, unannounced], [copy.announced, result.announced], [copy.covered, result.covered]]
+      .filter(([, issues]) => issues.length)
+      .map(([label, issues]) => `<small class="collected-order-source">${label} · ${formatCollectedRanges(issues)}</small>`).join("");
+    return { pending: unannounced.length, markup: `<li><span lang="en">${name}</span> ${formatCollectedRanges(numbers)}${labels}</li>` };
+  };
+  const estimates = teamUpEstimates.map(({ order }, index) => {
+    const number = index + 5;
+    const id = `team-${number}`;
+    const issues = order.map(state);
+    return { pending: issues.some((entry) => entry.pending), markup: `<details class="collected-team-volume collected-method" data-reading-volume="${id}" ${open.has(id) ? "open" : ""}>
+      <summary><span><span lang="en">Marvel Team-Up ${number}</span> · ${names[index]}</span></summary>
+      <div class="collected-clone-body"><p class="collected-volume-note">${notes[index + 16]}</p><ol>${issues.map((entry) => entry.markup).join("")}</ol></div></details>` };
+  });
+  return `<section class="collected-reading-phase collected-team-estimates"><h4>${title}</h4><p>${description}</p>
+    <p class="muted">${gapGuideLabels[lang][8]} <strong>${estimates.filter((entry) => entry.pending).length}</strong></p>
+    ${estimates.map((entry) => entry.markup).join("")}</section>`;
+}
+
 function renderReadingPlan(panel, books, asOf, lang, mode) {
   const [cloneTitle, cloneDescription, volumeLabel, , , totalLabel, missingLabel, announcedLabel, sourcesLabel] = cloneGuideLabels[lang];
   const [, description, before, clone, after, relaunch, parallel, boundary, blocks, toCollect, accounted] = gapGuideLabels[lang];
@@ -306,9 +361,11 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   const heading = cloneOnly ? "h4" : "h5";
   const phases = cloneOnly ? { clone: gapPhases.clone } : gapPhases;
   const volumeNames = gapVolumeNames[lang].split("|");
+  const notes = gapBookNotes[lang].split("|");
+  const routes = [];
   const phaseTitles = { before, clone, after, relaunch, parallel };
   const open = panel.dataset.readingMode === mode
-    ? new Set([...panel.querySelectorAll(".collected-clone-volume[open]")].map((volume) => volume.dataset.readingVolume))
+    ? new Set([...panel.querySelectorAll("details[data-reading-volume][open]")].map((volume) => volume.dataset.readingVolume))
     : new Set([cloneOnly ? "clone-4" : "before-1"]);
   panel.dataset.readingMode = mode;
   let remainingVolumes = 0;
@@ -356,6 +413,7 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
       }).join("");
       const number = ++volumeNumber;
       const volumeId = `${phase}-${index + 1}`;
+      routes.push([volumeId, number, bySeries]);
       if (missing > announced) {
         remainingVolumes += 1;
         missingIssues += missing - announced;
@@ -365,6 +423,7 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
         <summary><span>${missing > announced ? `${volumeLabel} ${number}` : accounted} · <span lang="${cloneOnly ? "en" : lang}">${escapeHtml(name)}</span></span></summary>
         <div class="collected-clone-body">
           <p class="muted">${total} ${totalLabel} · ${missing} ${missingLabel} · ${announced} ${announcedLabel}</p>
+          <p class="collected-volume-note">${notes[cloneOnly ? number + 1 : number - 1]}</p>
           <div class="collected-clone-lists">
             <div><${heading}>${toCollect}</${heading}>${ranges ? `<ul>${ranges}</ul>` : `<p>${accounted}</p>`}</div>
             <div><${heading}>${reading}</${heading}><ol>${order}</ol></div>
@@ -379,9 +438,11 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
   const sources = (cloneOnly ? cloneSagaSources : gapSources).map(sourceLink).join("");
   const start = cloneOnly ? "" : `<div class="collected-reading-phase"><h4>${boundary}</h4>
     <ul class="collected-method-sources">${gapBoundary.map(sourceLink).join("")}</ul></div>`;
+  const index = cloneOnly ? "" : renderReadingIndex(routes, lang, readingRanges);
+  const teamEstimates = cloneOnly ? "" : renderTeamUpEstimates(books, asOf, lang, notes, open);
   panel.innerHTML = `<h3 id="${panel.getAttribute("aria-labelledby")}">${cloneOnly ? cloneTitle : gapEstimateTitles[lang]}</h3>
     <p>${cloneOnly ? cloneDescription : description}</p>
-    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong>${cloneOnly ? "" : ` · ${missingIssues} ${totalLabel} ${missingLabel} · ${gapPendingAnnualsLabels[lang]} <strong>${missingAnnuals}</strong>`}</p>${sections}${start}
+    <p class="muted">${blocks}: <strong>${remainingVolumes}</strong>${cloneOnly ? "" : ` · ${missingIssues} ${totalLabel} ${missingLabel} · ${gapPendingAnnualsLabels[lang]} <strong>${missingAnnuals}</strong>`}</p>${index}${sections}${start}${teamEstimates}
     <details class="collected-method">
       <summary>${sourcesLabel}</summary><ul class="collected-method-sources">${sources}</ul>
     </details>`;
@@ -496,7 +557,6 @@ function initCollectedSection() {
   const select = document.getElementById("collected-language");
   const filter = document.getElementById("collected-filter");
   const search = document.getElementById("collected-search");
-  const more = document.getElementById("collected-more");
   const status = document.getElementById("collected-status");
   const shared = document.getElementById("collected-shared");
   const cloneGuide = document.getElementById("collected-clone-guide");
@@ -514,8 +574,6 @@ function initCollectedSection() {
     "collected-guide": "guide",
     "collected-plan": "plan"
   };
-  const pageSize = 30;
-  let limit = pageSize;
   let snapshot = { runs: collectedRuns, books: collectedBooks, asOf: collectedAsOf, groups: [], plans: [] };
   let signature = "";
   let unavailable = false;
@@ -541,10 +599,9 @@ function initCollectedSection() {
     document.getElementById("collected-weekly").textContent = ui.weekly;
     document.getElementById("collected-filter-label").textContent = ui.filter;
     document.getElementById("collected-search-label").textContent = ui.search;
-    more.textContent = ui.more;
-    const mode = filter.value || "main";
-    const options = [["main", ui.main], ["gap", gapGuideLabels[lang][0]], ["clone", cloneGuideLabels[lang][0]], ["annuals", annualFilterLabels[lang]], ["covered", ui.coveredOnly], ["all", ui.all],
-      ...snapshot.groups.map((group) => [group.id, group.title])];
+    const mode = filter.value || "all";
+    const options = [["all", ui.all], ["main", ui.main], ["gap", gapGuideLabels[lang][0]], ["clone", cloneGuideLabels[lang][0]], ["annuals", annualFilterLabels[lang]], ["covered", ui.coveredOnly],
+      ...snapshot.groups.map((group) => [group.id, group.filterTitle || group.title])];
     filter.innerHTML = options.map(([value, title]) => `<option value="${escapeHtml(value)}">${escapeHtml(title)}</option>`).join("");
     filter.value = mode;
     showStatus();
@@ -583,7 +640,7 @@ function initCollectedSection() {
     const openBooks = new Set([...list.querySelectorAll(".collected-booklist[open]")].map((row) => row.closest(".collected-run").dataset.collectedRun));
     if (!list.children.length) open.add("web");
     const sections = new Map();
-    for (const run of visible.slice(0, limit)) {
+    for (const run of visible) {
       const family = mode === "clone" ? "clone" : groups.has(run.family) ? run.family : "other";
       const result = summarizeCollectedRun(run, snapshot.books, snapshot.asOf);
       const html = renderCollectedRun(run, result, copy, date, open.has(run.id), openBooks.has(run.id), ui);
@@ -600,7 +657,6 @@ function initCollectedSection() {
       return `<details class="collected-family" data-collected-family="${escapeHtml(id)}" ${expanded ? "open" : ""}>
         <summary><h3>${escapeHtml(title)}</h3></summary>${reading}${html}</details>`;
     }).join("") || `<p class="muted">${ui.empty}</p>`;
-    more.hidden = visible.length <= limit;
   }
 
   async function refresh() {
@@ -624,11 +680,6 @@ function initCollectedSection() {
     }
   }
 
-  function applyFilter() {
-    limit = pageSize;
-    render();
-  }
-
   select.addEventListener("change", () => {
     localStorage.setItem(storageKey, select.value);
     render();
@@ -639,12 +690,15 @@ function initCollectedSection() {
       .find((item) => item.dataset.collectedFamily === filter.value);
     if (family) family.open = true;
     familyStates.set(filter.value, true);
-    applyFilter();
-  });
-  search.addEventListener("input", applyFilter);
-  more.addEventListener("click", () => {
-    limit += pageSize;
     render();
+  });
+  search.addEventListener("input", render);
+  gapGuide.addEventListener("click", (event) => {
+    const jump = event.target.closest("[data-reading-jump]");
+    if (!jump) return;
+    const volume = gapGuide.querySelector(`[data-reading-volume="${jump.dataset.readingJump}"]`);
+    volume.open = true;
+    volume.querySelector("summary").focus();
   });
   list.addEventListener("error", (event) => {
     if (event.target.tagName !== "IMG") return;
