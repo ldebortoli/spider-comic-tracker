@@ -1,3 +1,10 @@
+# Amazing Annual #27 verificado v0.1.16 - 2026-11-30
+
+- Team Up Reseñas muestra el índice impreso de Matanza Máxima cerca de 4:00. Amazing Annual #27 completo en ese tomo con cuatro historias en las páginas 321, 346, 354 y 362. La grilla de Amazing Annual muestra 24/34 y la ficha posee la portada y los cuatro títulos. D-033. CONTEXT recoge la preferencia de Lucas de usar Team Up Reseñas ante dudas editoriales.
+- Edge verificó la aplicación habitual, la tapa decodificada y la ficha con los nueve idiomas, 320–1440 px y texto al 200%. El primer control trataba el desplazamiento interno del buscador como desborde. Se corrigió el control para comprobar los límites del campo y el cursor por teclado. Evidencias privadas en `data/collected-browser-016/` y `data/collected-015-proof/`.
+- Gate local completo aprobado, con 123 pruebas JavaScript y 30 archivos al 100% de líneas, ramas y funciones. También pasaron Python, C#, PowerShell, Bash y los contratos de lanzadores. AppleScript se validó de forma estática. Recibo en `data/collected-016-full.log`.
+- API habitual en 8787 con Node 33424 y bot 35780. W48, próxima trimestral y cinco operaciones inactivas verificados antes y después del reinicio. USER_QUEUE sin nuevos pendientes.
+
 # Familias plegables y anuales repartidos v0.1.15 - 2026-11-30
 
 - La ruta habitual `/#tomos-spiderman` agrupa las series en solapas plegables. Web Annual #7–8 se completa entre El nacimiento de Matanza y Triunfo y tragedia. Web Annual muestra 9/10. Se verificaron doce anuales completos repartidos en dos tomos, con fuentes y criterio en D-032. Amazing Annual #27 queda como parcial por el bloqueo de evidencia registrado en BACKLOG. Team-Up #100 conserva el Tomo 5 como pendiente de su Marvel Gold y muestra el nombre de las historias duplicadas en otras ediciones.

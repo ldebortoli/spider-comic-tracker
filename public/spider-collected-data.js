@@ -44,7 +44,9 @@ const collectedStoryTitles = {
     25: [["La Vendetta Vibránium, parte 1", "es"], ["El origen del Asombroso Spiderman", "es"],
       ["Justicia forajida, parte 1", "es"], ["¡La parada de la muerte!", "es"], ["¡Segunda oportunidad!", "es"]],
     26: [["El asesino de héroes, parte 1", "es"], ["¡Primera muerte!, parte 1", "es"],
-      ["El hombre equivocado", "es"], ["Poniendo nota", "es"], ["La luz del mal, parte 1", "es"]]
+      ["El hombre equivocado", "es"], ["Poniendo nota", "es"], ["La luz del mal, parte 1", "es"]],
+    27: [["Prepárate para... Anexo", "es"], ["Duelo a muerte", "es"],
+      ["Hay que destruir al Lagarto", "es"], ["Separaciones y reuniones", "es"]]
   },
   [spectacularAnnual]: {
     8: [["Un fantasma del pasado", "es"], ["Opposing Forces", "en"], ["The Young Gods Fact Pages!", "en"],
@@ -155,9 +157,9 @@ const collectedBooks = [
     line: "Marvel Héroes", date: "2021-09-23", pages: 736,
     source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-matanza-m-xima-sclmh205-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh205_1.jpg",
-    issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37" },
-    partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "27" },
-    storyParts: { "spider-man-unlimited-1": { 1: [0], 2: [0] } }
+    issues: { web: "101-103", amazing: "366-380", spectacular: "201-203", spider: "35-37", [amazingAnnual]: "27" },
+    partial: { "spider-man-unlimited-1": "1-2" },
+    storyParts: { "spider-man-unlimited-1": { 1: [0], 2: [0] }, [amazingAnnual]: { 27: [0, 1, 2, 3] } }
   },
   {
     title: "El Asombroso Spiderman 8: Triunfo y tragedia",
@@ -165,7 +167,7 @@ const collectedBooks = [
     source: paniniSpain + "marvel-h-roes-el-asombroso-spiderman-8-sclmh211-es01.html",
     cover: "https://www.panini.es/media/catalog/product/s/c/sclmh211_0.jpg",
     issues: { web: "112", amazing: "381-393", spectacular: "211", spider: "45", [amazingAnnual]: "28" },
-    partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "25-27", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
+    partial: { "spider-man-unlimited-1": "1-2", [amazingAnnual]: "25-26", [spectacularAnnual]: "11-12", [webAnnual]: "7-8" },
     storyParts: {
       "spider-man-unlimited-1": { 1: [1, 2], 2: [1] },
       [amazingAnnual]: { 25: [1, 2, 3, 4], 26: [1, 2, 3, 4] },
