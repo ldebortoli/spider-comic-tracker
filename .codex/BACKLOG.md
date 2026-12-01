@@ -5,10 +5,11 @@
 - P2: revisar limites de nombres completos en el matcher de series: The Last Wolverine se reconoce parcialmente como Wolverine (unresolved_json del cohorte), aunque no genero vinculos en las11fichas revisadas. No ejecutar una reparacion amplia de otros productos sin auditar primero las correspondencias afectadas.
 - [BLOCKED 2026-10-23] Adopcion Linux timer: host desconocido; no desplegar. Cierre nativo Linux/macOS y compilacion AppleScript requieren esos entornos.
 
-# IN PROGRESS
-
 # DONE
 
+- [2026-12-01] Tomos grandes v0.1.23. Columnas alineadas por indicador y textura visible durante el resaltado. D-041.
+- [2026-12-01] Auditoría de historias para corregir enlaces al catálogo USA, incluido Amazing #568 en el #29 español. El importador lee el contenido USA de ambas plantillas de Universo Marvel y preserva las concordancias verificadas. D-041.
+- [2026-12-01] Inventario local actualizado con los números confirmados. La grilla prioriza Panini, después Clarín y Salvat por número USA. D-041.
 - [2026-11-30] Tomos grandes v0.1.22. Inventario propio por número USA, fichas sin vínculos al pie y Amazing antes de Marvel Team-Up / Web of Spider-Man. D-040.
 - [2026-11-30] Tomos grandes v0.1.21. Referencias de reimpresiones con tapa y notas de seis páginas en los Marvel Héroes de Amazing Annual #22–23. D-039.
 - [2026-11-30] Consulta sobre Amazing Spider-Man Annual #6–9, #12, #22 y #23 resuelta. Localizadas las historias en Marvel Gold y los capítulos de complemento en los dos Omnibus. D-038.

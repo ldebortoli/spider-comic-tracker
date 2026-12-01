@@ -28,17 +28,20 @@ test("owned edition links reach the right series and preserve supplements outsid
   const book = (editionId, series, volume, number, label = String(number), date = null) => ({
     editionId, title: `Edición ${editionId}`, series, volume, number, label, date, publisher: "Panini"
   });
-  const { read } = setup(t, [item("Sinister War", 1, 1, "2021-07-14")], [], [
+  const { read } = setup(t, [item("Sinister War", 1, 1, "2021-07-14"), item("FF", 1, 1, "2011-03-23"),
+    item("FF", 1, 2, "2011-04-27")], [], [
     book(1, "Marvel Knights: Spider-Man", 1, 13, "13", "2005-02-01"),
     book(1, "Marvel Knights: Spider-Man", 1, 14), book(2, "Marvel Knights: Spider-Man", 1, 13),
     book(1, "The Amazing Spider-Man", 5, 20, "20.HU"), book(3, "Superior Spider-Man", 1, 27, "27.NOW"),
     book(3, "Mystery Book", 1, 1), book(3, "Superior Spider-Man", 1, 28, ""), book(4, "Sinister War", 1, 1),
     { ...book(5, null, null, null), title: "Spiderman sin vínculos", label: null },
-    { ...book(6, null, null, null), title: "Edición ajena", label: null }
+    { ...book(6, null, null, null), title: "Edición ajena", label: null },
+    book(7, "FF", 1, 1)
   ]);
-  const { books, ownedBooks, unlinkedOwnedBooks } = read();
+  const { books, runs, ownedBooks, unlinkedOwnedBooks } = read();
   assert.ok(!books.some((book) => book.title === "Edición 1"));
-  assert.deepEqual(Object.keys(ownedBooks), ["marvel-knights-spider-man-1", "amazing-5", "superior-spider-man-1", "sinister-war-1"]);
+  assert.deepEqual(Object.keys(ownedBooks), ["marvel-knights-spider-man-1", "amazing-5", "superior-spider-man-1", "sinister-war-1", "ff-1"]);
+  assert.deepEqual(runs.find((run) => run.id === "ff-1").numbers, [1]);
   assert.deepEqual(ownedBooks["marvel-knights-spider-man-1"].map(({ title, date, issues }) => ({ title, date, issues })), [
     { title: "Edición 1", date: "2005-02-01", issues: [{ label: "13", number: 13 }, { label: "14", number: 14 }] },
     { title: "Edición 2", date: null, issues: [{ label: "13", number: 13 }] }
@@ -65,6 +68,7 @@ test("the expanded US catalog groups continuations and keeps distinct volume and
     item("Amazing Spider-Man", 7, 12, "2025-08-13", "12.1"),
     item("Peter Parker, The Spectacular Spider-Man", 1, 42, "1980-08-10"),
     item("Peter Parker, Spider-Man", 1, 156, "2012-08-10"),
+    item("Peter Parker", 1, 1, "2010-03-24"),
     item("Peter Parker: The Spectacular Spider-Man", 1, 311, "2018-08-10"),
     item("Peter Parker, The Spectacular Spider-Man Annual", 1, 1, "1979-08-10"),
     item("Peter Parker: The Spectacular Spider-Man Annual", 1, 1, "2018-08-10"),
@@ -84,7 +88,9 @@ test("the expanded US catalog groups continuations and keeps distinct volume and
   const result = read();
   const run = id => result.runs.find(item => item.id === id);
   assert.deepEqual(result.runs.filter(item => /^amazing(?:-\d)?$/.test(item.id)).map(item => item.total).sort((a, b) => a - b),
-    [2, 18, 44, 70, 93, 259, 442]);
+    [2, 18, 45, 70, 93, 259, 442]);
+  assert.ok(run("amazing-4").numbers.includes(32));
+  assert.deepEqual(run("peter-parker-1").numbers, [1]);
   assert.deepEqual(run("amazing-7").numbers, [12, 1004]);
   assert.equal(run("web").family, run("team").family);
   assert.equal(run("spectacular").total, 264);

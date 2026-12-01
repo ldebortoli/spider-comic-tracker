@@ -271,6 +271,14 @@ test('database Panini errors, incomplete contents and ISBN reconciliation preser
   const manual=db.saveSpanishEdition(null,{title:'Manual',publisher:'Panini Comics',isbn:'isbn',purchaseStatus:'owned'});
   const matched=db.processPaniniProduct({...product,containsRaw:'Amazing Spider-Man 1',isbn:'isbn',pages:100});
   assert.equal(matched.editionId,manual.id); assert.equal(db.getSpanishEdition(manual.id).purchaseStatus,'owned');
+  const tracked = {title:'Manual',publisher:'Panini Comics',isbn:'isbn',purchaseStatus:'owned',collectionName:'Collection'};
+  const imported={...product,containsRaw:'Amazing Spider-Man 1',isbn:'isbn'};
+  db.saveSpanishEdition(manual.id,tracked);
+  db.processPaniniProduct(imported);
+  assert.equal(db.getSpanishEdition(manual.id).issueCount,1);
+  db.saveSpanishEdition(manual.id,{...tracked,volumeLabel:'29'});
+  db.processPaniniProduct(imported);
+  assert.equal(db.getSpanishEdition(manual.id).issueCount,0);
   const b={sourceKey:'b',productUrl:'https://example.test/b',containsRaw:'Amazing Spider-Man 1'};
   assert.equal(db.processPaniniProduct(b).status,'matched');
   assert.equal(db.processPaniniProduct({...b,title:'Updated',pages:150}).status,'matched');

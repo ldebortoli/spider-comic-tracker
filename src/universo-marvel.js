@@ -130,9 +130,11 @@ function parseUniversoMarvelProduct(html, productUrl, fallbackTitle = "") {
     ? String(html || "").slice((dateMatch.index || 0) + dateMatch[0].length).match(/<b>([\s\S]*?)<\/b>/i)
     : null;
   const contents = [];
-  const blocks = [...String(html || "").matchAll(/<!--\s*Contenido USA\s*-->([\s\S]*?)(?=<!--\s*Contenido USA\s*-->|<!--\s*Comentarios|<\/body>)/gi)];
+  const contentTables = [...sourceHtml.matchAll(/<th\b[^>]*>\s*(?:<font\b[^>]*>\s*)?Contenido USA\s*(?:<\/font>\s*)?<\/th>([\s\S]*?)<\/table>/gi)];
+  const blocks = contentTables.length ? contentTables
+    : sourceHtml.matchAll(/<!--\s*Contenido USA\s*-->([\s\S]*?)(?=<!--\s*Contenido USA\s*-->|<!--\s*Comentarios|<\/body>)/gi);
   for (const block of blocks) {
-    for (const item of block[1].matchAll(/<li>([\s\S]*?)(?=<li>|<\/td>)/gi)) {
+    for (const item of block[1].matchAll(/<li\b[^>]*>([\s\S]*?)(?=<li\b|<\/td>)/gi)) {
       const value = sanitizeLine(item[1]);
       if (value) contents.push(value);
     }

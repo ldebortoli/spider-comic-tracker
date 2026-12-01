@@ -38,7 +38,10 @@ function matchingTest() {
     { id: 5, series_name: "Venom: Lethal Protector", volume_number: 1, issue_number: 1, release_date: "1993-02-01" },
     { id: 6, series_name: "Spider-Man", volume_number: 1, issue_number: 13, release_date: "1991-01-01" },
     { id: 7, series_name: "Spider-Man", volume_number: 2, issue_number: 13, release_date: "2017-01-01" },
-    { id: 8, series_name: "Spider-Man", volume_number: 2, issue_number: 2, release_date: "2016-01-01" }
+    { id: 8, series_name: "Spider-Man", volume_number: 2, issue_number: 2, release_date: "2016-01-01" },
+    { id: 9, series_name: "Amazing Spider-Man", volume_number: 2, issue_number: 568, release_date: "2008-10-01" },
+    { id: 10, series_name: "Amazing Spider-Man", volume_number: 2, issue_number: 569, release_date: "2008-11-01" },
+    { id: 11, series_name: "Amazing Spider-Man Annual", volume_number: 2, issue_number: 37, release_date: "2010-01-01" }
   ];
   const result = matchContainsToCatalog(
     "Amazing Spider-Man (1963) 1-2; Venom: Lethal Protector 1",
@@ -52,6 +55,13 @@ function matchingTest() {
     [7, 8]
   );
   assert.deepEqual(expandIssueNumbers("1-3, 7 y 9"), [1, 2, 3, 7, 9]);
+  const legacy = matchContainsToCatalog(
+    "The Amazing Spider-Man Vol.1 #568 (1ª Historia); The Amazing Spider-Man Vol.1 #568 (2ª Historia); The Amazing Spider-Man Vol.1 #569; The Amazing Spider-Man Annual vol.1 #37 (1ª Historia)",
+    rows, "2010-10-01"
+  );
+  assert.deepEqual(legacy.issueIds, [9, 10, 11]);
+  assert.deepEqual(legacy.unresolved, []);
+  assert.deepEqual(matchContainsToCatalog("Amazing Spider-Man Vol.1 #2, #568", rows).issueIds, [2, 9]);
 }
 
 parserTest();

@@ -294,3 +294,9 @@ No borrar decisiones anteriores. Si una decision cambia, agregar una nueva entra
 
 - Fecha: 2026-11-30. Dentro de Tomos grandes, mostrar los números y las portadas de cada edición en español con estado «Ya tengo». Reusar las relaciones SQLite con los issues USA y la identidad de cada cabecera y volumen. Las ediciones que todavía carecen de un vínculo aparecen en una solapa al pie de la lista, con su ficha bibliográfica.
 - En la grilla se intercalan las ediciones propias por número y se rotulan «En mi colección». Los conteos y estimaciones editoriales siguen el formato de tomos grandes. Mantener la privacidad de los datos locales y la paridad de los nueve idiomas. Amazing Spider-Man es la primera familia, seguida por Marvel Team-Up / Web of Spider-Man.
+
+## D-041 - Alineación, concordancias por historia y prioridad de ediciones propias
+
+- Fecha: 2026-12-01. Cada indicador ocupa una posición estable aunque falten columnas opcionales. La trama del panel también se usa en las pestañas y la cabecera de Tomos grandes. Los controles y el resaltado usan colores translúcidos.
+- Leer las tablas «Contenido USA» con o sin el comentario de la plantilla anterior. Los ordinales de historias no son números USA. Cuando la fuente rotula Amazing #500–700 y los anuales continuados como volumen 1, se consulta el volumen 2 del catálogo. Las importaciones conservan los datos y vínculos ya verificados de ediciones propias numeradas.
+- La grilla de ediciones propias usa Panini, Clarín y Salvat en ese orden por número USA. Conserva ediciones del mismo nivel para mostrar los números repartidos. Los cruces de Civil War, FF y Fantastic Four se muestran para los números vinculados a la colección. Registrar portadas exactas y correcciones de propiedad únicamente en la base local.

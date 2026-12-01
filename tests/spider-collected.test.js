@@ -89,6 +89,10 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   const { document, run } = loadSection(t);
   const row = (id) => document.querySelector(`[data-collected-run="${id}"]`);
   const metrics = (id) => [...row(id).querySelectorAll("summary strong")].map((element) => element.textContent);
+  const metricTypes = (id) => [...row(id).querySelectorAll("summary [data-metric]")].map(({ dataset }) => dataset.metric);
+  assert.deepEqual(metricTypes("amazing"), ["covered", "missing"]);
+  assert.deepEqual(metricTypes("amazing-spider-man-annual-1"), ["covered", "missing", "reprints"]);
+  assert.deepEqual(metricTypes("team"), ["covered", "missing", "estimate"]);
   assert.equal(row("web").open, false);
   assert.equal(row("web").querySelector(".collected-booklist").open, false);
   assert.equal(row("web").querySelector(".collected-featured"), null);
@@ -556,6 +560,7 @@ test("Tomos grandes shows personal editions in issue order and keeps editorial t
   assert.deepEqual(labels(), ["#1", "#2–3", "#2", "#4", "#5", "#5.HU", "#6", "#FCBD"]);
   assert.match(row().querySelector(".collected-ranges").textContent, /Pendientes en tomos grandes\s*#1–6[\s\S]*En mi colección\s*#2–3, #5, #5.HU, #FCBD/);
   assert.deepEqual([...row().querySelectorAll("summary strong")].map((el) => el.textContent), ["0/6", "6", "5", "1"]);
+  assert.deepEqual([...row().querySelectorAll("summary [data-metric]")].map(({ dataset }) => dataset.metric), ["covered", "missing", "owned", "estimate"]);
   assert.equal(row().querySelectorAll(".collected-book-owned").length, 5);
   assert.match(cards()[1].textContent, /Edición propia[\s\S]*En mi colección[\s\S]*Clarín/);
   assert.equal(cards()[2].querySelector("script, a"), null);
@@ -566,6 +571,19 @@ test("Tomos grandes shows personal editions in issue order and keeps editorial t
     assert.match(row().querySelector(".collected-ranges").textContent, new RegExp(missing));
     assert.equal(row().querySelector(".collected-book-owned").textContent, own);
   }
+  const panini = { ...original, title: "Panini book", publisher: "Panini Comics",
+    issues: [{ label: "2", number: 2 }] };
+  const salvat = { ...original, title: "Salvat book", publisher: "Salvat",
+    issues: [{ label: "3", number: 3 }, { label: "4", number: 4 }] };
+  const unlabelled = { ...panini, title: "Another copy", publisher: undefined };
+  payload = { ...payload, ownedBooks: { web: [original, panini, salvat, unlabelled] } };
+  h.fire(h.document, "spider-tab-change");
+  await render();
+  assert.match(cards().find(card => card.textContent.includes("Panini book")).textContent, /#2/);
+  assert.match(cards().find(card => card.textContent.includes("Edición propia")).textContent, /#3/);
+  assert.doesNotMatch(cards().find(card => card.textContent.includes("Salvat book")).textContent, /#3/);
+  assert.match(cards().find(card => card.textContent.includes("Salvat book")).textContent, /#4/);
+  assert.ok(cards().every(card => !card.textContent.includes("Another copy")));
   payload = { ...payload, ownedBooks: {} };
   h.fire(h.document, "spider-tab-change");
   await render();
