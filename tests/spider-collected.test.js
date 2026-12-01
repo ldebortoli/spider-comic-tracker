@@ -584,6 +584,22 @@ test("Tomos grandes shows personal editions in issue order and keeps editorial t
   assert.doesNotMatch(cards().find(card => card.textContent.includes("Salvat book")).textContent, /#3/);
   assert.match(cards().find(card => card.textContent.includes("Salvat book")).textContent, /#4/);
   assert.ok(cards().every(card => !card.textContent.includes("Another copy")));
+  const source = "https://example.test/reference";
+  h.change("es");
+  const readingReference = { title: "Edición de lectura", source, line: "Marvel Saga", issues: { web: "4" }, readingReference: true };
+  const selected = { ...readingReference, title: "Saga completa", readingReference: false, primaryFor: "web", onlyEditionFor: "web", issues: { web: "5" } };
+  const references = [readingReference, selected, { ...selected, title: "Alternativa", primaryFor: undefined, onlyEditionFor: undefined }];
+  const partialOwner = { ...original, excerpts: [{ label: "1", number: 1, missing: "Historia adicional", complete: true }] };
+  const html = h.run(`(() => {
+    const run = ${JSON.stringify(payload.runs[0])};
+    const result = summarizeCollectedRun(run, ${JSON.stringify(references)}, "2026-11-30");
+    return renderCollectedRun(run, result, collectedCopy.es, (value) => value, true, true, collectedUi("es"), ${JSON.stringify([partialOwner])});
+  })()`);
+  assert.match(html, /#1[\s\S]*Falta en este tomo[\s\S]*Historia adicional/);
+  assert.match(html, /En mi colección<\/dt><dd>#1–3, #5, #5\.HU, #FCBD/);
+  assert.match(html, /Edición de lectura[\s\S]*#4/);
+  assert.equal((html.match(/class="collected-book-range">#5</g) || []).length, 1);
+  assert.doesNotMatch(html, /Alternativa/);
   payload = { ...payload, ownedBooks: {} };
   h.fire(h.document, "spider-tab-change");
   await render();

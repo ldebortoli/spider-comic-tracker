@@ -1,3 +1,10 @@
+# Tomos grandes v0.1.24 - 2026-12-01
+
+- D-042. La API habitual y la grilla muestran los lomos rojos #52 y #55–57 con sus complementos identificados. El #600 solo figura en Asombroso #43. El #601 y Web (vol. 2) #9–12 muestran las dos ediciones propias al reunir las historias. Se verificaron las referencias de los anuales y la ficha única de Superior #32–33.
+- Inventario privado aplicado con respaldo y prueba transaccional. Se actualizaron 78 fichas y 21 enlaces de tapa de Ovni Press. Las fotos y el listado por tomo se conservan fuera de Git. Las ediciones de Ultimate de Ovni y de 2024 se registraron según los títulos indicados. Algunos lomos tapados y variantes quedan pendientes de identificación. Los tres iconos existentes solo contienen metadatos de representación. Se conserva la carga de portadas desde sus fuentes.
+- Verificado en navegador a 320, 390, 768 y 1440 px y al 200 % en los nueve idiomas a 320 px. Rango #642–646, tapa decodificada y foco visibles. Recarga final con la vista abierta y todas las solapas cerradas. Servidor PID 33576 con semana W48 y programación trimestral conservadas.
+- Validación local completa aprobada para Python, C#, PowerShell, CMD, Bash y contrato estático de AppleScript. Revisión final JavaScript con 127 pruebas y 100 % de líneas, ramas y funciones en las 30 fuentes instrumentadas. USER_QUEUE sin pendientes.
+
 # Grilla y correspondencias de Tomos grandes v0.1.23 - 2026-12-01
 
 - D-041. Cada indicador tiene un lugar fijo y el resaltado deja visible la trama. Se conservan filtros, navegación y apertura con solapas cerradas. Verificado en el navegador a 1440, 768, 568, 390 y 320 px y al 200 % en los nueve idiomas a 320 px. Se comprobó el resaltado con mouse, el foco por teclado, las portadas de Amazing #568 y Vuelta a casa y el regreso con todas las solapas cerradas. Los iconos existentes carecen de EXIF y campos de texto.

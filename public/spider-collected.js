@@ -291,7 +291,7 @@ function collectedOwnershipRanges(issues) {
   const unique = [...new Map(issues.map((issue) => [issue.label, issue])).values()];
   const numbers = unique.filter((issue) => issue.number !== null).map((issue) => issue.number).sort((a, b) => a - b);
   const ranges = groupCollectedRanges(numbers).map(([first, last]) => ({
-    issue: first, text: first === last ? `#${first}` : `#${first}–${last}`
+    issue: first, last, text: first === last ? `#${first}` : `#${first}–${last}`
   }));
   for (const { label, number } of unique) {
     if (number !== null) continue;
@@ -312,11 +312,12 @@ function summarizeCollectedRun(run, books, asOf) {
     const announced = Boolean(book.date && book.date > asOf);
     const inTeamUp = isTeamUpRun(run.id);
     const primary = inTeamUp ? isTeamUpCollection(book) : book.primaryFor === run.id;
-    const reference = inTeamUp && !primary;
+    const reference = book.readingReference || (inTeamUp && !primary);
+    const onlyEdition = book.onlyEditionFor === run.id;
     const fullIssues = announced ? planned : complete;
     if (!reference) issues.forEach((number) => fullIssues.add(number));
     if (!announced) partial.forEach((number) => excerpts.add(number));
-    return [{ ...book, issues, partial, announced, primary, reference,
+    return [{ ...book, issues, partial, announced, primary, reference, onlyEdition,
       storyParts: book.storyParts?.[run.id] || {}, joint: [] }];
   });
   const storyTitles = collectedStoryTitles[run.id] || {};
@@ -351,7 +352,8 @@ function collectedBookSegments(records, missing, projected = new Set()) {
     for (const [numbers, partial] of [[book.issues, false], [book.partial, true]]) {
       const rank = partial ? 7 + Number(book.announced)
         : book.primary ? -2 + Number(book.announced)
-          : (book.reference ? 5 : 2 * Number(book.announced)) + Number(book.line !== "Marvel Héroes");
+          : book.readingReference ? 3
+            : (book.reference ? 5 : 2 * Number(book.announced)) + Number(book.line !== "Marvel Héroes");
       const sorted = [...new Set(numbers)].sort((left, right) => left - right);
       for (const [first, last] of groupCollectedRanges(sorted)) {
         for (let issue = first; issue <= last; issue += 1) {
@@ -378,7 +380,7 @@ function collectedBookSegments(records, missing, projected = new Set()) {
       segments.push(segment);
     }
     segment.issues.push(issue);
-    for (const candidate of other.filter((item) => item.book !== book)) {
+    for (const candidate of other.filter((item) => item.book && item.book !== book && !book?.onlyEdition)) {
       const key = `${candidate.index}:${candidate.partial}`;
       const alternative = segment.alternatives.get(key) || { ...candidate, issues: [] };
       alternative.issues.push(issue);
@@ -554,7 +556,11 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const [awaiting, otherBook, pendingTeamUp] = collectedAvailabilityLabels[ui.lang];
   const [reprintsLabel, originalMaterial, ...annualNotes] = annualReprintLabels[ui.lang];
   const [ownedLabel, editorialMissing] = collectedOwnershipLabels[ui.lang];
-  const ownedIssues = new Map(ownedBooks.flatMap((book) => book.issues.map((issue) => [issue.label, issue])));
+  const ownedComplete = new Map(ownedBooks.flatMap((book) => book.issues.map((issue) => [issue.label, issue])));
+  const ownedExcerpts = ownedBooks.flatMap((book) => book.excerpts || []);
+  const ownedIssues = new Map([...ownedExcerpts.filter((issue) => issue.complete).map((issue) => [issue.label, issue]), ...ownedComplete]);
+  const ownedContent = new Set([...ownedIssues.keys(), ...ownedExcerpts.map((issue) => issue.label)]);
+  const onlyEditions = new Set(result.records.filter((book) => book.onlyEdition).flatMap((book) => book.issues));
   const ownershipPriority = new Map();
   const publisherOrder = new Map([["panini", 0], ["clarin", 1], ["salvat", 2]]);
   const rankedOwnedBooks = ownedBooks.map((book) => {
@@ -624,6 +630,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       ${collectedBookHeading(book, ui)}
       ${ownRange ? `<span class="collected-book-owned collected-covered">${ownedLabel}</span>` : ""}
       <span class="collected-book-range">${escapeHtml(content)}</span>
+      ${book.readingReference ? `<span class="collected-book-format">${otherBook}</span>` : ""}
       ${issues.some((issue) => book.joint.includes(issue)) ? `<span class="collected-book-format">${readingPlanLabels[ui.lang][3]}</span>` : ""}
       ${storyList(book, issues)}
       ${[note, ...shortStories].filter(Boolean).map((line) => `<span class="collected-book-format">${line}</span>`).join("")}
@@ -634,10 +641,12 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const pending = missing.filter((issue) => !result.announced.includes(issue));
   const projected = new Set(run.id === "team" && !result.records.some((book) => book.primary && book.issues.includes(91))
     ? pending.filter((issue) => issue >= 91 && issue <= 115) : []);
-  const gridRecords = result.records.map((book) => book.joint.length ? {
-    ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
-  } : book);
-  const cards = collectedBookSegments(gridRecords, pending.filter((issue) => !ownedIssues.has(String(issue))), projected).map((segment) => {
+  const ownedSources = new Set(ownedBooks.map((book) => book.source));
+  const gridRecords = result.records.filter((book) => !book.readingReference || !ownedSources.has(book.source))
+    .map((book) => book.joint.length ? {
+      ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
+    } : book);
+  const cards = collectedBookSegments(gridRecords, pending.filter((issue) => !ownedContent.has(String(issue))), projected).map((segment) => {
     const first = bookRow(segment);
     const companions = [...segment.alternatives.values()].map((item) => {
       const issues = item.issues.filter((issue) => item.book.joint.includes(issue));
@@ -657,10 +666,19 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       cards.push({ issue, html: bookRow({ book, issues: [issue], alternatives: new Map(), note }) });
     }
   }
-  for (const { book: { issues, ...edition }, priority } of rankedOwnedBooks) {
+  for (const { book: { issues, excerpts = [], ...edition }, priority } of rankedOwnedBooks) {
     const book = { ...edition, joint: [], storyParts: {} };
-    for (const { issue, text } of collectedOwnershipRanges(issues.filter(({ label }) => ownershipPriority.get(label) === priority))) {
-      cards.push({ issue, html: bookRow({ book, issues: [], alternatives: new Map(), ownRange: text }) });
+    const visibleExcerpts = excerpts.filter(({ label }) => !ownedComplete.has(label));
+    const visibleIssues = issues.filter(({ label, number }) => ownershipPriority.get(label) === priority && !onlyEditions.has(number));
+    for (const { issue, last, text } of collectedOwnershipRanges([...visibleIssues, ...visibleExcerpts])) {
+      const missingParts = visibleExcerpts.filter(({ number }) => number >= issue && number <= last);
+      const byStory = new Map();
+      for (const { number, missing } of missingParts) byStory.set(missing, [...(byStory.get(missing) || []), number]);
+      const missingStories = [...byStory].map(([story, numbers]) => `${formatCollectedRanges(numbers)} ${escapeHtml(story)}`).join(" · ");
+      const note = missingParts.length
+        ? `${annualNotes[2]} <span lang="en">${missingStories}</span>`
+        : "";
+      cards.push({ issue, html: bookRow({ book, issues: [], alternatives: new Map(), ownRange: text, note }) });
     }
   }
   const bookList = cards.sort((left, right) => left.issue - right.issue).map((card) => card.html).join("");

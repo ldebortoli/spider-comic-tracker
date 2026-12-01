@@ -92,6 +92,27 @@ const disambiguatedIds = new Map([
 const regularSeries = /\b(?:spider|spiderman|spider[- ](?:man|woman|girl)|scarlet spider|silk|arachne|araña|marvel team[- ]up|ghost[- ]spider|web warriors|venom|carnage|black cat|silver sable|spider-verse|spider-geddon)\b|^peter parker$/i;
 const spiderEvents = /^(?:Clone Conspiracy(?: Omega)?|Dark Web(?: Finale)?|Sinister War|Jackpot|Red Goblin: Red Death)$/i;
 const ownedCrossoverRuns = new Set(["civil war@1", "ff@1", "fantastic four@3"]);
+const lomoRojoDetails = new Map([
+  [45, { "web-of-spider-man-2": [1, 1, "Spectacular Spider-Girl"] }],
+  [46, { "web-of-spider-man-2": [1, 2, "Spectacular Spider-Girl"] }],
+  [47, { "web-of-spider-man-2": [3, 3, "Spectacular Spider-Girl"] }],
+  [48, { "web-of-spider-man-2": [4, 4, "Spectacular Spider-Girl"] }],
+  [49, { "web-of-spider-man-2": [5, 5, "Spectacular Spider-Girl"] }],
+  [51, { "web-of-spider-man-2": [6, 6, "Spectacular Spider-Girl"] }],
+  [52, { "amazing-2": [634, 637, "Spidey Sundays"], "web-of-spider-man-2": [7, 7, "Spectacular Spider-Girl"] }],
+  [54, { "web-of-spider-man-2": [7, 7, "Spectacular Spider-Girl"] }],
+  [55, { "amazing-2": [638, 641, "Spidey Sundays"] }],
+  [56, { "amazing-2": [642, 645, "Spidey Sundays"] }],
+  [57, { "amazing-2": [647, 647, "J. Jonah Jameson – The Musical (Asombroso Spiderman #58)"] }]
+]);
+const lomoRojoTitles = new Map([[52, "Cacería Macabra"], [55, "Un momento en el tiempo"], [56, "El origen de las especies"]]);
+const sourcePrefix = "https://fichas.universomarvel.com/esp/";
+const splitOwnedStories = [
+  ["amazing-2", 601, ["sppan2043", "Asombroso Spiderman #44"], ["sppan2044", "Asombroso Spiderman #43"]],
+  ["web-of-spider-man-2", 12, ["sppan2056", "Asombroso Spiderman #57"], ["sppan2057", "Asombroso Spiderman #56"]],
+  ...[[9, "Reflections", 54], [10, "Negative Reinforcement", 54], [11, "Double-Edged Sword", 57]]
+    .map(([issue, story, magazine]) => ["web-of-spider-man-2", issue, [`sppan20${magazine}`, story], ["asppresp12", `Asombroso Spiderman #${magazine}`]])
+];
 const collectedLine = /(?:marvel (?:gold|h[eé]roes|omnibus|limited edition)|biblioteca .*omnibus|integral|colecci[oó]n completa|colecci[oó]n extra superh[eé]roes|-(?:sclam|sclmh|somni|slesd|smain|scesu|scolc)\d+[a-z]?-es01)/i;
 const namedIntegral = /\b(?:omnibus|integral|colecci[oó]n completa)\b|-(?:somni|smain|scolc)\d/i;
 const isoDay = /^\d{4}-\d{2}-\d{2}$/;
@@ -159,19 +180,49 @@ function collectOwnedBooks(rows, runs) {
   const series = new Map(runs.map((run) => [runKey(run.name, run.volume), run]));
   const byRun = new Map();
   const unlinkedOwnedBooks = [];
+  const examined = new Set();
+  const sources = new Set(rows.map((book) => book.source));
+  const splitByEdition = new Map();
+  for (const [id, number, ...editions] of splitOwnedStories) {
+    const complete = editions.every(([source]) => sources.has(`${sourcePrefix}${source}.html`));
+    for (const [source, missing] of editions) {
+      const url = `${sourcePrefix}${source}.html`;
+      const pieces = splitByEdition.get(url) || [];
+      pieces.push({ id, label: String(number), number, missing, complete });
+      splitByEdition.set(url, pieces);
+    }
+  }
   for (const { editionId, series: name, volume, number, label, ...book } of rows) {
     book.date = isoDay.test(book.date) ? book.date : null;
+    const localNumber = Number(book.source?.match(/^https:\/\/fichas\.universomarvel\.com\/esp\/sppan20(\d{2})\.html$/i)?.[1]);
+    const arc = lomoRojoTitles.get(localNumber);
+    if (arc) book.title = `${book.title}: ${arc}`;
+    const excerpts = lomoRojoDetails.get(localNumber);
+    const editionFor = (id) => {
+      if (!byRun.has(id)) byRun.set(id, new Map());
+      const editions = byRun.get(id);
+      if (!editions.has(editionId)) editions.set(editionId, { ...book, issues: [] });
+      return editions.get(editionId);
+    };
+    const split = splitByEdition.get(book.source) || [];
+    if (!examined.has(editionId)) {
+      for (const [id, [first, last, missing]] of Object.entries(excerpts || {})) {
+        editionFor(id).excerpts = rangeNumbers(`${first}-${last}`).map((issue) => ({ label: String(issue), number: issue, missing }));
+      }
+      for (const { id, ...part } of split) {
+        const edition = editionFor(id);
+        (edition.excerpts ||= []).push(part);
+      }
+      examined.add(editionId);
+    }
     if (!name) {
-      if (regularSeries.test(`${book.title} ${book.line}`)) unlinkedOwnedBooks.push(book);
+      if (!excerpts && !split.length && regularSeries.test(`${book.title} ${book.line}`)) unlinkedOwnedBooks.push(book);
       continue;
     }
     const run = series.get(runKey(canonicalRunNames.get(name) || name, volume));
-    if (!run || !label) continue;
-    if (!byRun.has(run.id)) byRun.set(run.id, new Map());
-    const editions = byRun.get(run.id);
-    if (!editions.has(editionId)) editions.set(editionId, { ...book, issues: [] });
+    if (!run || !label || split.some((part) => part.id === run.id && part.label === label)) continue;
     const baseLabel = label.replace(/\.NOW$/i, "");
-    editions.get(editionId).issues.push({ label: baseLabel, number: baseLabel === String(number) ? number : null });
+    editionFor(run.id).issues.push({ label: baseLabel, number: baseLabel === String(number) ? number : null });
   }
   return { ownedBooks: Object.fromEntries([...byRun].map(([id, editions]) => [id, [...editions.values()]])), unlinkedOwnedBooks };
 }
@@ -222,7 +273,7 @@ const issueList = `${issueSpan}(?:\\s*(?:,|\\by\\b|\\band\\b)\\s*${issueSpan})*`
 const trailingAnnual = new RegExp(`^(?:${issueList}\\s*(?:,|\\by\\b|\\band\\b)?\\s*)?annuals?\\s+`, "i");
 
 function extractNumbers(text) {
-  const match = text.match(new RegExp(`^\\s*(${issueList})(?!\\s*[-(]|[\\da-z]|\\.[\\da-z])`, "i"));
+  const match = text.match(new RegExp(`^\\s*(${issueList})(?!\\s*[-(/]|[\\da-z]|\\.[\\da-z])`, "i"));
   if (!match) return [];
   return rangeNumbers(match[1].replace(/#/g, "").replace(/\s*(?:,|\by\b|\band\b)\s*/gi, ",").replace(/\s*(?:-|\ba\b)\s*/gi, "-"));
 }
@@ -325,7 +376,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
   const groups = families.map(([id, title, reading, source, filterTitle]) => ({ id, title, reading, source, filterTitle }));
   return { asOf: asOf < collectedAsOf ? collectedAsOf : asOf, groups, books,
     ...collectOwnedBooks(ownedRows, runs),
-    plans: estimateSharedCollections(runs.filter((run) => !run.annual), books, asOf, rangeNumbers),
+    plans: estimateSharedCollections(runs.filter((run) => !run.annual), books.filter((book) => !book.readingReference), asOf, rangeNumbers),
     runs: runs.map(({ dates, year, name, ...run }) => ({ ...run, cloneReplacement: cloneReplacements.includes(run.id) })) };
 }
 

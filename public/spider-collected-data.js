@@ -3,6 +3,7 @@ const collectedIssuesPerBook = [18, 26];
 
 const paniniSpain = "https://www.panini.es/shp_esp_es/";
 const paniniCatalog = "https://www.panini.es/media/paniniFiles/";
+const universoMarvel = "https://fichas.universomarvel.com/esp/";
 const teamAnnual = "marvel-team-up-annual-1";
 const webAnnual = "web-of-spider-man-annual-1";
 const amazingAnnual = "amazing-spider-man-annual-1";
@@ -108,6 +109,24 @@ const collectedStoryTitles = {
 // Ranges are from the cited Spanish edition and keyed by the original US run.
 // Partial stories are tracked separately from complete regular issues.
 const collectedBooks = [
+  ...[
+    ["sphumagip", "Spiderman, Hulk & Masacre: Guerra de identidades", "2012-08-17", 104, "amazing-spider-man-annual-2", "38"],
+    ["msp1079", "El Asombroso Spiderman 37: Sin vuelta atrás", "2019-05-01", 256, "amazing-spider-man-annual-2", "39"],
+    ["sppan2143", "El Asombroso Spiderman 143", "2018-09-01", 120, "amazing-spider-man-annual-4", "42"],
+    ["sppan2151", "El Asombroso Spiderman 151", "2019-03-01", 88, "amazing-spider-man-annual-5", "1"],
+    ["destinosinfp", "Destinos Infinitos", "2022-02-17", 272, "amazing-spider-man-annual-5", "2", "LGY #44"],
+    ["msp1101", "Spiderman Superior 44: Nación Duende", "2020-07-01", 184, "superior-spider-man-annual-1", "2"]
+  ].map(([id, title, date, pages, series, spec, legacy]) => ({
+    title, date, pages, line: "Panini Comics", readingReference: true, source: universoMarvel + id + ".html",
+    cover: universoMarvel + "portadas/" + id + ".jpg", issues: { [series]: spec },
+    extras: { [series]: legacy }
+  })),
+  {
+    title: "Amazing Spider-Man 22", line: "Panini Comics Argentina", date: "2026-09-25", pages: 80,
+    cover: "https://d22fxaf9t8d39k.cloudfront.net/68d25d30778bdc245f1919cca1c25522a4a8c72b1f3732967ea2668c0e31ea7d29948.jpg",
+    source: "https://lacasitadelcoleccionista.empretienda.com.ar/comics/panini-marvel/amazing-spider-man-22",
+    readingReference: true, issues: { "amazing-6": "29-30", "amazing-spider-man-annual-6": "1" }
+  },
   {
     title: "La Telaraña de Spiderman: El nombre de La Rosa",
     line: "Marvel Héroes", date: "2026-11-26", pages: 856,
@@ -339,6 +358,7 @@ const collectedBooks = [
   {
     title: "Universo Spiderman: La Saga Completa",
     line: "Marvel Omnibus", source: paniniSpain + "marvel-omnibus-universo-spiderman-la-saga-completa-somni027-es01.html",
+    primaryFor: "superior-spider-man-1", onlyEditionFor: "superior-spider-man-1",
     issues: {
       "amazing-3": "4,7-15", "superior-spider-man-1": "32-33",
       "edge-of-spider-verse-1": "1-5", "spider-verse-1": "1-2", "spider-man-2099-2": "5-8",
