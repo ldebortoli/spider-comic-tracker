@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.21**)
+## Version actual y validacion (version **0.1.22**)
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -303,6 +303,10 @@ ficha, ISBN o índice. Puede guardarse junto a la base de datos en
 `source`, `date` ISO, `issues` por identificador de volumen y, si se conocen,
 `isbn`, `cover`, `pages` y `line`. Las fichas manuales tienen prioridad
 para la misma edición. Se leen al recargar la pestaña.
+
+Las ediciones marcadas «Ya tengo» aparecen en Tomos grandes con su tapa, los
+números USA vinculados y la etiqueta «En mi colección». El estado editorial y
+las proyecciones se basan en las ediciones en formato grande.
 
 Panini reintenta hasta tres veces las lecturas del navegador ante tiempos de espera,
 cortes transitorios de conexión y HTTP 429/5xx. Cada intento usa una página nueva

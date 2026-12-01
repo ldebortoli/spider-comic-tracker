@@ -10,18 +10,43 @@ const asOf = new Date("2026-11-29T12:00:00+01:00");
 const item = (series_name, volume_number, issue_number, release_date, issue_label = String(issue_number)) =>
   ({ series_name, volume_number, issue_number, release_date, issue_label });
 
-function setup(t, catalog, products) {
+function setup(t, catalog, products, ownedIssues = []) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "spider-collected-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const manual = path.join(directory, "spider-collected-overrides.json");
   return {
     read: (date = asOf) => getCollectedCoverage({
       listCatalogIssuesForPaniniMatching: () => catalog,
-      listCollectedPaniniProducts: () => products
+      listCollectedPaniniProducts: () => products,
+      listOwnedCollectedIssues: () => ownedIssues
     }, directory, date),
     write: (payload) => fs.writeFileSync(manual, JSON.stringify(payload), "utf8")
   };
 }
+
+test("owned edition links reach the right series and preserve supplements outside the editorial plan", (t) => {
+  const book = (editionId, series, volume, number, label = String(number), date = null) => ({
+    editionId, title: `Edición ${editionId}`, series, volume, number, label, date, publisher: "Panini"
+  });
+  const { read } = setup(t, [item("Sinister War", 1, 1, "2021-07-14")], [], [
+    book(1, "Marvel Knights: Spider-Man", 1, 13, "13", "2005-02-01"),
+    book(1, "Marvel Knights: Spider-Man", 1, 14), book(2, "Marvel Knights: Spider-Man", 1, 13),
+    book(1, "The Amazing Spider-Man", 5, 20, "20.HU"), book(3, "Superior Spider-Man", 1, 27, "27.NOW"),
+    book(3, "Mystery Book", 1, 1), book(3, "Superior Spider-Man", 1, 28, ""), book(4, "Sinister War", 1, 1),
+    { ...book(5, null, null, null), title: "Spiderman sin vínculos", label: null },
+    { ...book(6, null, null, null), title: "Edición ajena", label: null }
+  ]);
+  const { books, ownedBooks, unlinkedOwnedBooks } = read();
+  assert.ok(!books.some((book) => book.title === "Edición 1"));
+  assert.deepEqual(Object.keys(ownedBooks), ["marvel-knights-spider-man-1", "amazing-5", "superior-spider-man-1", "sinister-war-1"]);
+  assert.deepEqual(ownedBooks["marvel-knights-spider-man-1"].map(({ title, date, issues }) => ({ title, date, issues })), [
+    { title: "Edición 1", date: "2005-02-01", issues: [{ label: "13", number: 13 }, { label: "14", number: 14 }] },
+    { title: "Edición 2", date: null, issues: [{ label: "13", number: 13 }] }
+  ]);
+  assert.deepEqual(ownedBooks["amazing-5"][0].issues, [{ label: "20.HU", number: null }]);
+  assert.deepEqual(ownedBooks["superior-spider-man-1"][0].issues, [{ label: "27", number: 27 }]);
+  assert.deepEqual(unlinkedOwnedBooks.map((book) => book.title), ["Spiderman sin vínculos"]);
+});
 
 function product(title, number, containsRaw, overrides = {}) {
   return {
@@ -68,6 +93,7 @@ test("the expanded US catalog groups continuations and keeps distinct volume and
   }
   assert.equal(run("sensational-spider-man-1").numbers[1], 0);
   assert.match(run("amazing").title, /\(Vol\. 1\)$/);
+  assert.deepEqual(result.groups.slice(0, 2).map(({ id }) => id), ["amazing", "web"]);
   assert.match(result.groups.find(group => group.id === "amazing").title, /Amazing Scarlet Spider \/ Superior Spider-Man/);
   assert.match(result.groups.find(group => group.id === "web").title, /Web of Scarlet Spider \/ The Sensational Spider-Man/);
   assert.equal(run("amazing-2").numbers.includes(59), false);

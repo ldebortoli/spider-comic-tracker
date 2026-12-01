@@ -1576,6 +1576,12 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+.collected-run-owned .collected-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  grid-auto-flow: row;
+  overflow-wrap: anywhere;
+}
+
 .collected-metric {
   display: flex;
   flex-direction: column;
@@ -1672,6 +1678,11 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   display: grid;
   gap: 8px;
   font-weight: 650;
+}
+
+.collected-book-owned {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .collected-cover {

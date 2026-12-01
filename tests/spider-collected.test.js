@@ -530,6 +530,48 @@ test("the reading bridge interleaves the eleven pending annuals and credits veri
   assert.ok(chapters(15).includes("Peter Parker: Spider-Man Annual 2000"));
 });
 
+test("Tomos grandes shows personal editions in issue order and keeps editorial totals", async (t) => {
+  const original = { title: "Edición propia", publisher: "Clarín", line: "Colección Spider-Man", format: "Rústica",
+    cover: "https://example.test/cover.jpg", source: "https://example.test/edition",
+    issues: [{ label: "2", number: 2 }, { label: "3", number: 3 }, { label: "5", number: 5 }, { label: "5.HU", number: null },
+      { label: "FCBD", number: null }] };
+  const ownership = { web: [original, { ...original, title: "<script>Otro tomo</script>", source: "javascript:alert(1)",
+    issues: [{ label: "2", number: 2 }] }] };
+  let payload = { asOf: "2026-11-30", groups: [], ownedBooks: ownership,
+    unlinkedOwnedBooks: [{ ...original, title: "Otra tapa pendiente" }],
+    runs: [{ id: "web", title: "Web of Spider-Man", years: "1985", numbers: [1, 2, 3, 4, 5, 6], total: 6 }], books: [] };
+  const h = loadSection(t, "es", { visible: true, request: async () => { await Promise.resolve(); return payload; } });
+  const render = () => new Promise(resolve => setImmediate(resolve));
+  await render();
+  const filter = h.document.querySelector("#collected-filter");
+  const unlinked = () => h.document.querySelector('[data-collected-family="unlinked-owned"]');
+  assert.equal(unlinked().open, false);
+  assert.match(unlinked().textContent, /Mis ediciones sin números USA vinculados[\s\S]*Otra tapa pendiente/);
+  filter.value = "covered";
+  h.fire(filter, "change");
+  assert.equal(unlinked(), null);
+  const row = () => h.document.querySelector("[data-collected-run=web]");
+  const cards = () => [...row().querySelectorAll(".collected-books > li")];
+  const labels = () => cards().map((card) => card.querySelector(".collected-book-range").textContent);
+  assert.deepEqual(labels(), ["#1", "#2–3", "#2", "#4", "#5", "#5.HU", "#6", "#FCBD"]);
+  assert.match(row().querySelector(".collected-ranges").textContent, /Pendientes en tomos grandes\s*#1–6[\s\S]*En mi colección\s*#2–3, #5, #5.HU, #FCBD/);
+  assert.deepEqual([...row().querySelectorAll("summary strong")].map((el) => el.textContent), ["0/6", "6", "5", "1"]);
+  assert.equal(row().querySelectorAll(".collected-book-owned").length, 5);
+  assert.match(cards()[1].textContent, /Edición propia[\s\S]*En mi colección[\s\S]*Clarín/);
+  assert.equal(cards()[2].querySelector("script, a"), null);
+  assert.equal(cards()[1].querySelector("img").src, "https://example.test/cover.jpg");
+  for (const option of h.select.options) {
+    h.change(option.value);
+    const [own, missing] = h.run(`collectedOwnershipLabels[${JSON.stringify(option.value)}]`);
+    assert.match(row().querySelector(".collected-ranges").textContent, new RegExp(missing));
+    assert.equal(row().querySelector(".collected-book-owned").textContent, own);
+  }
+  payload = { ...payload, ownedBooks: {} };
+  h.fire(h.document, "spider-tab-change");
+  await render();
+  assert.equal(row(), null);
+});
+
 test("live data refreshes coverage without losing open ranges or working offline", async (t) => {
   let payload;
   let fail = false;

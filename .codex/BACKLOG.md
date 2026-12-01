@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-11-30] Tomos grandes v0.1.22. Inventario propio por número USA, fichas sin vínculos al pie y Amazing antes de Marvel Team-Up / Web of Spider-Man. D-040.
 - [2026-11-30] Tomos grandes v0.1.21. Referencias de reimpresiones con tapa y notas de seis páginas en los Marvel Héroes de Amazing Annual #22–23. D-039.
 - [2026-11-30] Consulta sobre Amazing Spider-Man Annual #6–9, #12, #22 y #23 resuelta. Localizadas las historias en Marvel Gold y los capítulos de complemento en los dos Omnibus. D-038.
 - [2026-11-30] Tomos grandes v0.1.20. Fondo azul parejo en el panel y los márgenes con la trama visible. Validado al pie de la guía en la vista de la captura, en tamaños compactos y con el gate completo. D-037.
