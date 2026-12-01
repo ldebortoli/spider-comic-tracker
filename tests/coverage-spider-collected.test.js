@@ -36,11 +36,14 @@ test("owned edition links reach the right series and preserve supplements outsid
     book(3, "Mystery Book", 1, 1), book(3, "Superior Spider-Man", 1, 28, ""), book(4, "Sinister War", 1, 1),
     { ...book(5, null, null, null), title: "Spiderman sin vínculos", label: null },
     { ...book(6, null, null, null), title: "Edición ajena", label: null },
-    book(7, "FF", 1, 1)
+    book(7, "FF", 1, 1),
+    { ...book(8, "Web of Spider-Man", 2, 8), source: "https://fichas.universomarvel.com/esp/sppan2054.html" },
+    { ...book(8, "Web of Spider-Man", 2, 12), source: "https://fichas.universomarvel.com/esp/sppan2054.html" },
+    { ...book(9, null, null, null), label: null, source: "https://fichas.universomarvel.com/esp/sppan2056.html" }
   ]);
   const { books, runs, ownedBooks, unlinkedOwnedBooks } = read();
   assert.ok(!books.some((book) => book.title === "Edición 1"));
-  assert.deepEqual(Object.keys(ownedBooks), ["marvel-knights-spider-man-1", "amazing-5", "superior-spider-man-1", "sinister-war-1", "ff-1"]);
+  assert.deepEqual(Object.keys(ownedBooks), ["marvel-knights-spider-man-1", "amazing-5", "superior-spider-man-1", "sinister-war-1", "ff-1", "web-of-spider-man-2", "amazing-2"]);
   assert.deepEqual(runs.find((run) => run.id === "ff-1").numbers, [1]);
   assert.deepEqual(ownedBooks["marvel-knights-spider-man-1"].map(({ title, date, issues }) => ({ title, date, issues })), [
     { title: "Edición 1", date: "2005-02-01", issues: [{ label: "13", number: 13 }, { label: "14", number: 14 }] },
@@ -48,7 +51,32 @@ test("owned edition links reach the right series and preserve supplements outsid
   ]);
   assert.deepEqual(ownedBooks["amazing-5"][0].issues, [{ label: "20.HU", number: null }]);
   assert.deepEqual(ownedBooks["superior-spider-man-1"][0].issues, [{ label: "27", number: 27 }]);
+  assert.deepEqual(ownedBooks["web-of-spider-man-2"][0].excerpts.map(({ number }) => number), [7, 9, 10]);
+  assert.deepEqual(ownedBooks["web-of-spider-man-2"][0].issues.map(({ number }) => number), [8, 12]);
+  assert.match(ownedBooks["amazing-2"][0].title, /El origen de las especies/);
+  assert.deepEqual(ownedBooks["amazing-2"][0].excerpts.map(({ number }) => number), [642, 643, 644, 645]);
   assert.deepEqual(unlinkedOwnedBooks.map((book) => book.title), ["Spiderman sin vínculos"]);
+});
+
+test("owned issues are complete when both story editions are present", (t) => {
+  const { read } = setup(t, [], [], [
+    { editionId: 1, title: "Asombroso Spiderman 54", source: "https://fichas.universomarvel.com/esp/sppan2054.html" },
+    { editionId: 2, title: "Jackpot y la Gata Negra", source: "https://fichas.universomarvel.com/esp/asppresp12.html" },
+    { editionId: 2, title: "Jackpot y la Gata Negra", source: "https://fichas.universomarvel.com/esp/asppresp12.html" },
+    { editionId: 3, title: "Asombroso Spiderman 43", source: "https://fichas.universomarvel.com/esp/sppan2043.html",
+      series: "Amazing Spider-Man", volume: 2, label: "601", number: 601 },
+    { editionId: 3, title: "Asombroso Spiderman 43", source: "https://fichas.universomarvel.com/esp/sppan2043.html",
+      series: "Amazing Spider-Man", volume: 2, label: "600", number: 600 },
+    { editionId: 4, title: "Asombroso Spiderman 44", source: "https://fichas.universomarvel.com/esp/sppan2044.html" }
+  ]);
+  const { ownedBooks } = read();
+  const [main, backups] = ownedBooks["web-of-spider-man-2"];
+  assert.deepEqual(main.excerpts.filter((issue) => issue.complete).map((issue) => issue.number), [9, 10]);
+  assert.deepEqual(backups.excerpts.map(({ number, complete }) => [number, complete]), [[9, true], [10, true], [11, false]]);
+  assert.equal(main.excerpts[1].missing, "Reflections");
+  assert.equal(backups.excerpts[2].missing, "Asombroso Spiderman #57");
+  assert.deepEqual(ownedBooks["amazing-2"][0].issues, [{ label: "600", number: 600 }]);
+  assert.ok(ownedBooks["amazing-2"].every((book) => book.excerpts[0].complete && book.excerpts[0].number === 601));
 });
 
 function product(title, number, containsRaw, overrides = {}) {
@@ -145,7 +173,8 @@ test("only unambiguous full numbers from valid hardcover listings enter the esti
       coverImageUrl: "", date: "2026-11-27" }),
     product("Fixture foreign source", 1005, "Web of Spider-Man 129", { coverImageUrl: "https://untrusted.test/test.jpg" }),
     product("Fixture omnibus", 1006, "Marvel Knights: Spider-Man 3", { productUrl: "https://www.panini.es/shp_esp_es/test-somni981-es01.html" }),
-    product("Fixture Gold", 1007, "Marvel Team-Up (1972) 101", { productUrl: "https://www.panini.es/shp_esp_es/test-sclam981-es01.html" })
+    product("Fixture Gold", 1007, "Marvel Team-Up (1972) 101", { productUrl: "https://www.panini.es/shp_esp_es/test-sclam981-es01.html" }),
+    product("Anniversary excerpts", 1008, "The Amazing Spider-Man (1999) 600/2; The Amazing Spider-Man (1963) 300")
   ];
   const { read, write } = setup(t, catalog, volumes);
   const result = read();
@@ -162,6 +191,7 @@ test("only unambiguous full numbers from valid hardcover listings enter the esti
   assert.equal(found("Fixture omnibus").line, "Marvel Omnibus");
   assert.equal(found("Fixture omnibus").issues["marvel-knights-spider-man-1"], "3");
   assert.equal(found("Fixture Gold").line, "Marvel Gold");
+  assert.deepEqual(found("Anniversary excerpts").issues, { amazing: "300" });
   assert.ok(found("Marvel Héroes: Web fixture"));
   assert.equal(found("La Telaraña de Spiderman: El nombre de La Rosa").date, "2026-11-27");
   const override = {
