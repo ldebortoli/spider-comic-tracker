@@ -1,3 +1,9 @@
+# Fondo de Tomos grandes v0.1.20 - 2026-11-30
+
+- D-037. El panel y sus márgenes se ven azules de lado a lado al pie de la guía. Se ajustaron los colores en CSS. El fondo de Issues USA recupera el tratamiento general al cambiar de pestaña.
+- Se revisó la posición de la captura original a 1871 × 730, escritorio y tablet, y vista compacta a 320 px y texto al 200 % en nueve idiomas. Comprobados foco con teclado, diez portadas Web decodificadas y solapas cerradas al recargar. El navegador quedó en el pie de la sección. Se acotó la consulta DOM a la zona pertinente tras un límite de tiempo de la lectura general. No hubo cambio de activos. Revisión de los tres iconos existentes sin EXIF ni texto privado.
+- Gate local aprobado con 123 pruebas JavaScript y 30 archivos al 100 % de líneas, ramas y funciones, más Python, C#, PowerShell, Bash y lanzadores. Comprobación estática de AppleScript en Windows. Recibo privado `data/collected-020-full.log`. Servidor 3832 y estado semanal y trimestral verificados. USER_QUEUE sin pendientes.
+
 # Tomos grandes por protagonista v0.1.19 - 2026-11-30
 
 - D-036. La grilla habitual contiene 702 cabeceras únicas. Otras series y especiales incluye 621, con 51 grupos de protagonista y una solapa para 161 cruces o elencos. Verificado el orden por año y título. El retiro de la proyección mixta se limita a la interfaz. Siguen las 16 propuestas hasta Vuelta a casa y el contrato JSON de cobertura.

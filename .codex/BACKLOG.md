@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-11-30] Tomos grandes v0.1.20. Fondo azul parejo en el panel y los márgenes con la trama visible. Validado al pie de la guía en la vista de la captura, en tamaños compactos y con el gate completo. D-037.
 - [2026-11-30] Tomos grandes v0.1.19. Proyección general de tomos mixtos retirada de la vista. Las 621 cabeceras adicionales aparecen por protagonista o reparto compartido, con orden por año y título. D-036.
 - [2026-11-30] Tomos grandes v0.1.18. Todas las solapas cerradas al entrar y regresar. Orden por año inicial y título en Otras series y especiales. Estimación de tomos mixtos aclarada y trama visible en el panel, con revisión de navegación, tamaños y gate local completo. D-035.
 - [2026-11-30] Tomos grandes v0.1.17. Dieciséis tomos del puente con sinopsis y tres propuestas de Team-Up clásico. Team-Up de 1997 completo, Sensational y Flashback localizables por índice. Catálogo completo sin paginación, familias con nombres de continuaciones, Vol. 1 y grano en el fondo. D-034.
