@@ -1,3 +1,8 @@
+# Consulta sobre Amazing Spider-Man Annual - 2026-11-30
+
+- D-038 recoge las correspondencias de los #6–9 y #12 con los Marvel Gold y los extras acreditados del #12. En el #22, «Almas gemelas» está en La Guerra de la Evolución. En el #23, «Cataclismo» está en Atlantis Ataca.
+- La API habitual y el mismo cálculo de la vista muestran 24/34 y #22–23 cubiertos por dos tomos cada uno. Consulta de solo lectura, versión 0.1.20. USER_QUEUE sin pendientes.
+
 # Fondo de Tomos grandes v0.1.20 - 2026-11-30
 
 - D-037. El panel y sus márgenes se ven azules de lado a lado al pie de la guía. Se ajustaron los colores en CSS. El fondo de Issues USA recupera el tratamiento general al cambiar de pestaña.
