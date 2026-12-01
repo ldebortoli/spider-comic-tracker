@@ -6,6 +6,27 @@ const paniniCatalog = "https://www.panini.es/media/paniniFiles/";
 const teamAnnual = "marvel-team-up-annual-1";
 const webAnnual = "web-of-spider-man-annual-1";
 const amazingAnnual = "amazing-spider-man-annual-1";
+const amazingAnnualReprintBooks = {
+  mgaspp101: "El Asombroso Spiderman 1",
+  mgaspp102: "El Asombroso Spiderman 2",
+  mgaspdgp: "El Asombroso Spiderman 3: Días de gloria",
+  mgaspccp: "El Asombroso Spiderman 4: ¡Crisis en el Campus!",
+  mgaspp106: "El Asombroso Spiderman 6: ¡La muerte de Gwen Stacy!",
+  mgaspp109: "El Asombroso Spiderman 9: El regreso del ladrón",
+  mghomhorghomhorp: "El Hombre Hormiga: ¡El hombre en el hormiguero!"
+};
+const amazingAnnualReprints = {
+  6: [["mgaspp101", "The Amazing Spider-Man #8 · The Amazing Spider-Man Annual #1 · Fantastic Four Annual #1"]],
+  7: [["mgaspp101", "The Amazing Spider-Man #1–2 · The Amazing Spider-Man Annual #1"],
+    ["mgaspp102", "The Amazing Spider-Man #38"]],
+  8: [["mgaspdgp", "The Amazing Spider-Man #46, #50"], ["mghomhorghomhorp", "Tales to Astonish #57"]],
+  9: [["mgaspccp", "The Spectacular Spider-Man Magazine #2", 0]],
+  12: [["mgaspp106", "The Amazing Spider-Man #119–120", 0], ["mgaspp109", "", 1]]
+};
+const amazingAnnualShortStories = {
+  22: ["sclmh089-es01.html", 2],
+  23: ["sclmh095-es01.html", 6]
+};
 const spectacularAnnual = "spectacular-spider-man-annual-1";
 const ultimateAnnual = "ultimate-spider-man-annual-1";
 const collectedClassicAnnuals = [

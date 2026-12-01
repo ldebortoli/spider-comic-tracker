@@ -34,6 +34,57 @@ function loadSection(t, storedLanguage, { request, visible = false } = {}) {
   };
 }
 
+test("Amazing annual reprints show Spanish references in order and the Marvel Héroes cards identify their missing story", (t) => {
+  const { document, change, run } = loadSection(t);
+  const annuals = () => document.querySelector('[data-collected-run="amazing-spider-man-annual-1"]');
+  const cards = () => [...annuals().querySelectorAll(".collected-books > li")];
+  const range = (card) => card.querySelector(".collected-book-range").textContent;
+  const titles = (issue) => cards().filter((card) => range(card) === `#${issue}`);
+  assert.match(annuals().querySelector(".collected-ranges").textContent, /Faltan\s*#1996, #1998–2001[\s\S]*Reimpresiones\s*#6–9, #12/);
+  assert.deepEqual([...annuals().querySelectorAll("summary strong")].map((node) => node.textContent), ["24/34", "5", "5"]);
+  assert.deepEqual(cards().slice(2, 14).map(range), ["#3–4", "#5", "#6", "#7", "#7", "#8", "#8", "#9", "#10–11", "#12", "#12", "#13"]);
+  assert.match(titles(6)[0].textContent, /Reimpresión[\s\S]*Fantastic Four Annual #1/);
+  assert.match(titles(8)[1].textContent, /Hombre Hormiga[\s\S]*Tales to Astonish #57/);
+  assert.match(titles(9)[0].textContent, /abrevia la historia original[\s\S]*The Spectacular Spider-Man Magazine #2/);
+  assert.match(titles(12)[0].textContent, /The Amazing Spider-Man #119–120/);
+  assert.match(titles(12)[1].textContent, /Portada y página de créditos del anual/);
+  for (const issue of [6, 7, 8, 9, 12]) {
+    for (const card of titles(issue)) assert.match(card.querySelector("img").src, /universomarvel.com\/esp\/portadas\/.+\.jpg$/);
+  }
+  for (const [issue, main, short, companion] of [
+    [22, /La leyenda empieza de nuevo/, /Almas gemelas/, /La Guerra de la Evolución/],
+    [23, /El superhéroe cósmico no mutante/, /Cataclismo/, /Atlantis Ataca/]
+  ]) {
+    const [first, second] = titles(issue);
+    assert.match(first.querySelector(".collected-book-link").textContent, main);
+    assert.match(first.textContent, new RegExp(`Falta en este tomo · .*${short.source} \\(6 págs\\.\\)`));
+    assert.match(second.querySelector(".collected-book-link").textContent, companion);
+    assert.match(second.querySelector(".collected-book-stories").textContent, short);
+  }
+  for (const language of [...document.getElementById("collected-language").options].map((option) => option.value)) {
+    change(language);
+    const [heading, original, abridged, extras, short] = run(`annualReprintLabels.${language}`);
+    assert.ok(annuals().querySelector(".collected-ranges").textContent.includes(heading));
+    assert.ok(titles(6)[0].textContent.includes(original));
+    assert.ok(titles(9)[0].textContent.includes(abridged));
+    assert.ok(titles(12)[1].textContent.includes(extras));
+    assert.ok(titles(22)[0].textContent.includes(short));
+  }
+  const updated = run(`(() => {
+    const series = collectedRuns.find((item) => item.id === amazingAnnual);
+    const books = [...collectedBooks,
+      { title: 'Complete #6', issues: { [amazingAnnual]: '6' } },
+      { title: 'Excerpt #7', issues: {}, partial: { [amazingAnnual]: '7' } },
+      { title: 'Announced #8', date: '2027-02-02', issues: { [amazingAnnual]: '8' } }];
+    const result = summarizeCollectedRun(series, books, collectedAsOf);
+    return renderCollectedRun(series, result, collectedCopy.es, (x) => x, true, true);
+  })()`);
+  assert.match(updated, /Reimpresiones<\/dt><dd>#9, #12/);
+  assert.match(updated, /Complete #6/);
+  assert.match(updated, /Excerpt #7/);
+  assert.match(updated, /Announced #8/);
+});
+
 test("the sourced classic runs count unique complete issues and keep excerpts and announcements separate", (t) => {
   const { document, run } = loadSection(t);
   const row = (id) => document.querySelector(`[data-collected-run="${id}"]`);
@@ -120,7 +171,7 @@ test("the sourced classic runs count unique complete issues and keep excerpts an
   assert.deepEqual([...annual27.querySelectorAll(".collected-book-stories li span")].map((entry) => entry.textContent),
     ["Prepárate para... Anexo", "Duelo a muerte", "Hay que destruir al Lagarto", "Separaciones y reuniones"]);
   assert.equal(annual27.querySelector(".collected-book-alternatives"), null);
-  assert.deepEqual(metrics("amazing-spider-man-annual-1"), ["24/34", "10"]);
+  assert.deepEqual(metrics("amazing-spider-man-annual-1"), ["24/34", "5", "5"]);
   const amazingCards = [...row("amazing").querySelectorAll(".collected-book:not(.collected-book-missing)")];
   const definitive = amazingCards.find((card) => card.querySelector(".collected-book-range").textContent === "#224–251");
   assert.match(definitive.textContent, /Edición definitiva/);

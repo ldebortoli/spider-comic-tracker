@@ -1,3 +1,9 @@
+# Reimpresiones de Amazing Annual v0.1.21 - 2026-11-30
+
+- D-039. La grilla muestra los #6–9 y #12 en orden con ocho fichas bibliográficas y tapas de Marvel Gold. Los #22 y #23 muestran los Marvel Héroes primero, con el nombre del relato de seis páginas que se encuentra en el Omnibus correspondiente.
+- Revisión en la aplicación habitual a 320, 768 y 1440 px, y a 320 px con tipografía al 200 % en los nueve idiomas. Doce portadas visibles decodificadas, grilla accesible por teclado y apertura inicial sin solapas abiertas. Sin nuevos archivos de imagen. Las portadas enlazan las fichas editoriales.
+- Gate local aprobado con 124 pruebas JavaScript y 100 % de líneas, ramas y funciones, más Python, C#, PowerShell, CMD, Bash y contrato estático de AppleScript en Windows. USER_QUEUE sin pendientes.
+
 # Consulta sobre Amazing Spider-Man Annual - 2026-11-30
 
 - D-038 recoge las correspondencias de los #6–9 y #12 con los Marvel Gold y los extras acreditados del #12. En el #22, «Almas gemelas» está en La Guerra de la Evolución. En el #23, «Cataclismo» está en Atlantis Ataca.
