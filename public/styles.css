@@ -16,9 +16,9 @@
   --accent-cool: #38bdf8;
   --collected-accent: #a1def7;
   --collected-pending: #ffca95;
-  --collected-surface-light: #192e42;
-  --collected-surface-edge: #0b1420;
-  --collected-surface-glow: #3b5d7e73;
+  --collected-backdrop: #101d2a;
+  --collected-surface: #152536;
+  --collected-surface-glow: #42709522;
   --collected-surface-seam: #7da6c533;
   --collected-grain-light: #b4d0f22b;
   --collected-grain-shadow: #02081070;
@@ -1248,6 +1248,10 @@ select:focus {
   display: none !important;
 }
 
+body:has(.collected-panel:not([hidden])) {
+  background: var(--collected-backdrop);
+}
+
 .collected-panel {
   margin-bottom: 22px;
   padding: clamp(14px, 3vw, 32px);
@@ -1257,8 +1261,8 @@ select:focus {
     radial-gradient(circle, var(--collected-grain-light) 0.65px, transparent 1.45px) 0 0 / 7px 7px,
     radial-gradient(circle, var(--collected-grain-shadow) 0.9px, transparent 1.65px) 1px 1px / 7px 7px,
     linear-gradient(128deg, transparent 59%, var(--collected-surface-seam) 59.1%, transparent 59.3%) 0 0 / 100% 31rem no-repeat,
-    radial-gradient(ellipse at top right, var(--collected-surface-glow), transparent 66%) 0 0 / 100% 34rem no-repeat,
-    linear-gradient(95deg, var(--collected-surface-light), var(--panel-solid) 62%, var(--collected-surface-edge));
+    radial-gradient(ellipse at 72% 0%, var(--collected-surface-glow), transparent 66%) 0 0 / 100% 34rem no-repeat,
+    var(--collected-surface);
   box-shadow: inset 0 1px 0 var(--collected-surface-seam), var(--shadow);
 }
 
