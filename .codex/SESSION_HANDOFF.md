@@ -1,3 +1,9 @@
+# Grilla y correspondencias de Tomos grandes v0.1.23 - 2026-12-01
+
+- D-041. Cada indicador tiene un lugar fijo y el resaltado deja visible la trama. Se conservan filtros, navegación y apertura con solapas cerradas. Verificado en el navegador a 1440, 768, 568, 390 y 320 px y al 200 % en los nueve idiomas a 320 px. Se comprobó el resaltado con mouse, el foco por teclado, las portadas de Amazing #568 y Vuelta a casa y el regreso con todas las solapas cerradas. Los iconos existentes carecen de EXIF y campos de texto.
+- Las fichas con varias historias conservan las referencias y su numeración USA. Las marcas y correspondencias verificadas del inventario se guardan localmente con respaldos y recibos ignorados por Git. Las pruebas en copia preservaron las tablas protegidas y ediciones ajenas. La edición propia que incluye un número tiene prioridad Panini, luego Clarín y Salvat. El inventario puede mostrar los cruces asociados con esas ediciones. Las tapas se sirven desde sus fuentes de referencia.
+- Se comprobó el servidor habitual después del reinicio y se conservó el estado semanal y trimestral. Gate local completo aprobado, incluidas 126 pruebas JavaScript y 30 fuentes al 100 % de líneas, ramas y funciones. Pasaron los controles Python, C#, PowerShell, CMD y Bash, además del contrato estático AppleScript. USER_QUEUE sin pendientes.
+
 # Colección personal en Tomos grandes v0.1.22 - 2026-11-30
 
 - D-040. La API local autenticada entrega la colección registrada con sus volúmenes exactos. La grilla muestra los rangos propios, la tapa y el enlace. Las ediciones propias sin vínculos aparecen al pie de la lista. Los datos personales se quedan en SQLite y en el recibo privado, sin incorporarse al repositorio.

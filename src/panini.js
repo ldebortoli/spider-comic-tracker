@@ -10,6 +10,10 @@ const SPANISH_MONTHS = {
   sept: 9, sep: 9, septiembre: 9, oct: 10, octubre: 10, nov: 11, noviembre: 11,
   dic: 12, diciembre: 12
 };
+const AMAZING_LEGACY_VOLUME_TWO = new Map([
+  ["amazing spider man", [500, 700]],
+  ["amazing spider man annual", [35, 39]]
+]);
 
 function fold(value) {
   return String(value || "")
@@ -220,10 +224,19 @@ function matchContainsToCatalog(containsRaw, catalogIssues, publicationDate = ""
     const issueText = source.slice(occurrence.end, end).slice(0, 180);
     const volumeMatch = issueText.match(/\bvol(?:ume)?\.?\s*(\d+)\b/i);
     const volumeHint = volumeMatch ? Number(volumeMatch[1]) : null;
-    const numberText = issueText.replace(/\bvol(?:ume)?\.?\s*\d+\b/ig, " ");
+    const numberText = issueText.replace(/\bvol(?:ume)?\.?\s*\d+\b/ig, " ")
+      .replace(/\(\s*\d+\s*[ªº.]?\s*historia\s*\)/ig, " ");
     const numbers = expandIssueNumbers(numberText);
     if (!numbers.length) continue;
-    const chosen = chooseVolume(occurrence.group.rows, numbers, occurrence.year, publicationDate, volumeHint);
+    const legacyRange = AMAZING_LEGACY_VOLUME_TWO.get(normalizeText(occurrence.group.name).replace(/^the /, ""));
+    const legacyNumbers = volumeHint === 1 && legacyRange
+      ? numbers.filter((number) => number >= legacyRange[0] && number <= legacyRange[1])
+      : [];
+    const chosen = legacyNumbers.length ? [
+      ...chooseVolume(occurrence.group.rows, numbers.filter((number) => !legacyNumbers.includes(number)),
+        occurrence.year, publicationDate, volumeHint),
+      ...chooseVolume(occurrence.group.rows, legacyNumbers, occurrence.year, publicationDate, 2)
+    ] : chooseVolume(occurrence.group.rows, numbers, occurrence.year, publicationDate, volumeHint);
     if (!chosen.length) {
       unresolved.push(`${occurrence.group.name}: ${numbers.join(", ")}`);
       continue;

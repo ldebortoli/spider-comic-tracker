@@ -37,7 +37,7 @@ const continuities = new Map([
   ["amazing spider-man@2", ["amazing-2", "amazing", 2, "1-58,500-700", 1999]],
   ["superior spider-man@1", ["superior-spider-man-1", "amazing", 2.5, "1-33", 2013]],
   ["amazing spider-man@3", ["amazing-3", "amazing", 3, "1-18", 2014]],
-  ["amazing spider-man@4", ["amazing-4", "amazing", 4, "1-31,789-801", 2015]],
+  ["amazing spider-man@4", ["amazing-4", "amazing", 4, "1-32,789-801", 2015]],
   ["amazing spider-man@5", ["amazing-5", "amazing", 5, "1-93", 2018]],
   ["amazing spider-man@6", ["amazing-6", "amazing", 6, "1-70", 2022]],
   ["amazing spider-man@7", ["amazing-7", "amazing", 7, "", 2025]],
@@ -89,8 +89,9 @@ const disambiguatedIds = new Map([
   ["peter parker: the spectacular spider-man annual@1", "peter-parker-the-spectacular-spider-man-annual-2018"],
   ["spider-man & wolverine@1", "spider-man-and-wolverine-2025"]
 ]);
-const regularSeries = /\b(?:spider|spiderman|spider[- ](?:man|woman|girl)|scarlet spider|silk|arachne|araña|marvel team[- ]up|ghost[- ]spider|web warriors|venom|carnage|black cat|silver sable|spider-verse|spider-geddon)\b/i;
+const regularSeries = /\b(?:spider|spiderman|spider[- ](?:man|woman|girl)|scarlet spider|silk|arachne|araña|marvel team[- ]up|ghost[- ]spider|web warriors|venom|carnage|black cat|silver sable|spider-verse|spider-geddon)\b|^peter parker$/i;
 const spiderEvents = /^(?:Clone Conspiracy(?: Omega)?|Dark Web(?: Finale)?|Sinister War|Jackpot|Red Goblin: Red Death)$/i;
+const ownedCrossoverRuns = new Set(["civil war@1", "ff@1", "fantastic four@3"]);
 const collectedLine = /(?:marvel (?:gold|h[eé]roes|omnibus|limited edition)|biblioteca .*omnibus|integral|colecci[oó]n completa|colecci[oó]n extra superh[eé]roes|-(?:sclam|sclmh|somni|slesd|smain|scesu|scolc)\d+[a-z]?-es01)/i;
 const namedIntegral = /\b(?:omnibus|integral|colecci[oó]n completa)\b|-(?:somni|smain|scolc)\d/i;
 const isoDay = /^\d{4}-\d{2}-\d{2}$/;
@@ -102,7 +103,7 @@ function rangeNumbers(spec) {
   });
 }
 
-function collectRuns(rows, asOf) {
+function collectRuns(rows, asOf, relatedOwnedIssues) {
   const runs = new Map();
   const definitions = new Map(collectedRuns.map((run) => [run.id, run]));
   const add = (name, volume) => {
@@ -135,7 +136,8 @@ function collectRuns(rows, asOf) {
   for (const annual of collectedClassicAnnuals) add(annual.name, 1);
   for (const row of rows) {
     const { series_name: name, volume_number: volume, issue_label: label, release_date: date, issue_number: issue } = row;
-    if ((!regularSeries.test(name) && !spiderEvents.test(name) && !(name === "Amazing Fantasy" && issue === 15))
+    if ((!regularSeries.test(name) && !spiderEvents.test(name) && !(name === "Amazing Fantasy" && issue === 15)
+      && !relatedOwnedIssues.has(`${runKey(name, volume)}@${label}`))
       || /\((?:uk|mx|pro action)\)|\b(?:hc|tpb)\b/i.test(name)
       || !volume || issue < 0 || String(issue) !== label || !isoDay.test(date) || date > asOf) continue;
     if (name === "Peter Parker, Spider-Man" && issue === 156) continue;
@@ -296,7 +298,10 @@ function readManualBooks(dataDir, runs) {
 
 function getCollectedCoverage(db, dataDir, now = new Date()) {
   const asOf = spanishToday.format(now);
-  const runs = collectRuns(db.listCatalogIssuesForPaniniMatching(), asOf);
+  const ownedRows = db.listOwnedCollectedIssues();
+  const relatedOwnedIssues = new Set(ownedRows.filter((row) => row.series && ownedCrossoverRuns.has(runKey(row.series, row.volume)))
+    .map((row) => `${runKey(row.series, row.volume)}@${row.label}`));
+  const runs = collectRuns(db.listCatalogIssuesForPaniniMatching(), asOf, relatedOwnedIssues);
   const lookup = aliasesFor(runs);
   const products = prepareProducts(db.listCollectedPaniniProducts());
   const books = readManualBooks(dataDir, runs);
@@ -319,7 +324,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
   }
   const groups = families.map(([id, title, reading, source, filterTitle]) => ({ id, title, reading, source, filterTitle }));
   return { asOf: asOf < collectedAsOf ? collectedAsOf : asOf, groups, books,
-    ...collectOwnedBooks(db.listOwnedCollectedIssues(), runs),
+    ...collectOwnedBooks(ownedRows, runs),
     plans: estimateSharedCollections(runs.filter((run) => !run.annual), books, asOf, rangeNumbers),
     runs: runs.map(({ dates, year, name, ...run }) => ({ ...run, cloneReplacement: cloneReplacements.includes(run.id) })) };
 }

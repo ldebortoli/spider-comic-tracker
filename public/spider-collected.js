@@ -546,8 +546,8 @@ function collectedBookHeading(book, ui) {
 }
 
 function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = collectedUi("es"), ownedBooks = []) {
-  const metric = (label, value, style = "") =>
-    `<span class="collected-metric"><strong class="${style}">${value}</strong><span>${label}</span></span>`;
+  const metric = (kind, label, value, style = "") =>
+    `<span class="collected-metric" data-metric="${kind}"><strong class="${style}">${value}</strong><span>${label}</span></span>`;
   const range = (label, values, style = "") =>
     `<div><dt class="${style}">${label}</dt><dd>${formatCollectedRanges(values) || copy.none}</dd></div>`;
   const [min, max] = result.estimate;
@@ -555,6 +555,16 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const [reprintsLabel, originalMaterial, ...annualNotes] = annualReprintLabels[ui.lang];
   const [ownedLabel, editorialMissing] = collectedOwnershipLabels[ui.lang];
   const ownedIssues = new Map(ownedBooks.flatMap((book) => book.issues.map((issue) => [issue.label, issue])));
+  const ownershipPriority = new Map();
+  const publisherOrder = new Map([["panini", 0], ["clarin", 1], ["salvat", 2]]);
+  const rankedOwnedBooks = ownedBooks.map((book) => {
+    const publisher = (book.publisher || "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().split(" ")[0];
+    const priority = publisherOrder.get(publisher) ?? publisherOrder.size;
+    for (const { label } of book.issues) {
+      ownershipPriority.set(label, Math.min(priority, ownershipPriority.get(label) ?? priority));
+    }
+    return { book, priority };
+  });
   const missingLabel = ownedIssues.size ? editorialMissing : copy.missing;
   const isAmazingAnnual = run.id === amazingAnnual;
   const reprints = isAmazingAnnual ? result.missing.filter((issue) => Object.hasOwn(amazingAnnualReprints, issue)
@@ -647,22 +657,22 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       cards.push({ issue, html: bookRow({ book, issues: [issue], alternatives: new Map(), note }) });
     }
   }
-  for (const { issues, ...edition } of ownedBooks) {
+  for (const { book: { issues, ...edition }, priority } of rankedOwnedBooks) {
     const book = { ...edition, joint: [], storyParts: {} };
-    for (const { issue, text } of collectedOwnershipRanges(issues)) {
+    for (const { issue, text } of collectedOwnershipRanges(issues.filter(({ label }) => ownershipPriority.get(label) === priority))) {
       cards.push({ issue, html: bookRow({ book, issues: [], alternatives: new Map(), ownRange: text }) });
     }
   }
   const bookList = cards.sort((left, right) => left.issue - right.issue).map((card) => card.html).join("");
-  return `<details class="collected-run${ownedIssues.size ? " collected-run-owned" : ""}" data-collected-run="${run.id}" ${open ? "open" : ""}>
+  return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
       <span class="collected-metrics">
-        ${metric(copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
-        ${metric(missingLabel, missing.length, "collected-missing")}
-        ${ownedIssues.size ? metric(ownedLabel, ownedIssues.size, "collected-covered") : ""}
-        ${reprints.length ? metric(reprintsLabel, reprints.length) : ""}
-        ${showsSeriesEstimate(run) ? metric(copy.estimate, min === max ? min : `${min}–${max}`) : ""}
+        ${metric("covered", copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
+        ${metric("missing", missingLabel, missing.length, "collected-missing")}
+        ${reprints.length ? metric("reprints", reprintsLabel, reprints.length) : ""}
+        ${ownedIssues.size ? metric("owned", ownedLabel, ownedIssues.size, "collected-covered") : ""}
+        ${showsSeriesEstimate(run) ? metric("estimate", copy.estimate, min === max ? min : `${min}–${max}`) : ""}
       </span>
     </summary>
     <div class="collected-run-body">

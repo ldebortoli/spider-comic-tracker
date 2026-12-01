@@ -2738,16 +2738,18 @@ class ComicDatabase {
         `).all(...match.issueIds);
         const charactersJson = JSON.stringify(characterRows.map((row) => row.display_name));
         const existingEdition = this.db.prepare(`
-          SELECT id, purchase_status, notes, source, source_key FROM spanish_editions
+          SELECT id, purchase_status, collection_name, volume_label, source, source_key FROM spanish_editions
           WHERE (source = ? AND source_key = ?)
              OR (? != '' AND isbn = ? AND publisher = ?)
           ORDER BY CASE WHEN source = ? AND source_key = ? THEN 0 ELSE 1 END
           LIMIT 1
         `).get(source, sourceKey, product.isbn || "", product.isbn || "", publisher, source, sourceKey);
+        // Numbered volumes in the personal inventory can have verified details that differ from the automatic match.
+        const personal = existingEdition?.purchase_status === "owned" && existingEdition.collection_name && existingEdition.volume_label;
 
         if (existingEdition) {
           editionId = Number(existingEdition.id);
-          if (existingEdition.source === source && existingEdition.source_key === sourceKey) {
+          if (existingEdition.source === source && existingEdition.source_key === sourceKey && !personal) {
             this.db.prepare(`
               UPDATE spanish_editions
               SET title = ?, publisher = ?, publication_date = ?, isbn = ?, cover_image_url = ?,
@@ -2783,12 +2785,14 @@ class ComicDatabase {
           editionId = Number(result.lastInsertRowid);
         }
 
-        this.db.prepare("DELETE FROM spanish_edition_issues WHERE edition_id = ?").run(editionId);
-        const insertLink = this.db.prepare(`
-          INSERT INTO spanish_edition_issues (edition_id, issue_id, position, created_at)
-          VALUES (?, ?, ?, ?)
-        `);
-        match.issueIds.forEach((issueId, position) => insertLink.run(editionId, issueId, position, now));
+        if (!personal) {
+          this.db.prepare("DELETE FROM spanish_edition_issues WHERE edition_id = ?").run(editionId);
+          const insertLink = this.db.prepare(`
+            INSERT INTO spanish_edition_issues (edition_id, issue_id, position, created_at)
+            VALUES (?, ?, ?, ?)
+          `);
+          match.issueIds.forEach((issueId, position) => insertLink.run(editionId, issueId, position, now));
+        }
       }
 
       this.db.prepare(`
