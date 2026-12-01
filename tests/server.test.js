@@ -80,6 +80,18 @@ test("temporary HTTP server authorizes UI and bridge without contacting Telegram
   await service.currentCatalogImportPromise;
   assert.equal(db.getCatalogIssue(issue.id).collectionNotes, "preserve");
   assert.equal(db.listCatalogIssues({ limit: 10 }).total, 1);
+  db.upsertCatalogIssues([{ ...fixture, fandomPageId: 6002, pageTitle: "Web of Spider-Man Vol 1 104",
+    fandomUrl: "https://example.test/web-104", seriesName: "Web of Spider-Man", issueNumber: 104, issueLabel: "104" }]);
+  const webIssue = db.getCatalogIssueByFandomPageId(6002);
+  const edition = (title, purchaseStatus) => call("/api/spanish-editions", headers, { method: "POST", body: JSON.stringify({
+    title, purchaseStatus, issueIds: [webIssue.id], notes: "private note"
+  }) });
+  assert.equal((await edition("Read at home", "owned")).status, 201);
+  assert.equal((await edition("Wishlist", "wanted")).status, 201);
+  const { ownedBooks, books } = await coverage();
+  assert.deepEqual(ownedBooks.web.map(({ title, issues }) => [title, issues]), [["Read at home", [{ label: "104", number: 104 }]]]);
+  assert.ok(!books.some((book) => book.title === "Read at home"));
+  assert.doesNotMatch(JSON.stringify(ownedBooks), /private note|Wishlist/);
   response = await call("/api/catalog/export.csv", headers);
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-disposition"), /attachment/);

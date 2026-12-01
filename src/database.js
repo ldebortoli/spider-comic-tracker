@@ -2586,6 +2586,20 @@ class ComicDatabase {
     `).all();
   }
 
+  listOwnedCollectedIssues() {
+    return this.db.prepare(`
+      SELECT e.id AS editionId, e.title, e.publisher, e.collection_name AS line,
+             e.format_label AS format, e.cover_image_url AS cover, e.reference_url AS source,
+             e.publication_date AS date, e.pages, i.series_name AS series,
+             i.volume_number AS volume, i.issue_number AS number, i.issue_label AS label
+      FROM spanish_editions e
+      LEFT JOIN spanish_edition_issues links ON links.edition_id = e.id
+      LEFT JOIN spiderman_catalog_issues i ON i.id = links.issue_id
+      WHERE e.purchase_status = 'owned'
+      ORDER BY e.id, links.position
+    `).all();
+  }
+
   listPendingPaniniProducts() {
     return this.db.prepare(`
       SELECT source_key AS sourceKey, title, product_url AS productUrl, status, retry_count AS retryCount

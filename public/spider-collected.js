@@ -94,6 +94,18 @@ const annualReprintLabels = {
   zh: ["重印期号", "重印期号。本册收录原始内容。", "年刊采用原故事的删节版。", "年刊封面和制作人员页", "本册未收录"]
 };
 
+const collectedOwnershipLabels = {
+  es: ["En mi colección", "Pendientes en tomos grandes", "Mis ediciones sin números USA vinculados"],
+  en: ["In my collection", "Missing from oversized collections", "My editions without linked US issues"],
+  pt: ["Na minha coleção", "Pendentes em volumes grandes", "Minhas edições sem números dos EUA vinculados"],
+  fr: ["Dans ma collection", "En attente en intégrale", "Mes éditions sans numéros américains associés"],
+  it: ["Nella mia collezione", "In attesa di un volume integrale", "Le mie edizioni senza numeri USA associati"],
+  de: ["In meiner Sammlung", "Fehlt in Großbänden", "Meine Ausgaben ohne zugeordnete US-Hefte"],
+  ru: ["В моей коллекции", "Не хватает в больших сборниках", "Мои издания без привязки к выпускам США"],
+  ja: ["所蔵済み", "大型総集編で未収録", "米国版の収録号が未登録の所蔵本"],
+  zh: ["个人收藏", "大型合订本待收录", "尚未关联美国原刊的个人藏书"]
+};
+
 const collectedLabels = {
   es: ["Mostrar", "Cabeceras principales", "Con tomos", "Todas las series", "Buscar en todas las series", "Otras series y especiales", "Sin resultados", "Sin tomos verificados", "Tapa no disponible", "Cobertura al", "Mostrando la última cobertura disponible.", "Continuación editorial", "Fuente", "Los tomos nuevos se incorporan con la revisión semanal de Panini cuando la ficha identifica el contenido USA."],
   en: ["Show", "Main titles", "With collections", "All series", "Search all series", "Other series and specials", "No matches", "No verified collections", "Cover unavailable", "Coverage as of", "Showing the latest available coverage.", "Publication sequence", "Source", "New collections appear after the weekly Panini review when the listing identifies their US contents."],
@@ -273,6 +285,20 @@ function groupCollectedRanges(numbers) {
 function formatCollectedRanges(numbers) {
   return groupCollectedRanges(numbers)
     .map(([first, last]) => first === last ? `#${first}` : `#${first}–${last}`).join(", ");
+}
+
+function collectedOwnershipRanges(issues) {
+  const unique = [...new Map(issues.map((issue) => [issue.label, issue])).values()];
+  const numbers = unique.filter((issue) => issue.number !== null).map((issue) => issue.number).sort((a, b) => a - b);
+  const ranges = groupCollectedRanges(numbers).map(([first, last]) => ({
+    issue: first, text: first === last ? `#${first}` : `#${first}–${last}`
+  }));
+  for (const { label, number } of unique) {
+    if (number !== null) continue;
+    const parsed = Number.parseInt(label, 10);
+    ranges.push({ issue: Number.isNaN(parsed) ? Infinity : parsed + 0.5, text: `#${label}` });
+  }
+  return ranges.sort((a, b) => a.issue - b.issue);
 }
 
 function summarizeCollectedRun(run, books, asOf) {
@@ -509,7 +535,17 @@ function renderReadingPlan(panel, books, asOf, lang, mode) {
     </details>`;
 }
 
-function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = collectedUi("es")) {
+function collectedBookHeading(book, ui) {
+  const source = escapeUrl(book.source);
+  const cover = escapeUrl(book.cover || "");
+  const heading = `<span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+    <span lang="${ui.lang}" ${cover ? "hidden" : ""}>${ui.noCover}</span></span><span>${escapeHtml(book.title)}</span>`;
+  const attributes = `class="collected-book-link" lang="es"`;
+  return source ? `<a ${attributes} href="${source}" target="_blank" rel="noopener noreferrer">${heading}</a>`
+    : `<span ${attributes}>${heading}</span>`;
+}
+
+function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = collectedUi("es"), ownedBooks = []) {
   const metric = (label, value, style = "") =>
     `<span class="collected-metric"><strong class="${style}">${value}</strong><span>${label}</span></span>`;
   const range = (label, values, style = "") =>
@@ -517,6 +553,9 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const [min, max] = result.estimate;
   const [awaiting, otherBook, pendingTeamUp] = collectedAvailabilityLabels[ui.lang];
   const [reprintsLabel, originalMaterial, ...annualNotes] = annualReprintLabels[ui.lang];
+  const [ownedLabel, editorialMissing] = collectedOwnershipLabels[ui.lang];
+  const ownedIssues = new Map(ownedBooks.flatMap((book) => book.issues.map((issue) => [issue.label, issue])));
+  const missingLabel = ownedIssues.size ? editorialMissing : copy.missing;
   const isAmazingAnnual = run.id === amazingAnnual;
   const reprints = isAmazingAnnual ? result.missing.filter((issue) => Object.hasOwn(amazingAnnualReprints, issue)
     && !result.partial.includes(issue) && !result.announced.includes(issue)) : [];
@@ -532,7 +571,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     }).join("");
     return entries ? `<ul class="collected-book-stories">${entries}</ul>` : "";
   }
-  function bookRow({ book, partial, hasExcerpts, proposed, issues, alternatives, note = "" }) {
+  function bookRow({ book, partial, hasExcerpts, proposed, issues, alternatives, note = "", ownRange = "" }) {
     const otherEditions = [...alternatives.values()].map((item) => {
       const otherIssues = item.issues.filter((issue) => !item.book.joint.includes(issue));
       if (!otherIssues.length) return "";
@@ -551,18 +590,18 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       ${editionsList}
     </li>`;
     const edition = [
+      book.publisher,
       book.line,
+      book.format,
       book.announced && copy.announced,
       book.date && date(book.date),
       book.pages && `${book.pages} ${copy.pages}`
     ].filter(Boolean).join(" / ");
-    const content = [
+    const content = ownRange || [
       partial ? `${copy.partial} (${formatCollectedRanges(issues)})` : formatCollectedRanges(issues),
       !seen.has(book) && book.extras?.[run.id]
     ].filter(Boolean).join(" + ");
     seen.add(book);
-    const source = escapeUrl(book.source);
-    const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
       ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
     const shortStories = isAmazingAnnual ? issues.flatMap((issue) => {
@@ -572,11 +611,8 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       return [`${annualNotes[2]} · <span lang="${lang}">${escapeHtml(title)}</span> (6 ${copy.pages})`];
     }) : [];
     return `<li class="collected-book">
-      <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
-        <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
-          <span lang="${ui.lang}" ${cover ? "hidden" : ""}>${ui.noCover}</span></span>
-        <span>${escapeHtml(book.title)}</span>
-      </a>
+      ${collectedBookHeading(book, ui)}
+      ${ownRange ? `<span class="collected-book-owned collected-covered">${ownedLabel}</span>` : ""}
       <span class="collected-book-range">${escapeHtml(content)}</span>
       ${issues.some((issue) => book.joint.includes(issue)) ? `<span class="collected-book-format">${readingPlanLabels[ui.lang][3]}</span>` : ""}
       ${storyList(book, issues)}
@@ -591,7 +627,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
   const gridRecords = result.records.map((book) => book.joint.length ? {
     ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
   } : book);
-  const cards = collectedBookSegments(gridRecords, pending, projected).map((segment) => {
+  const cards = collectedBookSegments(gridRecords, pending.filter((issue) => !ownedIssues.has(String(issue))), projected).map((segment) => {
     const first = bookRow(segment);
     const companions = [...segment.alternatives.values()].map((item) => {
       const issues = item.issues.filter((issue) => item.book.joint.includes(issue));
@@ -611,13 +647,20 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       cards.push({ issue, html: bookRow({ book, issues: [issue], alternatives: new Map(), note }) });
     }
   }
+  for (const { issues, ...edition } of ownedBooks) {
+    const book = { ...edition, joint: [], storyParts: {} };
+    for (const { issue, text } of collectedOwnershipRanges(issues)) {
+      cards.push({ issue, html: bookRow({ book, issues: [], alternatives: new Map(), ownRange: text }) });
+    }
+  }
   const bookList = cards.sort((left, right) => left.issue - right.issue).map((card) => card.html).join("");
-  return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
+  return `<details class="collected-run${ownedIssues.size ? " collected-run-owned" : ""}" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
       <span class="collected-metrics">
         ${metric(copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
-        ${metric(copy.missing, missing.length, "collected-missing")}
+        ${metric(missingLabel, missing.length, "collected-missing")}
+        ${ownedIssues.size ? metric(ownedLabel, ownedIssues.size, "collected-covered") : ""}
         ${reprints.length ? metric(reprintsLabel, reprints.length) : ""}
         ${showsSeriesEstimate(run) ? metric(copy.estimate, min === max ? min : `${min}–${max}`) : ""}
       </span>
@@ -626,7 +669,8 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       <progress class="collected-progress" value="${result.covered.length}" max="${run.total}" aria-label="${copy.covered}"></progress>
       <dl class="collected-ranges">
         ${range(copy.covered, result.covered, "collected-covered")}
-        ${range(copy.missing, missing, "collected-missing")}
+        ${range(missingLabel, missing, "collected-missing")}
+        ${ownedIssues.size ? `<div><dt class="collected-covered">${ownedLabel}</dt><dd>${escapeHtml(collectedOwnershipRanges([...ownedIssues.values()]).map((entry) => entry.text).join(", "))}</dd></div>` : ""}
         ${reprints.length ? range(reprintsLabel, reprints) : ""}
         ${result.partial.length ? range(copy.partial, result.partial) : ""}
         ${result.announced.length ? range(copy.announced, result.announced) : ""}
@@ -698,6 +742,7 @@ function initCollectedSection() {
     const leads = new Map(snapshot.runs.filter((run) => !groups.has(run.family))
       .map((run) => [run.id, collectedLead(run, lang)]));
     const membership = new Set(snapshot.books.flatMap((book) => [...Object.keys(book.issues), ...Object.keys(book.partial || {})]));
+    const ownedBooks = snapshot.ownedBooks || {};
     const query = search.value.toLocaleLowerCase(lang).trim();
     const visibleFamilyStates = new Map([...list.querySelectorAll(".collected-family")]
       .map((family) => [family.dataset.collectedFamily, family.open]));
@@ -722,7 +767,7 @@ function initCollectedSection() {
       }
       if (mode === "clone") return run.cloneReplacement;
       if (mode === "annuals") return run.annual;
-      if (mode === "covered") return membership.has(run.id);
+      if (mode === "covered") return membership.has(run.id) || Object.hasOwn(ownedBooks, run.id);
       if (mode === "all") return true;
       if (mode === "main") return !run.family || priority(run) < 6;
       return mode === run.family;
@@ -741,7 +786,7 @@ function initCollectedSection() {
     for (const run of visible) {
       const family = mode === "clone" ? "clone" : groups.has(run.family) ? run.family : "other";
       const result = summarizeCollectedRun(run, snapshot.books, snapshot.asOf);
-      const html = renderCollectedRun(run, result, copy, date, open.has(run.id), openBooks.has(run.id), ui);
+      const html = renderCollectedRun(run, result, copy, date, open.has(run.id), openBooks.has(run.id), ui, ownedBooks[run.id]);
       if (groups.size && family === "other") {
         const [id, title, rank] = leads.get(run.id);
         const section = otherSeries.get(id) || { id, title, rank, html: "" };
@@ -769,6 +814,11 @@ function initCollectedSection() {
       const characters = [...otherSeries.values()].sort((left, right) => left.rank - right.rank || left.title.localeCompare(right.title, lang))
         .map(({ id, title, html }) => disclosure(`character-${id}`, title, "h4", "collected-family collected-character", html)).join("");
       familySections.push(disclosure("other", ui.other, "h3", "collected-family", characters));
+    }
+    if (mode === "all" && !query && snapshot.unlinkedOwnedBooks?.length) {
+      const books = snapshot.unlinkedOwnedBooks.map((book) => `<li class="collected-book">${collectedBookHeading(book, ui)}</li>`).join("");
+      familySections.push(disclosure("unlinked-owned", collectedOwnershipLabels[lang][2], "h3", "collected-family",
+        `<ul class="collected-books">${books}</ul>`));
     }
     list.innerHTML = familySections.join("") || `<p class="muted">${ui.empty}</p>`;
   }

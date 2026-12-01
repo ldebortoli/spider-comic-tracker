@@ -1,3 +1,9 @@
+# Colección personal en Tomos grandes v0.1.22 - 2026-11-30
+
+- D-040. La API local autenticada entrega la colección registrada con sus volúmenes exactos. La grilla muestra los rangos propios, la tapa y el enlace. Las ediciones propias sin vínculos aparecen al pie de la lista. Los datos personales se quedan en SQLite y en el recibo privado, sin incorporarse al repositorio.
+- En la aplicación habitual se comprobó Amazing primero, el retorno con las solapas cerradas, el foco por teclado y una portada personal decodificada. Revisados 320, 768 y 1440 px, y 320 px al 200 % en los nueve idiomas. Sin nuevos activos locales. La grilla se dejó abierta en el navegador con todas sus solapas cerradas.
+- Reinicio con los scripts habituales y verificación del estado semanal y trimestral. Gate local aprobado con 126 pruebas JavaScript al 100 % de líneas, ramas y funciones y controles de Python, C#, PowerShell, CMD y Bash. Contrato AppleScript estático en Windows. Los tres iconos existentes están libres de EXIF y campos de texto. USER_QUEUE sin pedidos pendientes.
+
 # Reimpresiones de Amazing Annual v0.1.21 - 2026-11-30
 
 - D-039. La grilla muestra los #6–9 y #12 en orden con ocho fichas bibliográficas y tapas de Marvel Gold. Los #22 y #23 muestran los Marvel Héroes primero, con el nombre del relato de seis páginas que se encuentra en el Omnibus correspondiente.

@@ -289,3 +289,8 @@ No borrar decisiones anteriores. Si una decision cambia, agregar una nueva entra
 
 - Fecha: 2026-11-30. Mostrar las portadas de los tomos que recogen las historias originales de los Annual #6–9 y #12, más la ficha de extras del #12. Identificar las reimpresiones aparte en el resumen y en su lugar numérico dentro de la grilla. Un registro directo para un anual, completo, parcial u oficialmente anunciado, tiene prioridad sobre esta referencia de lectura.
 - El conteo de números completos sigue siendo 24/34 y la API de cobertura conserva su contrato. En la vista, las 10 posiciones restantes se muestran como cinco reimpresiones y cinco números pendientes. Los Annual #22 y #23 figuran como completos entre dos tomos. La ficha principal señala el relato de seis páginas ausente en el Marvel Héroes y la ficha siguiente muestra el Omnibus que lo incluye. Las etiquetas tienen paridad en los nueve idiomas de la sección.
+
+## D-040 - Inventario propio en Tomos grandes y orden de familias
+
+- Fecha: 2026-11-30. Dentro de Tomos grandes, mostrar los números y las portadas de cada edición en español con estado «Ya tengo». Reusar las relaciones SQLite con los issues USA y la identidad de cada cabecera y volumen. Las ediciones que todavía carecen de un vínculo aparecen en una solapa al pie de la lista, con su ficha bibliográfica.
+- En la grilla se intercalan las ediciones propias por número y se rotulan «En mi colección». Los conteos y estimaciones editoriales siguen el formato de tomos grandes. Mantener la privacidad de los datos locales y la paridad de los nueve idiomas. Amazing Spider-Man es la primera familia, seguida por Marvel Team-Up / Web of Spider-Man.

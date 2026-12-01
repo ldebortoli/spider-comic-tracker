@@ -6,8 +6,8 @@ const { estimateSharedCollections } = require("./spider-collected-estimates");
 
 const spanishToday = new Intl.DateTimeFormat("sv-SE", { dateStyle: "short", timeZone: "Europe/Madrid" });
 const families = [
-  ["web", "Marvel Team-Up / Web of Spider-Man / Web of Scarlet Spider / The Sensational Spider-Man", "Marvel Team-Up #150 → Web of Spider-Man #1–129 → Web of Scarlet Spider #1–4 → The Sensational Spider-Man #0", "https://www.comics.org/series/3059/", "Marvel Team-Up / Web of Spider-Man"],
   ["amazing", "The Amazing Spider-Man / Amazing Scarlet Spider / Superior Spider-Man", "Amazing #406 → Amazing Scarlet Spider #1–2 → Amazing #407 / Amazing #700 → Superior Spider-Man (2013) → Amazing (2014)", "https://www.comics.org/series/10341/", "The Amazing Spider-Man"],
+  ["web", "Marvel Team-Up / Web of Spider-Man / Web of Scarlet Spider / The Sensational Spider-Man", "Marvel Team-Up #150 → Web of Spider-Man #1–129 → Web of Scarlet Spider #1–4 → The Sensational Spider-Man #0", "https://www.comics.org/series/3059/", "Marvel Team-Up / Web of Spider-Man"],
   ["spectacular", "The Spectacular Spider-Man / Spectacular Scarlet Spider", "Spectacular #229 → Spectacular Scarlet Spider #1–2 → Spectacular #230", "https://www.comics.org/series/14047/", "The Spectacular Spider-Man"],
   ["spider", "Spider-Man / Scarlet Spider / Peter Parker: Spider-Man", "Spider-Man #63 → Scarlet Spider #1–2 → Spider-Man #64 / Spider-Man #75 → Peter Parker: Spider-Man", "https://marvel.fandom.com/wiki/Scarlet_Spider_Vol_1_2", "Spider-Man / Peter Parker: Spider-Man"],
   ["unlimited", "Spider-Man Unlimited / Scarlet Spider Unlimited", "Spider-Man Unlimited #10 → Scarlet Spider Unlimited #1 → Spider-Man Unlimited #11", "https://www.comics.org/issue/246355/?display=grid", "Spider-Man Unlimited"],
@@ -80,11 +80,17 @@ const cloneReplacements = [
 ];
 
 const runKey = (name, volume) => `${name.toLowerCase().replace(/^the /, "")}@${volume}`;
+const canonicalRunNames = new Map([
+  ["Peter Parker, The Spectacular Spider-Man", "Spectacular Spider-Man"],
+  ["Peter Parker, The Spectacular Spider-Man Annual", "Spectacular Spider-Man Annual"],
+  ["Marvel Knights: Spider-Man", "Marvel Knights Spider-Man"]
+]);
 const disambiguatedIds = new Map([
   ["peter parker: the spectacular spider-man annual@1", "peter-parker-the-spectacular-spider-man-annual-2018"],
   ["spider-man & wolverine@1", "spider-man-and-wolverine-2025"]
 ]);
 const regularSeries = /\b(?:spider|spiderman|spider[- ](?:man|woman|girl)|scarlet spider|silk|arachne|araña|marvel team[- ]up|ghost[- ]spider|web warriors|venom|carnage|black cat|silver sable|spider-verse|spider-geddon)\b/i;
+const spiderEvents = /^(?:Clone Conspiracy(?: Omega)?|Dark Web(?: Finale)?|Sinister War|Jackpot|Red Goblin: Red Death)$/i;
 const collectedLine = /(?:marvel (?:gold|h[eé]roes|omnibus|limited edition)|biblioteca .*omnibus|integral|colecci[oó]n completa|colecci[oó]n extra superh[eé]roes|-(?:sclam|sclmh|somni|slesd|smain|scesu|scolc)\d+[a-z]?-es01)/i;
 const namedIntegral = /\b(?:omnibus|integral|colecci[oó]n completa)\b|-(?:somni|smain|scolc)\d/i;
 const isoDay = /^\d{4}-\d{2}-\d{2}$/;
@@ -129,14 +135,11 @@ function collectRuns(rows, asOf) {
   for (const annual of collectedClassicAnnuals) add(annual.name, 1);
   for (const row of rows) {
     const { series_name: name, volume_number: volume, issue_label: label, release_date: date, issue_number: issue } = row;
-    if ((!regularSeries.test(name) && !(name === "Amazing Fantasy" && issue === 15))
+    if ((!regularSeries.test(name) && !spiderEvents.test(name) && !(name === "Amazing Fantasy" && issue === 15))
       || /\((?:uk|mx|pro action)\)|\b(?:hc|tpb)\b/i.test(name)
       || !volume || issue < 0 || String(issue) !== label || !isoDay.test(date) || date > asOf) continue;
-    const canonicalName = name === "Peter Parker, The Spectacular Spider-Man" ? "Spectacular Spider-Man"
-      : name === "Peter Parker, The Spectacular Spider-Man Annual" ? "Spectacular Spider-Man Annual"
-      : name === "Marvel Knights: Spider-Man" ? "Marvel Knights Spider-Man" : name;
     if (name === "Peter Parker, Spider-Man" && issue === 156) continue;
-    const run = add(canonicalName, volume);
+    const run = add(canonicalRunNames.get(name) || name, volume);
     run.dates.set(issue, date);
   }
   return [...runs.values()].map((run) => {
@@ -148,6 +151,27 @@ function collectRuns(rows, asOf) {
     return { ...details, year, dates, numbers, total: numbers.length,
       years: seed?.years || (end === year ? String(year) : `${year}–${end}`) };
   }).filter((run) => run.total);
+}
+
+function collectOwnedBooks(rows, runs) {
+  const series = new Map(runs.map((run) => [runKey(run.name, run.volume), run]));
+  const byRun = new Map();
+  const unlinkedOwnedBooks = [];
+  for (const { editionId, series: name, volume, number, label, ...book } of rows) {
+    book.date = isoDay.test(book.date) ? book.date : null;
+    if (!name) {
+      if (regularSeries.test(`${book.title} ${book.line}`)) unlinkedOwnedBooks.push(book);
+      continue;
+    }
+    const run = series.get(runKey(canonicalRunNames.get(name) || name, volume));
+    if (!run || !label) continue;
+    if (!byRun.has(run.id)) byRun.set(run.id, new Map());
+    const editions = byRun.get(run.id);
+    if (!editions.has(editionId)) editions.set(editionId, { ...book, issues: [] });
+    const baseLabel = label.replace(/\.NOW$/i, "");
+    editions.get(editionId).issues.push({ label: baseLabel, number: baseLabel === String(number) ? number : null });
+  }
+  return { ownedBooks: Object.fromEntries([...byRun].map(([id, editions]) => [id, [...editions.values()]])), unlinkedOwnedBooks };
 }
 
 function safeSource(value, cover = false) {
@@ -295,6 +319,7 @@ function getCollectedCoverage(db, dataDir, now = new Date()) {
   }
   const groups = families.map(([id, title, reading, source, filterTitle]) => ({ id, title, reading, source, filterTitle }));
   return { asOf: asOf < collectedAsOf ? collectedAsOf : asOf, groups, books,
+    ...collectOwnedBooks(db.listOwnedCollectedIssues(), runs),
     plans: estimateSharedCollections(runs.filter((run) => !run.annual), books, asOf, rangeNumbers),
     runs: runs.map(({ dates, year, name, ...run }) => ({ ...run, cloneReplacement: cloneReplacements.includes(run.id) })) };
 }
