@@ -82,6 +82,18 @@ const collectedCopy = {
   }
 };
 
+const annualReprintLabels = {
+  es: ["Reimpresiones", "Reimpresión. Aquí se publica el material original.", "El anual abrevia la historia original.", "Portada y página de créditos del anual", "Falta en este tomo"],
+  en: ["Reprints", "Reprint. This book collects the original material.", "The annual abridges the original story.", "Annual cover and credits page", "Missing from this book"],
+  pt: ["Reimpressões", "Reimpressão. Este volume reúne o material original.", "O anual abrevia a história original.", "Capa e página de créditos do anual", "Falta neste volume"],
+  fr: ["Réimpressions", "Réimpression. Ce tome contient le matériel original.", "L’annuel abrège le récit original.", "Couverture et page de crédits de l’annuel", "Absent de ce tome"],
+  it: ["Ristampe", "Ristampa. Questo volume raccoglie il materiale originale.", "L’annual abbrevia la storia originale.", "Copertina e pagina dei crediti dell’annual", "Manca in questo volume"],
+  de: ["Nachdrucke", "Nachdruck. Dieser Band enthält das Originalmaterial.", "Das Jahrbuch kürzt die Originalgeschichte.", "Cover und Impressumsseite des Jahrbuchs", "Fehlt in diesem Band"],
+  ru: ["Переиздания", "Переиздание. В этом томе собраны оригинальные материалы.", "В ежегоднике оригинальная история сокращена.", "Обложка и страница с выходными данными ежегодника", "В этом томе отсутствует"],
+  ja: ["再録号", "再録号。本巻には元の作品が収録されています。", "年刊号は元の物語を短縮しています。", "年刊号の表紙とクレジットページ", "本巻未収録"],
+  zh: ["重印期号", "重印期号。本册收录原始内容。", "年刊采用原故事的删节版。", "年刊封面和制作人员页", "本册未收录"]
+};
+
 const collectedLabels = {
   es: ["Mostrar", "Cabeceras principales", "Con tomos", "Todas las series", "Buscar en todas las series", "Otras series y especiales", "Sin resultados", "Sin tomos verificados", "Tapa no disponible", "Cobertura al", "Mostrando la última cobertura disponible.", "Continuación editorial", "Fuente", "Los tomos nuevos se incorporan con la revisión semanal de Panini cuando la ficha identifica el contenido USA."],
   en: ["Show", "Main titles", "With collections", "All series", "Search all series", "Other series and specials", "No matches", "No verified collections", "Cover unavailable", "Coverage as of", "Showing the latest available coverage.", "Publication sequence", "Source", "New collections appear after the weekly Panini review when the listing identifies their US contents."],
@@ -504,6 +516,11 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     `<div><dt class="${style}">${label}</dt><dd>${formatCollectedRanges(values) || copy.none}</dd></div>`;
   const [min, max] = result.estimate;
   const [awaiting, otherBook, pendingTeamUp] = collectedAvailabilityLabels[ui.lang];
+  const [reprintsLabel, originalMaterial, ...annualNotes] = annualReprintLabels[ui.lang];
+  const isAmazingAnnual = run.id === amazingAnnual;
+  const reprints = isAmazingAnnual ? result.missing.filter((issue) => Object.hasOwn(amazingAnnualReprints, issue)
+    && !result.partial.includes(issue) && !result.announced.includes(issue)) : [];
+  const missing = result.missing.filter((issue) => !reprints.includes(issue));
   const seen = new Set();
   function storyList(book, issues) {
     const entries = issues.filter((issue) => Object.hasOwn(book.storyParts, issue)).map((issue) => {
@@ -515,7 +532,7 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     }).join("");
     return entries ? `<ul class="collected-book-stories">${entries}</ul>` : "";
   }
-  function bookRow({ book, partial, hasExcerpts, proposed, issues, alternatives }) {
+  function bookRow({ book, partial, hasExcerpts, proposed, issues, alternatives, note = "" }) {
     const otherEditions = [...alternatives.values()].map((item) => {
       const otherIssues = item.issues.filter((issue) => !item.book.joint.includes(issue));
       if (!otherIssues.length) return "";
@@ -548,6 +565,12 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
     const cover = escapeUrl(book.cover || "");
     const secondSource = book.distributor
       ? ` / <a href="${escapeUrl(book.distributor)}" target="_blank" rel="noopener noreferrer">SD Distribuciones</a>` : "";
+    const shortStories = isAmazingAnnual ? issues.flatMap((issue) => {
+      const entry = amazingAnnualShortStories[issue];
+      if (!entry || !book.joint.includes(issue) || !book.source.endsWith(entry[0])) return [];
+      const [title, lang] = collectedStoryTitles[run.id][issue][entry[1]];
+      return [`${annualNotes[2]} · <span lang="${lang}">${escapeHtml(title)}</span> (6 ${copy.pages})`];
+    }) : [];
     return `<li class="collected-book">
       <a class="collected-book-link" lang="es" href="${source}" target="_blank" rel="noopener noreferrer">
         <span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
@@ -557,30 +580,45 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       <span class="collected-book-range">${escapeHtml(content)}</span>
       ${issues.some((issue) => book.joint.includes(issue)) ? `<span class="collected-book-format">${readingPlanLabels[ui.lang][3]}</span>` : ""}
       ${storyList(book, issues)}
+      ${[note, ...shortStories].filter(Boolean).map((line) => `<span class="collected-book-format">${line}</span>`).join("")}
       <span class="collected-book-format">${escapeHtml(edition)}${secondSource}</span>
       ${editionsList}
     </li>`;
   }
-  const pending = result.missing.filter((issue) => !result.announced.includes(issue));
+  const pending = missing.filter((issue) => !result.announced.includes(issue));
   const projected = new Set(run.id === "team" && !result.records.some((book) => book.primary && book.issues.includes(91))
     ? pending.filter((issue) => issue >= 91 && issue <= 115) : []);
   const gridRecords = result.records.map((book) => book.joint.length ? {
     ...book, issues: [...book.issues, ...book.joint], partial: book.partial.filter((issue) => !book.joint.includes(issue))
   } : book);
-  const bookList = collectedBookSegments(gridRecords, pending, projected).map((segment) => {
+  const cards = collectedBookSegments(gridRecords, pending, projected).map((segment) => {
     const first = bookRow(segment);
     const companions = [...segment.alternatives.values()].map((item) => {
       const issues = item.issues.filter((issue) => item.book.joint.includes(issue));
       return issues.length ? bookRow({ ...item, issues, alternatives: new Map() }) : "";
     }).join("");
-    return first + companions;
-  }).join("");
+    return { issue: segment.issues[0], html: first + companions };
+  });
+  for (const issue of reprints) {
+    for (const [id, contents, noteIndex] of amazingAnnualReprints[issue]) {
+      const origin = "https://fichas.universomarvel.com/esp/";
+      const book = {
+        title: amazingAnnualReprintBooks[id], line: "Marvel Gold", source: `${origin}${id}.html`,
+        cover: `${origin}portadas/${id}.jpg`, joint: [], storyParts: {}
+      };
+      const detail = contents ? `<span lang="en">${escapeHtml(contents)}</span>` : annualNotes[1];
+      const note = `${contents ? `${originalMaterial} ` : ""}${noteIndex === 0 ? `${annualNotes[0]} ` : ""}${detail}`;
+      cards.push({ issue, html: bookRow({ book, issues: [issue], alternatives: new Map(), note }) });
+    }
+  }
+  const bookList = cards.sort((left, right) => left.issue - right.issue).map((card) => card.html).join("");
   return `<details class="collected-run" data-collected-run="${run.id}" ${open ? "open" : ""}>
     <summary>
       <span class="collected-run-name"><span lang="en">${escapeHtml(run.title)}</span><small>${escapeHtml(run.years)}</small></span>
       <span class="collected-metrics">
         ${metric(copy.covered, `${result.covered.length}/${run.total}`, "collected-covered")}
-        ${metric(copy.missing, result.missing.length, "collected-missing")}
+        ${metric(copy.missing, missing.length, "collected-missing")}
+        ${reprints.length ? metric(reprintsLabel, reprints.length) : ""}
         ${showsSeriesEstimate(run) ? metric(copy.estimate, min === max ? min : `${min}–${max}`) : ""}
       </span>
     </summary>
@@ -588,7 +626,8 @@ function renderCollectedRun(run, result, copy, date, open, booksOpen, ui = colle
       <progress class="collected-progress" value="${result.covered.length}" max="${run.total}" aria-label="${copy.covered}"></progress>
       <dl class="collected-ranges">
         ${range(copy.covered, result.covered, "collected-covered")}
-        ${range(copy.missing, result.missing, "collected-missing")}
+        ${range(copy.missing, missing, "collected-missing")}
+        ${reprints.length ? range(reprintsLabel, reprints) : ""}
         ${result.partial.length ? range(copy.partial, result.partial) : ""}
         ${result.announced.length ? range(copy.announced, result.announced) : ""}
       </dl>
