@@ -1,3 +1,9 @@
+# Guía de Vengadores en Tomos grandes v0.1.25 - 2026-12-05
+
+- D-044. Guía sobre el buscador de Tomos grandes. Cinco capítulos, 24 selecciones de lectura y 40 fichas enlazadas, con apariciones de Peter (Tierra-616) hasta Choque de Mundos y un apéndice de regresos. Incluye formatos alternativos, 16 ISBN verificados y fechas anunciadas para el 14 y 28 de enero de 2027.
+- Revisión de Edge sobre el servidor HTTP de la app con base sintética. Tamaños de 320, 390, 568 horizontal, 768 y 1440 px. Los nueve idiomas a 320 px y al 200%, teclado, foco, cierre al volver y recarga verificados. Hallmark sin hallazgos nuevos respecto del CSS/HTML anterior. El renderizador de Hallmark requiere Puppeteer, ausente en esta instalación. Evidencia visual independiente en Edge.
+- Gate local completo de cobertura aprobado y repetición JavaScript final con 128 pruebas y 31 fuentes al 100% de líneas, ramas y funciones. El servidor habitual estaba apagado. USER_QUEUE sin pendientes.
+
 # Consulta de lectura de Spider-Man con los Vengadores - 2026-12-05
 
 - D-043. Verificados el ingreso en New Avengers (2005) #3, las dos cabeceras de Bendis desde 2010, el regreso con Waid hasta Choque de Mundos y la nueva alineación de 2026. En Sin rendición aparecen cameos de Peter en #675 y #689. El equipo titular de Jason Aaron prescinde de Peter.

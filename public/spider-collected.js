@@ -720,6 +720,7 @@ function initCollectedSection() {
   const status = document.getElementById("collected-status");
   const cloneGuide = document.getElementById("collected-clone-guide");
   const gapGuide = document.getElementById("collected-gap-guide");
+  const avengersGuide = document.getElementById("collected-avengers-guide");
   const storageKey = "spider-tracker-collected-language";
   select.value = localStorage.getItem(storageKey);
   if (!select.value) select.value = "es";
@@ -874,6 +875,7 @@ function initCollectedSection() {
 
   select.addEventListener("change", () => {
     localStorage.setItem(storageKey, select.value);
+    renderAvengersGuide(avengersGuide, select.value);
     render();
   });
   filter.addEventListener("change", () => {
@@ -907,6 +909,7 @@ function initCollectedSection() {
   });
   document.addEventListener("visibilitychange", refresh);
   window.setInterval(refresh, 60_000);
+  renderAvengersGuide(avengersGuide, select.value);
   render();
   refresh();
 }
