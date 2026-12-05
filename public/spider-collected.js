@@ -542,7 +542,7 @@ function collectedBookHeading(book, ui) {
   const cover = escapeUrl(book.cover || "");
   const heading = `<span class="collected-cover">${cover ? `<img src="${cover}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
     <span lang="${ui.lang}" ${cover ? "hidden" : ""}>${ui.noCover}</span></span><span>${escapeHtml(book.title)}</span>`;
-  const attributes = `class="collected-book-link" lang="es"`;
+  const attributes = `class="collected-book-link" lang="${escapeHtml(book.lang ?? "es")}"`;
   return source ? `<a ${attributes} href="${source}" target="_blank" rel="noopener noreferrer">${heading}</a>`
     : `<span ${attributes}>${heading}</span>`;
 }
@@ -894,8 +894,8 @@ function initCollectedSection() {
     volume.open = true;
     volume.querySelector("summary").focus();
   });
-  list.addEventListener("error", (event) => {
-    if (event.target.tagName !== "IMG") return;
+  panel.addEventListener("error", (event) => {
+    if (!event.target.matches(".collected-cover img")) return;
     event.target.hidden = true;
     event.target.nextElementSibling.hidden = false;
   }, true);

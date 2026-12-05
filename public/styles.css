@@ -1403,36 +1403,11 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   max-width: 72ch;
 }
 
-.collected-avengers-part > ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
-  column-gap: 24px;
+.collected-avengers-body .collected-books {
   padding: 0 4px 12px;
-  margin: 0;
-  list-style: none;
 }
 
-.collected-avengers-entry {
-  min-width: 0;
-  padding-block: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.collected-avengers-entry p {
-  margin: 0 0 4px;
-}
-
-.collected-avengers-editions {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.collected-avengers-editions li + li {
-  margin-top: 8px;
-}
-
-.collected-avengers-body a {
+.collected-avengers-alternatives > summary {
   color: var(--collected-accent);
 }
 
