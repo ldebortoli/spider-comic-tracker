@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-12-05] Consulta de lectura de Peter Parker con los Vengadores. Contrastadas las etapas y las ediciones Panini de Bendis y Waid, las apariciones intermedias y la vuelta de 2026. D-043.
 - [2026-12-01] Tomos grandes v0.1.24. Grilla de los lomos rojos corregida con historias y tomos complementarios. Referencias publicadas de los anuales, selección única de Superior #32–33, 21 tapas de Ovni recuperadas e inventario local contrastado con los lomos y sus fichas. D-042.
 - [2026-12-01] Tomos grandes v0.1.23. Columnas alineadas por indicador y textura visible durante el resaltado. D-041.
 - [2026-12-01] Auditoría de historias para corregir enlaces al catálogo USA, incluido Amazing #568 en el #29 español. El importador lee el contenido USA de ambas plantillas de Universo Marvel y preserva las concordancias verificadas. D-041.

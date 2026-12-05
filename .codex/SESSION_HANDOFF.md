@@ -1,3 +1,8 @@
+# Consulta de lectura de Spider-Man con los Vengadores - 2026-12-05
+
+- D-043. Verificados el ingreso en New Avengers (2005) #3, las dos cabeceras de Bendis desde 2010, el regreso de Waid y la nueva alineación de 2026. Los índices identifican los números USA y las recopilaciones que se solapan.
+- Consulta bibliográfica. La versión de aplicación sigue en 0.1.24. USER_QUEUE sin pendientes.
+
 # Tomos grandes v0.1.24 - 2026-12-01
 
 - D-042. La API habitual y la grilla muestran los lomos rojos #52 y #55–57 con sus complementos identificados. El #600 solo figura en Asombroso #43. El #601 y Web (vol. 2) #9–12 muestran las dos ediciones propias al reunir las historias. Se verificaron las referencias de los anuales y la ficha única de Superior #32–33.
