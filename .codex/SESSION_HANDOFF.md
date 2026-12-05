@@ -1,6 +1,6 @@
 # Consulta de lectura de Spider-Man con los Vengadores - 2026-12-05
 
-- D-043. Verificados el ingreso en New Avengers (2005) #3, las dos cabeceras de Bendis desde 2010, el regreso de Waid y la nueva alineación de 2026. Los índices identifican los números USA y las recopilaciones que se solapan.
+- D-043. Verificados el ingreso en New Avengers (2005) #3, las dos cabeceras de Bendis desde 2010, el regreso con Waid hasta Choque de Mundos y la nueva alineación de 2026. En Sin rendición aparecen cameos de Peter en #675 y #689. El equipo titular de Jason Aaron prescinde de Peter.
 - Consulta bibliográfica. La versión de aplicación sigue en 0.1.24. USER_QUEUE sin pendientes.
 
 # Tomos grandes v0.1.24 - 2026-12-01
