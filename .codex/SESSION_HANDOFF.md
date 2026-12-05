@@ -1,3 +1,9 @@
+# Portadas de Vengadores en Tomos grandes v0.1.26 - 2026-12-05
+
+- D-045. La guía muestra 42 fichas repartidas entre recopilaciones principales y «Otras ediciones». Las 40 portadas disponibles son de las ediciones exactas. Omnibus 3 de Nuevos Vengadores y Must-Have 17 conservan ISBN, ficha y fecha anunciada con tapa pendiente. Se incorporó el Omnibus de Poderosos Vengadores con sus dos apariciones de Peter.
+- Edge verificó la aplicación habitual y el endpoint de Tomos grandes, con 40 portadas decodificadas, dos estados sin tapa, enlaces, teclado, búsqueda, vuelta a la pestaña y los nueve idiomas al 200%. Tamaños de 320, 390, 568 horizontal, 768 y 1440 px. El cotejo de Hallmark no detectó hallazgos nuevos. Metadatos de portadas y tres iconos verificados. USER_QUEUE sin pendientes.
+- Gate local completo aprobado, con 128 pruebas JS y 31 fuentes al 100% de líneas, ramas y funciones. Python, C#, PowerShell, CMD, Bash y el contrato estático de AppleScript aprobados.
+
 # Guía de Vengadores en Tomos grandes v0.1.25 - 2026-12-05
 
 - D-044. Guía sobre el buscador de Tomos grandes. Cinco capítulos, 24 selecciones de lectura y 40 fichas enlazadas, con apariciones de Peter (Tierra-616) hasta Choque de Mundos y un apéndice de regresos. Incluye formatos alternativos, 16 ISBN verificados y fechas anunciadas para el 14 y 28 de enero de 2027.

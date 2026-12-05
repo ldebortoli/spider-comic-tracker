@@ -34,8 +34,8 @@ function loadSection(t, storedLanguage, { request, visible = false } = {}) {
   };
 }
 
-test("the Avengers guide lists Peter’s US issues and printings in all nine collected languages", (t) => {
-  const { document, change, run } = loadSection(t);
+test("the Avengers guide leads with larger covered editions and preserves illustrated alternatives in each language", (t) => {
+  const { document, change, run, fire } = loadSection(t);
   const guide = document.getElementById("collected-avengers-guide");
   const locales = [...document.getElementById("collected-language").options].map(option => option.value);
   assert.deepEqual(Array.from(run("Object.keys(avengersGuideCopy)")), locales);
@@ -50,24 +50,50 @@ test("the Avengers guide lists Peter’s US issues and printings in all nine col
   assert.equal(chapters.length, 5);
   assert.ok(chapters.every(chapter => !chapter.open));
   assert.match(chapters[0].textContent, /New Avengers \(2005\) #1–15[\s\S]*9788413349527[\s\S]*9786075820590/);
-  assert.match(chapters[0].textContent, /New Avengers \(2005\) #41–43, #45, #47[\s\S]*9791370134440/);
+  const firstShelf = chapters[0].querySelector(":scope > .collected-books");
+  const firstCards = [...firstShelf.querySelectorAll(".collected-book")];
+  assert.deepEqual(firstCards.filter(card => card.textContent.includes("Marvel Omnibus")).map(card => card.querySelector(".collected-book-range").textContent), [
+    "New Avengers (2005) #1–15", "New Avengers (2005) #17–21, #24, #27–38; New Avengers Annual (2006) #1–2",
+    "Mighty Avengers (2007) #8, #10", "New Avengers (2005) #41–43, #45, #47; Mighty Avengers (2007) #14; Secret Invasion (2008) #1–2, #4–8",
+    "New Avengers (2005) #48–60; Annual #3; The List – Avengers #1; FCBD 2009 Avengers"
+  ]);
+  assert.match(firstCards[0].textContent, /Marvel Omnibus \/ 560 págs\. \/ ISBN 9788413349527/);
+  assert.match(firstCards[0].querySelector(".collected-book-link").href, /panini\.es/);
+  assert.match(firstCards[0].querySelector("small a").href, /mercadolibre\.com\.ar/);
+  assert.match(firstShelf.textContent, /New Avengers \(2005\) #41–43, #45, #47[\s\S]*9791370134440/);
+  const alternatives = chapters[0].querySelector(".collected-avengers-alternatives");
+  assert.equal(alternatives.open, false);
+  assert.match(alternatives.textContent, /Fuga/);
+  assert.ok(alternatives.querySelector(".collected-book img"));
+  assert.equal(guide.querySelectorAll(".collected-book").length, 42);
+  assert.equal(guide.querySelectorAll(".collected-book img").length, 40);
+  assert.ok([...guide.querySelectorAll(".collected-book img")].every(img => img.src.startsWith("https://") && !img.src.includes("placeholder")));
   assert.doesNotMatch(chapters[0].textContent, /8: Illuminati/);
+  const announcedCover = chapters[0].querySelector("time").closest(".collected-book").querySelector(".collected-cover");
   assert.equal(chapters[0].querySelector("time").dateTime, "2027-01-28");
+  assert.equal(announcedCover.querySelector("img"), null);
   assert.equal(chapters[1].querySelector("time").dateTime, "2027-01-14");
   assert.doesNotMatch(chapters[1].textContent, /La Era de Ultrón/);
   assert.match(chapters[3].textContent, /#7–8, #11, #672–674; Champions \(2016\) #13–14[\s\S]*9788411017367/);
   assert.match(chapters[4].textContent, /#675, #689[\s\S]*Avengers \(2026\) #1/);
   assert.ok([...guide.querySelectorAll("a")].every(link => link.protocol === "https:" && link.rel.includes("noopener")));
-  assert.equal(guide.querySelector('[lang="en"][href*="prhcomics"]').textContent, "Avengers #1: Chip Zdarsky & Marco Checchetto");
+  assert.equal(guide.querySelector('[lang="en"][href*="prhcomics"]').lastElementChild.textContent, "Avengers #1: Chip Zdarsky & Marco Checchetto");
+  const cover = firstCards[0].querySelector("img");
+  fire(cover, "error");
+  assert.equal(cover.hidden, true);
+  assert.equal(cover.nextElementSibling.hidden, false);
   guide.open = true;
+  chapters[0].open = true;
   chapters[3].open = true;
+  alternatives.open = true;
   for (const locale of locales) {
     change(locale);
     assert.equal(guide.querySelector("h3").textContent, run(`avengersGuideCopy.${locale}.title`));
     assert.equal(guide.querySelector(".collected-avengers-body > p").textContent, run(`avengersGuideCopy.${locale}.intro`));
     assert.match(guide.querySelector("time").parentElement.textContent, new RegExp(run(`avengersGuideCopy.${locale}.scheduled`)));
     assert.equal(guide.open, true);
-    assert.deepEqual([...guide.querySelectorAll(".collected-avengers-part")].map(part => part.open), [false, false, false, true, false]);
+    assert.deepEqual([...guide.querySelectorAll(".collected-avengers-part")].map(part => part.open), [true, false, false, true, false]);
+    assert.equal(guide.querySelector(".collected-avengers-alternatives").open, true);
   }
 });
 

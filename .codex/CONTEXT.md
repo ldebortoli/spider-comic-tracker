@@ -72,6 +72,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - Al abrir Tomos grandes o regresar desde otra pestaña, cerrar todas las solapas sin borrar el filtro ni la búsqueda. Ordenar las series por año inicial dentro de cada grupo. Los empates de Otras series se resuelven por título y las familias documentadas respetan su orden editorial dentro del mismo año. D-035.
 - «Otras series y especiales» contiene solapas por protagonista. La búsqueda encuentra también el nombre de esos personajes. Los cruces de reparto compartido tienen su propia solapa. La proyección general de tomos mixtos se retiró de la interfaz. D-036.
 - Tomos grandes usa azul uniforme en el panel y los márgenes. El fondo mantiene la trama y un brillo leve en el encabezado. D-037.
+- «Spiderman con los Vengadores» reutiliza la grilla de portadas de Tomos grandes. La primera ficha de cada tramo agrupa los números elegidos y las ediciones equivalentes o parciales viven bajo «Otras ediciones». Mantener las fichas, portadas verificadas e ISBN en `public/spider-avengers-guide.js`. D-045.
 
 ## Convenciones
 

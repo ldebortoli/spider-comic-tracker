@@ -262,12 +262,15 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.25**)
+## Version actual y validacion (version **0.1.26**)
 
 La guía **Spiderman con los Vengadores** indica qué números de la selección muestran a
 Peter Parker y dónde leerlos. Incluye los Omnibus de Bendis, sus alternativas en
 Must-Have, las dos cabeceras de La Edad Heroica y los tomos de Mark Waid hasta Choque
-de Mundos. Las fichas con fecha anunciada están identificadas en la guía. Su inventario
+de Mundos. Usa las fichas con portada de las demás series y pone primero las recopilaciones
+que reúnen más números en cada tramo. Las ediciones más pequeñas quedan bajo «Otras ediciones».
+Las fichas muestran el ISBN y un enlace a la edición, con librerías argentinas cuando hay
+una ficha verificada. Su inventario
 bibliográfico vive en `public/spider-avengers-guide.js`, separado de los totales y las
 ediciones propias de Tomos grandes.
 
