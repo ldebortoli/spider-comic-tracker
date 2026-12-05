@@ -1388,6 +1388,54 @@ html:has(.collected-panel:not([hidden]))::-webkit-scrollbar-thumb:disabled {
   margin-top: 0;
 }
 
+#collected-avengers-guide {
+  margin-bottom: 20px;
+  border-block: 1px solid var(--border);
+}
+
+.collected-avengers-body {
+  padding: 0 8px 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.collected-avengers-body > p {
+  max-width: 72ch;
+}
+
+.collected-avengers-part > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  column-gap: 24px;
+  padding: 0 4px 12px;
+  margin: 0;
+  list-style: none;
+}
+
+.collected-avengers-entry {
+  min-width: 0;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.collected-avengers-entry p {
+  margin: 0 0 4px;
+}
+
+.collected-avengers-editions {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.collected-avengers-editions li + li {
+  margin-top: 8px;
+}
+
+.collected-avengers-body a {
+  color: var(--collected-accent);
+}
+
 .collected-character > summary h4 {
   margin: 0;
   font-size: 1rem;

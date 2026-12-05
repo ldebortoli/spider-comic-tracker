@@ -19,7 +19,7 @@ function loadSection(t, storedLanguage, { request, visible = false } = {}) {
   const run = (source) => vm.runInContext(source, context);
   const appSource = fs.readFileSync(require.resolve("../public/app"), "utf8");
   run(appSource.slice(appSource.indexOf("function escapeHtml"), appSource.indexOf("function createLazyEnemyPicker")));
-  for (const source of ["spider-collected-data", "spider-clone-saga", "spider-reading-gap", "spider-collected"]) {
+  for (const source of ["spider-collected-data", "spider-clone-saga", "spider-reading-gap", "spider-avengers-guide", "spider-collected"]) {
     const filename = require.resolve(`../public/${source}`);
     vm.runInContext(fs.readFileSync(filename, "utf8"), context, { filename });
   }
@@ -33,6 +33,43 @@ function loadSection(t, storedLanguage, { request, visible = false } = {}) {
     }
   };
 }
+
+test("the Avengers guide lists Peter’s US issues and printings in all nine collected languages", (t) => {
+  const { document, change, run } = loadSection(t);
+  const guide = document.getElementById("collected-avengers-guide");
+  const locales = [...document.getElementById("collected-language").options].map(option => option.value);
+  assert.deepEqual(Array.from(run("Object.keys(avengersGuideCopy)")), locales);
+  for (const locale of locales) {
+    assert.deepEqual(Array.from(run(`Object.keys(avengersGuideCopy.${locale})`)), Array.from(run("Object.keys(avengersGuideCopy.es)")));
+    assert.equal(run(`avengersGuideCopy.${locale}.parts.length`), 5);
+  }
+  assert.equal(guide.open, false);
+  assert.equal(guide.querySelector("h3").textContent, "Spiderman con los Vengadores");
+  assert.ok(guide.compareDocumentPosition(document.getElementById("collected-filter")) & 4);
+  const chapters = [...guide.querySelectorAll(".collected-avengers-part")];
+  assert.equal(chapters.length, 5);
+  assert.ok(chapters.every(chapter => !chapter.open));
+  assert.match(chapters[0].textContent, /New Avengers \(2005\) #1–15[\s\S]*9788413349527[\s\S]*9786075820590/);
+  assert.match(chapters[0].textContent, /New Avengers \(2005\) #41–43, #45, #47[\s\S]*9791370134440/);
+  assert.doesNotMatch(chapters[0].textContent, /8: Illuminati/);
+  assert.equal(chapters[0].querySelector("time").dateTime, "2027-01-28");
+  assert.equal(chapters[1].querySelector("time").dateTime, "2027-01-14");
+  assert.doesNotMatch(chapters[1].textContent, /La Era de Ultrón/);
+  assert.match(chapters[3].textContent, /#7–8, #11, #672–674; Champions \(2016\) #13–14[\s\S]*9788411017367/);
+  assert.match(chapters[4].textContent, /#675, #689[\s\S]*Avengers \(2026\) #1/);
+  assert.ok([...guide.querySelectorAll("a")].every(link => link.protocol === "https:" && link.rel.includes("noopener")));
+  assert.equal(guide.querySelector('[lang="en"][href*="prhcomics"]').textContent, "Avengers #1: Chip Zdarsky & Marco Checchetto");
+  guide.open = true;
+  chapters[3].open = true;
+  for (const locale of locales) {
+    change(locale);
+    assert.equal(guide.querySelector("h3").textContent, run(`avengersGuideCopy.${locale}.title`));
+    assert.equal(guide.querySelector(".collected-avengers-body > p").textContent, run(`avengersGuideCopy.${locale}.intro`));
+    assert.match(guide.querySelector("time").parentElement.textContent, new RegExp(run(`avengersGuideCopy.${locale}.scheduled`)));
+    assert.equal(guide.open, true);
+    assert.deepEqual([...guide.querySelectorAll(".collected-avengers-part")].map(part => part.open), [false, false, false, true, false]);
+  }
+});
 
 test("Amazing annual reprints show Spanish references in order and the Marvel Héroes cards identify their missing story", (t) => {
   const { document, change, run } = loadSection(t);

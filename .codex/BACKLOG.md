@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-12-05] Guía de Peter Parker con los Vengadores en Tomos grandes v0.1.25. Cinco tramos con las apariciones seleccionadas y las ediciones, ISBN y fechas anunciadas. Cobertura local completa y verificación en Edge. D-044.
 - [2026-12-05] Consulta de lectura de Peter Parker con los Vengadores. Contrastadas las etapas y las ediciones Panini de Bendis y Waid, los cameos al cierre de Sin rendición y la vuelta de 2026. D-043.
 - [2026-12-01] Tomos grandes v0.1.24. Grilla de los lomos rojos corregida con historias y tomos complementarios. Referencias publicadas de los anuales, selección única de Superior #32–33, 21 tapas de Ovni recuperadas e inventario local contrastado con los lomos y sus fichas. D-042.
 - [2026-12-01] Tomos grandes v0.1.23. Columnas alineadas por indicador y textura visible durante el resaltado. D-041.

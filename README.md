@@ -262,7 +262,14 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.24**)
+## Version actual y validacion (version **0.1.25**)
+
+La guía **Spiderman con los Vengadores** indica qué números de la selección muestran a
+Peter Parker y dónde leerlos. Incluye los Omnibus de Bendis, sus alternativas en
+Must-Have, las dos cabeceras de La Edad Heroica y los tomos de Mark Waid hasta Choque
+de Mundos. Las fichas con fecha anunciada están identificadas en la guía. Su inventario
+bibliográfico vive en `public/spider-avengers-guide.js`, separado de los totales y las
+ediciones propias de Tomos grandes.
 
 **Tomos grandes** combina los volúmenes y títulos del catálogo USA con los
 recopilatorios verificados de Panini España. Cada grupo conserva la numeración
@@ -335,7 +342,7 @@ Instalar dependencias de desarrollo con `npm ci` (Node 24.15 o posterior) y
   transportes simulados; no requiere Telegram, configuracion o datos habituales.
 - `npm run test:coverage`: gate local completo. Exige 100% de cada metrica que
   expone cada motor y rechaza fuentes de produccion sin instrumentar.
-- `npm run test:coverage:node`:24 fuentes JS de src/, public/ y scripts/, incluido
+- `npm run test:coverage:node`: 31 fuentes JS de src/, public/ y scripts/, incluido
   app.js completo bajo JSDOM. Node V8 mide lineas, ramas y funciones; el gate
   inspecciona los contadores LCOV sin redondear y verifica el inventario completo.
 - `npm run test:coverage:native`: panel C# y diez scripts PowerShell, mas pruebas
