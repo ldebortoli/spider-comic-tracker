@@ -1,5 +1,6 @@
 # Ediciones de Bendis hasta VvX - 2026-12-06
 
+- D-050. New Avengers di Brian M. Bendis 3, Panini Italia, ISBN 9791221923308, equivale en historias a Los Nuevos Vengadores 14–17 y Los Vengadores 3 de Panini España. El cierre de la serie de 2005 se recoge en el tomo español 13.
 - D-048 y D-049. El Omnibus 3 de Panini España es el último localizado en los anuncios consultados. Su índice difiere del 3 de Marvel USA y del 3 de Panini Italia y Francia. Se contrastaron los rangos y se verificaron ofertas argentinas por ISBN para los dos títulos de 2010 y el cierre de la serie de 2005. Los precios fueron una consulta puntual.
 - Los Omnibus 2 y 3 españoles permiten reemplazar, respectivamente, los Must-Have 4–7 y 10–12. Para el tramo de New Avengers de Invasión Secreta basta la edición 9. Las dos ediciones rotuladas VvX de cada cabecera y la miniserie principal tienen números USA distintos. USER_QUEUE sin pedidos pendientes.
 

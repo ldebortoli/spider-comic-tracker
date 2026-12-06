@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-12-06] Verificados el ISBN italiano y las equivalencias españolas del Omnibus 3 de New Avengers. D-050.
 - [2026-12-06] Ruta de compra argentina desde Fuga hasta VvX, con rangos, ISBN y comparación de formatos para las dos cabeceras de Bendis. D-049.
 - [2026-12-06] Comparados los Omnibus de Bendis de Marvel USA, Panini España, Italia y Francia y documentados los cortes posibles tras el tomo 3 español. D-048.
 - [2026-12-06] Verificadas las apariciones de Peter Parker en Secretos y mentiras, los Must-Have 4–7 equivalentes al Omnibus 2 y la lectura posterior hasta Asedio. D-047.
