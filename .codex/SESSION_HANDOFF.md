@@ -1,3 +1,8 @@
+# Ediciones de Bendis hasta VvX - 2026-12-06
+
+- D-048 y D-049. El Omnibus 3 de Panini España es el último localizado en los anuncios consultados. Su índice difiere del 3 de Marvel USA y del 3 de Panini Italia y Francia. Se contrastaron los rangos y se verificaron ofertas argentinas por ISBN para los dos títulos de 2010 y el cierre de la serie de 2005. Los precios fueron una consulta puntual.
+- Los Omnibus 2 y 3 españoles permiten reemplazar, respectivamente, los Must-Have 4–7 y 10–12. Para el tramo de New Avengers de Invasión Secreta basta la edición 9. Las dos ediciones rotuladas VvX de cada cabecera y la miniserie principal tienen números USA distintos. USER_QUEUE sin pedidos pendientes.
+
 # Apariciones de Peter en los tomos de Bendis - 2026-12-06
 
 - D-047. Peter aparece en los cinco números USA de Secretos y mentiras (#11–15), en los cuatro Must-Have equivalentes al Omnibus 2 y en los tomos 9–13. El tomo 5 tiene intervenciones puntuales en #21 y #24. El #3 de Illuminati muestra una simulación. USER_QUEUE sin pedidos pendientes.
