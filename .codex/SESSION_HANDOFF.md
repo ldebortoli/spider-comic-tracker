@@ -1,3 +1,8 @@
+# Comparación editorial de los Vengadores - 2026-12-06
+
+- D-046. Comparados los índices de Panini y Universo Marvel. El Omnibus 1 cubre los Must-Have 1–3 y Desunidos. El 2 cubre 4–7 y añade The Confession. El 3 cubre 10–12, incluido material de Amazing Spider-Man #601. Invasión Secreta cubre el 9 y Poderosos Vengadores 3. El Must-Have 8 corresponde a la miniserie Illuminati incluida en el Omnibus de Poderosos Vengadores, aparte del especial del tomo 4. El Must-Have 13 cierra la serie de 2005 y 14–17 corresponden al relanzamiento de 2010.
+- Consulta de índices. USER_QUEUE sin pedidos pendientes.
+
 # Portadas de Vengadores en Tomos grandes v0.1.26 - 2026-12-05
 
 - D-045. La guía muestra 42 fichas repartidas entre recopilaciones principales y «Otras ediciones». Las 40 portadas disponibles son de las ediciones exactas. Omnibus 3 de Nuevos Vengadores y Must-Have 17 conservan ISBN, ficha y fecha anunciada con tapa pendiente. Se incorporó el Omnibus de Poderosos Vengadores con sus dos apariciones de Peter.

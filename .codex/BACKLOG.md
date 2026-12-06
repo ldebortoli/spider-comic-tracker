@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-12-06] Comparación por números USA de los Omnibus de Nuevos Vengadores 1–3, Invasión Secreta y Poderosos Vengadores con los Must-Have. Identificados los dos Illuminati, los extras y el tramo que cierra Asedio. D-046.
 - [2026-12-05] Guía de Vengadores ilustrada v0.1.26. Fichas con 40 portadas verificadas, Omnibus priorizados, alternativas de compra y dos portadas oficiales pendientes. D-045.
 - [2026-12-05] Guía de Peter Parker con los Vengadores en Tomos grandes v0.1.25. Cinco tramos con las apariciones seleccionadas y las ediciones, ISBN y fechas anunciadas. Cobertura local completa y verificación en Edge. D-044.
 - [2026-12-05] Consulta de lectura de Peter Parker con los Vengadores. Contrastadas las etapas y las ediciones Panini de Bendis y Waid, los cameos al cierre de Sin rendición y la vuelta de 2026. D-043.
