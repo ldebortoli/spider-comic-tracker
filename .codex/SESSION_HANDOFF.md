@@ -1,3 +1,7 @@
+# Apariciones de Peter en los tomos de Bendis - 2026-12-06
+
+- D-047. Peter aparece en los cinco números USA de Secretos y mentiras (#11–15), en los cuatro Must-Have equivalentes al Omnibus 2 y en los tomos 9–13. El tomo 5 tiene intervenciones puntuales en #21 y #24. El #3 de Illuminati muestra una simulación. USER_QUEUE sin pedidos pendientes.
+
 # Comparación editorial de los Vengadores - 2026-12-06
 
 - D-046. Comparados los índices de Panini y Universo Marvel. El Omnibus 1 cubre los Must-Have 1–3 y Desunidos. El 2 cubre 4–7 y añade The Confession. El 3 cubre 10–12, incluido material de Amazing Spider-Man #601. Invasión Secreta cubre el 9 y Poderosos Vengadores 3. El Must-Have 8 corresponde a la miniserie Illuminati incluida en el Omnibus de Poderosos Vengadores, aparte del especial del tomo 4. El Must-Have 13 cierra la serie de 2005 y 14–17 corresponden al relanzamiento de 2010.
