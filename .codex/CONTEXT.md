@@ -58,6 +58,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - Datos historicos USA: `spiderman_catalog_issues`, `catalog_characters`, `catalog_character_issues`.
 - Seguimiento semanal: `comics`, `volumes`, `comic_characters`, `review_queue`, `sync_runs`, `weekly_fetch_failures`.
 - La revision semanal recupera categorias `Category:Week_##,_YYYY` desde la semana posterior a la ultima `sync_run` completada hasta la semana ISO actual.
+- La automatización local de Codex «Spider Tracker · Revisión semanal de cómics» despierta y verifica la actualización los miércoles a las 12:00 de Argentina. El disparador de Windows de la instalación habitual está deshabilitado. El servidor conserva la programación interna y su marca de deduplicación. Ver D-051 para el procedimiento y la migración.
 - Las fichas semanales fallidas se conservan en una cola persistente y se reintentan en revisiones posteriores con su semana original. Marvel Fandom usa reintentos de `action=render` y `action=parse` como alternativa.
 - Los endpoints de enemigos conservan una cache completa por personaje/universo, pero la UI consume paginas de hasta 50, permite ordenar por frecuencia o alfabeticamente y agrega mas opciones al hacer scroll.
 - El conteo y el filtrado de enemigos comparten la misma normalizacion de nombres para unificar diferencias de puntuacion, comillas y mayusculas.

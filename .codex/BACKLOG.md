@@ -1,6 +1,6 @@
 # TODO
 
-- P2 [BLOCKED: el indice publicado https://fichas.universomarvel.com/mletpbhomhorhomgigp_v1.html responde404real al2026-11-05; no hay sustitucion verificada]: restaurar descubrimiento de Marvel Limited Edition TPB Hombre Hormiga/Hombre Gigante cuando la fuente repare su enlace; conservar errores honestos y rotacion existente.
+- P2 [BLOCKED: el índice publicado https://fichas.universomarvel.com/mletpbhomhorhomgigp_v1.html sigue devolviendo HTTP 404 al 2026-12-09 y falta una URL equivalente verificada]: restaurar el descubrimiento de Marvel Limited Edition TPB Hombre Hormiga/Hombre Gigante cuando la fuente repare su enlace.
 - P2: investigar la latencia de /api/system/metrics con datos locales grandes: se observo timeout4s y el muestreo recorre data/ de forma sincrona. Causa/perfil pendientes; para operar se verifico cURL y dashboard sin esa consulta. No bloquea la correccion del resumen.
 - P2: revisar limites de nombres completos en el matcher de series: The Last Wolverine se reconoce parcialmente como Wolverine (unresolved_json del cohorte), aunque no genero vinculos en las11fichas revisadas. No ejecutar una reparacion amplia de otros productos sin auditar primero las correspondencias afectadas.
 - [BLOCKED 2026-10-23] Adopcion Linux timer: host desconocido; no desplegar. Cierre nativo Linux/macOS y compilacion AppleScript requieren esos entornos.
@@ -9,6 +9,7 @@
 
 # DONE
 
+- [2026-12-09] Migrar el disparador semanal a Codex los miércoles a las 12:00 ART, con la tarea anterior deshabilitada y respaldo comprobado. W27–W50 completas. Recuperadas 1.641 fichas españolas sin errores, con 350 coincidencias y 182 ediciones nuevas. Archivado el enlace viejo de Patrulla-X 25 tras verificar el vigente. Acumulado de revisiones enviado a Telegram por pedido expreso. D-051.
 - [2026-12-06] Verificados el ISBN italiano y las equivalencias españolas del Omnibus 3 de New Avengers. D-050.
 - [2026-12-06] Ruta de compra argentina desde Fuga hasta VvX, con rangos, ISBN y comparación de formatos para las dos cabeceras de Bendis. D-049.
 - [2026-12-06] Comparados los Omnibus de Bendis de Marvel USA, Panini España, Italia y Francia y documentados los cortes posibles tras el tomo 3 español. D-048.

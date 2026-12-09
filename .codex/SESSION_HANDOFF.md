@@ -1,3 +1,11 @@
+# Disparador semanal en Codex - 2026-12-09
+
+- D-051. «Spider Tracker · Revisión semanal de cómics» quedó activa como tarea local del proyecto, con chat nuevo los miércoles a las 12:00 ART. Próximo horario 16/12/2026 a las 12:00 ART. La tarea de Windows quedó deshabilitada y se archivaron su XML y marcador. La API habitual confirmó la programación interna y la deduplicación activas. La primera revisión de recuperación se ejecutó en este chat. La próxima ejecución programada aún no ocurrió.
+- La tarea de Windows sí disparó W50 el 09/12 a las 12:00 ART. El flujo terminó a las 13:19 ART con 25 fichas USA, 6 altas, 2 sugerencias en ese momento, 4 altas en el catálogo incremental y 20 coincidencias en fuentes españolas. W27–W50 completas en SQLite y cero fichas USA con error pendiente. No se repitió la corrida ni su resumen.
+- Universo Marvel tuvo 1.641 fichas pendientes de tandas anteriores. Se leyeron y aplicaron todas mediante el importador existente, con 350 coincidencias, 182 ediciones nuevas y 1.291 fichas sin coincidencia con el catálogo USA. La cola de descarga quedó vacía. En Panini el enlace anterior de Patrulla-X 25 devolvió 404 con Edge y el vigente devolvió 200, mismo identificador editorial y contenido. Se archivó sólo el registro obsoleto sin referencias, con respaldo y sin editar el resultado histórico. El índice independiente de Hombre Hormiga sigue con 404.
+- Se cotejaron copia y base real con el respaldo, incluyendo integridad SQLite, enlaces de ediciones propias y campos de colección. Pasaron 12 casos de `npm run test:shutdown`, con 100 % de líneas, ramas y funciones en su alcance. La versión sigue en 0.1.26. Sin pedidos en USER_QUEUE.
+- Codex Bot confirmó el acumulado de tres revisiones pendientes con enlaces a los tableros originales. La consulta posterior confirmó que las tres ya fueron respondidas. Recibos operativos y archivos de recuperación bajo `data/weekly-codex-20261209/`, ignorados por Git.
+
 # Ediciones de Bendis hasta VvX - 2026-12-06
 
 - D-050. New Avengers di Brian M. Bendis 3, Panini Italia, ISBN 9791221923308, equivale en historias a Los Nuevos Vengadores 14–17 y Los Vengadores 3 de Panini España. El cierre de la serie de 2005 se recoge en el tomo español 13.
