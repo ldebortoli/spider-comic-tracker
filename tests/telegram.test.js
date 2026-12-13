@@ -76,3 +76,20 @@ test("shutdown failure, POSIX process groups and force deadline are isolated dou
     await bridge.stop();
   }
 });
+
+test("routes Spider text and documents to its own topic, leaving edits and other chats alone", async (t) => {
+  const bridge = new TelegramBridge({config:{botToken:"fixture"}});
+  const sent=[];
+  t.mock.method(global, "fetch", async (_url, {body}) => {
+    sent.push(body.get("message_thread_id"));
+    return {ok:true, json:async()=>({ok:true})};
+  });
+  const chat_id = "-1004440313456";
+  await bridge.call("sendMessage",{chat_id,text:"review"});
+  const form = new FormData();
+  form.set("chat_id",chat_id);
+  await bridge.callMultipart("sendDocument",form);
+  await bridge.call("editMessageText",{chat_id,message_id:1});
+  await bridge.call("sendMessage",{chat_id:"11",text:"private"});
+  assert.deepEqual(sent, ["1350","1350",null,null]);
+});

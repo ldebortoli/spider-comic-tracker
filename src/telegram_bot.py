@@ -18,6 +18,12 @@ SERVER_URL = os.environ.get("TELEGRAM_SERVER_URL", "http://127.0.0.1:8787").rstr
 LOCAL_TOKEN = os.environ.get("SPIDER_LOCAL_TOKEN", "")
 
 
+def reply_topic(update):
+    if getattr(update.effective_message, "chat_id", None) == -1004440313456:
+        return {"message_thread_id": 1350}
+    return {}
+
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -79,7 +85,7 @@ async def fetch_local_json(path, method="GET", body=None):
 async def debug_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     emit("status", event="command", command="/debug", lastPollAt=utc_now())
     if not is_authorized(update.effective_user):
-        await update.effective_message.reply_text("No autorizado para usar este bot.")
+        await update.effective_message.reply_text("No autorizado para usar este bot.", **reply_topic(update))
         return
 
     try:
@@ -89,25 +95,26 @@ async def debug_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         emit("error", message=f"/debug falló: {error}")
         text = f"No pude consultar el servidor local: {error}"
 
-    await update.effective_message.reply_text(text, disable_web_page_preview=True)
+    await update.effective_message.reply_text(text, disable_web_page_preview=True, **reply_topic(update))
 
 
 async def log_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     emit("status", event="command", command="/log", lastPollAt=utc_now())
     if not is_authorized(update.effective_user):
-        await update.effective_message.reply_text("No autorizado para usar este bot.")
+        await update.effective_message.reply_text("No autorizado para usar este bot.", **reply_topic(update))
         return
 
     payload = update.to_dict()
     text = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True, default=str)
 
     if len(text) <= 3800:
-        await update.effective_message.reply_text(text)
+        await update.effective_message.reply_text(text, **reply_topic(update))
         return
 
     buffer = BytesIO(text.encode("utf-8"))
     buffer.name = "telegram-update.json"
     await update.effective_message.reply_document(
+        **reply_topic(update),
         document=InputFile(buffer, filename="telegram-update.json"),
         caption="JSON completo de la update recibida por Telegram.",
     )
@@ -116,10 +123,10 @@ async def log_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     emit("status", event="command", command="/help", lastPollAt=utc_now())
     if not is_authorized(update.effective_user):
-        await update.effective_message.reply_text("No autorizado para usar este bot.")
+        await update.effective_message.reply_text("No autorizado para usar este bot.", **reply_topic(update))
         return
 
-    await update.effective_message.reply_text("Spider Tracker activo. Comandos disponibles: /debug, /log")
+    await update.effective_message.reply_text("Spider Tracker activo. Comandos disponibles: /debug, /log", **reply_topic(update))
 
 
 async def review_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):

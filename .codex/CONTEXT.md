@@ -133,3 +133,7 @@ Aplicacion local para catalogar apariciones de Spider-Man y personajes relaciona
 - El lector del navegador reintenta hasta3 veces con paginas nuevas y la misma sesion anonima: TimeoutError, cortes transitorios de red y HTTP429/5xx. Comprueba HTTP antes del selector, no reintenta403/404/certificados y expone una causa resumida sin detalles privados.
 - W45 recuperada en data/source-review-017:45descargas,34matched11pending_match,0errores Panini actuales. El404externo del indice UM sigue bloqueado; los estados semanales historicos conservan el resultado original y no se arma apagado retroactivo.
 - Para helpers Windows PowerShell que usan Start-Process -PassThru, abrir Handle antes de WaitForExit y refrescar antes de ExitCode. ExitCode nulo no prueba fallo del hijo. Usar archivos .py para instrucciones complejas: el paso de comillas de python -c en Windows PowerShell altero una comprobacion local; no afecto datos. Readiness del launcher puede vencer antes que la app: verificar API oficial con preflight y recibos, nunca inferir caida solo por ese retorno.
+
+## Telegram · 13/12/2026 · TEMAS-20261213
+
+Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos.

@@ -4,6 +4,15 @@ const path = require("node:path");
 const readline = require("node:readline");
 const { spawn, spawnSync } = require("node:child_process");
 
+const LOGS_CHAT = "-1004440313456";
+const SPIDER_TOPIC = 1350;
+
+function routeSpiderPost(method, body) {
+  if ((method === "sendMessage" || method === "sendDocument") && body.get("chat_id") === LOGS_CHAT) {
+    body.set("message_thread_id", String(SPIDER_TOPIC));
+  }
+}
+
 class TelegramBridge {
   constructor({ config, service, serverUrl, localToken, projectRoot = process.cwd() }) {
     this.config = config;
@@ -236,6 +245,7 @@ class TelegramBridge {
       }
     }
 
+    routeSpiderPost(method, body);
     const response = await fetch(`https://api.telegram.org/bot${this.config.botToken}/${method}`, {
       method: "POST",
       headers: {
@@ -258,6 +268,7 @@ class TelegramBridge {
   }
 
   async callMultipart(method, formData) {
+    routeSpiderPost(method, formData);
     const response = await fetch(`https://api.telegram.org/bot${this.config.botToken}/${method}`, {
       method: "POST",
       body: formData

@@ -1,3 +1,7 @@
+## Telegram · 13/12/2026
+
+- [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
+
 # TODO
 
 - P2 [BLOCKED: el índice publicado https://fichas.universomarvel.com/mletpbhomhorhomgigp_v1.html sigue devolviendo HTTP 404 al 2026-12-09 y falta una URL equivalente verificada]: restaurar el descubrimiento de Marvel Limited Edition TPB Hombre Hormiga/Hombre Gigante cuando la fuente repare su enlace.

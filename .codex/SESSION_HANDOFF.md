@@ -1,3 +1,7 @@
+## Telegram · 13/12/2026
+
+- [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
+
 # Disparador semanal en Codex - 2026-12-09
 
 - D-051. «Spider Tracker · Revisión semanal de cómics» quedó activa como tarea local del proyecto, con chat nuevo los miércoles a las 12:00 ART. Próximo horario 16/12/2026 a las 12:00 ART. La tarea de Windows quedó deshabilitada y se archivaron su XML y marcador. La API habitual confirmó la programación interna y la deduplicación activas. La primera revisión de recuperación se ejecutó en este chat. La próxima ejecución programada aún no ocurrió.
