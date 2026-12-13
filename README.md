@@ -262,7 +262,7 @@ validacion inicial, limites y rollback en
 [el informe del lote](.codex/SECURITY_REVIEW_20261023.md).
 
 
-## Version actual y validacion (version **0.1.26**)
+## Version actual y validacion (version **0.1.27**)
 
 La guía **Spiderman con los Vengadores** indica qué números de la selección muestran a
 Peter Parker y dónde leerlos. Incluye los Omnibus de Bendis, sus alternativas en

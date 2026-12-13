@@ -118,6 +118,12 @@ class CallbackTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("fake-local", self.output.getvalue())
         self.assertNotIn("fake-bot", self.output.getvalue())
 
+    async def test_group_replies_use_spider_topic_only_in_logs(self):
+        self.message.chat_id = -1004440313456
+        self.assertEqual(bot.reply_topic(self.update), {"message_thread_id": 1350})
+        self.message.chat_id = 123
+        self.assertEqual(bot.reply_topic(self.update), {})
+
     async def test_commands_authorization_debug_success_failure_and_help(self):
         self.assertEqual(bot.user_payload(None)["id"], "telegram")
         self.assertEqual(bot.user_payload(self.user)["username"], "synthetic")
