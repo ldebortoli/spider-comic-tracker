@@ -2,6 +2,13 @@
 
 - [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
 
+# Revisión W51 - 2026-12-16
+
+- D-051. El lanzador habitual inició el servidor oculto. El calendario interno arrancó la única corrida W51 a las 12:00:56 ART y el flujo terminó a las 15:42:43 ART. La API oficial confirmó las cinco operaciones inactivas al cierre. SQLite en solo lectura confirmó W27–W51 sin huecos y quick_check correcto.
+- USA revisó 23 fichas, con 5 altas, una sugerencia pendiente (Sentry: Lost in the Void TPB #1) y cero fallos. El catálogo incremental agregó 7 números sin errores. Universo Marvel leyó 7 fichas, con 4 coincidencias y 3 sin correspondencia USA. Su cola quedó vacía.
+- Panini intentó 2.917 fichas y registró 304 tiempos de espera agotados en el navegador. Dos fichas de control cargaron en sesiones nuevas. Tras el cierre se reintentaron las 304 con el lector, el parser y el importador habituales. Se leyeron todas: 300 sin correspondencia USA y 4 sin contenido USA utilizable. Total español de la semana tras el reintento: 4 coincidencias, 2.883 fichas sin correspondencia y 37 sin contenido USA utilizable. Cero fallos de descarga pendientes y decisiones de colección verificadas.
+- El resumen nativo terminó con incidencias y el flujo no guarda recibo de apagado para ese caso. La sugerencia sí tiene recibo local. El respaldo de 16 semanas aún no vencía. Se conservó el historial de W51 y no se repitió el resumen. Recibo del reintento en data/weekly-2026-W51-panini-retry.jsonl, ignorado. USER_QUEUE sin pedidos pendientes.
+
 # Disparador semanal en Codex - 2026-12-09
 
 - D-051. «Spider Tracker · Revisión semanal de cómics» quedó activa como tarea local del proyecto, con chat nuevo los miércoles a las 12:00 ART. Próximo horario 16/12/2026 a las 12:00 ART. La tarea de Windows quedó deshabilitada y se archivaron su XML y marcador. La API habitual confirmó la programación interna y la deduplicación activas. La primera revisión de recuperación se ejecutó en este chat. La próxima ejecución programada aún no ocurrió.

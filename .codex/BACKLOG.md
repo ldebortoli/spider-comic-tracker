@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-16] Revisión programada W51 completada y verificada. W27–W51 sin huecos. Cinco altas de seguimiento USA, siete en catálogo histórico y cuatro coincidencias de Universo Marvel. Se recuperaron las 304 fichas de Panini que agotaron la espera. Cero fallos de descarga pendientes.
+
 - [2026-12-09] Migrar el disparador semanal a Codex los miércoles a las 12:00 ART, con la tarea anterior deshabilitada y respaldo comprobado. W27–W50 completas. Recuperadas 1.641 fichas españolas sin errores, con 350 coincidencias y 182 ediciones nuevas. Archivado el enlace viejo de Patrulla-X 25 tras verificar el vigente. Acumulado de revisiones enviado a Telegram por pedido expreso. D-051.
 - [2026-12-06] Verificados el ISBN italiano y las equivalencias españolas del Omnibus 3 de New Avengers. D-050.
 - [2026-12-06] Ruta de compra argentina desde Fuga hasta VvX, con rangos, ISBN y comparación de formatos para las dos cabeceras de Bendis. D-049.
