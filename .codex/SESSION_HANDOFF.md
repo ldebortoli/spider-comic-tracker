@@ -2,6 +2,11 @@
 
 - [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
 
+# Criterio TPB y apagado local - 2026-12-16
+
+- La automatización mantiene el calendario, proyecto y estado activo con el criterio D-052 verificado en su instrucción. Sentry: Lost in the Void TPB #1 queda fuera del resumen bajo el criterio nuevo. Su decisión en la aplicación sigue pendiente.
+- Lucas pidió apagar Spider Tracker. API oficial confirmó que las cinco operaciones estaban inactivas. Lanzador habitual oculto detuvo el servidor y su bot de Telegram. Verificados ambos procesos ausentes, conexión rechazada en 8787 y archivos PID ausentes. La automatización conserva el siguiente arranque habitual.
+
 # Revisión W51 - 2026-12-16
 
 - D-051. El lanzador habitual inició el servidor oculto. El calendario interno arrancó la única corrida W51 a las 12:00:56 ART y el flujo terminó a las 15:42:43 ART. La API oficial confirmó las cinco operaciones inactivas al cierre. SQLite en solo lectura confirmó W27–W51 sin huecos y quick_check correcto.

@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-16] Incorporada y verificada la exclusión de TPB en el informe semanal de Codex. D-052. Apagados el servidor y bot locales por pedido de Lucas.
+
 - [2026-12-16] Revisión programada W51 completada y verificada. W27–W51 sin huecos. Cinco altas de seguimiento USA, siete en catálogo histórico y cuatro coincidencias de Universo Marvel. Se recuperaron las 304 fichas de Panini que agotaron la espera. Cero fallos de descarga pendientes.
 
 - [2026-12-09] Migrar el disparador semanal a Codex los miércoles a las 12:00 ART, con la tarea anterior deshabilitada y respaldo comprobado. W27–W50 completas. Recuperadas 1.641 fichas españolas sin errores, con 350 coincidencias y 182 ediciones nuevas. Archivado el enlace viejo de Patrulla-X 25 tras verificar el vigente. Acumulado de revisiones enviado a Telegram por pedido expreso. D-051.

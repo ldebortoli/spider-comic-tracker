@@ -361,6 +361,10 @@ No borrar decisiones anteriores. Si una decision cambia, agregar una nueva entra
 - Al migrar de equipo, conservar la automatización local de Codex y el proyecto con base, configuración privada y dependencias. Volver a vincular la tarea al checkout si cambió la ubicación y comprobar zona horaria, estado activo y ejecución en la nueva máquina. El horario requiere un equipo disponible para Codex. La recuperación de semanas sigue a partir de los registros de la base migrada.
 - Si hay que revertir, pausar primero la tarea de Codex. El disparador anterior y el marcador de instalación se conservan en el respaldo privado de la migración, bajo `data/weekly-codex-20261209/`. Verificar el mismo horario y un solo disparador externo activo al finalizar.
 
+## D-052 - Los TPB quedan fuera del recuento semanal USA
+
+- Desde el 2026-12-16, Lucas pide excluir los trade paperbacks del recuento de números USA revisados, altas y sugerencias en el informe de la automatización. Un número USA cuenta cuando tiene su propia ficha. Las recopilaciones sirven como referencias editoriales en los cruces españoles. El criterio se aplica a los informes siguientes.
+
 ## Telegram · 13/12/2026 · TEMAS-20261213
 
 Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos.
