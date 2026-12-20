@@ -368,3 +368,8 @@ No borrar decisiones anteriores. Si una decision cambia, agregar una nueva entra
 ## Telegram · 13/12/2026 · TEMAS-20261213
 
 Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos.
+
+## D-053 - Spiderman 2099 1. Universo Spiderman
+
+- Consulta del 2026-12-20. Identificar el tomo de Panini España de junio de 2015 por ISBN 9788490247549. Contiene Spider-Man 2099 (2014) #1–8 y material de The Amazing Spider-Man (2014) #1. [Ficha de la edición](https://fichas.universomarvel.com/esp/100msp2099p11.html).
+- La foto y el ISBN del [lote de Wallapop](https://es.wallapop.com/item/coleccion-100-marvel-spiderman-2099-1294770417) coinciden. El precio corresponde al conjunto de los tomos 1–3. Para Argentina hace falta un reenvío. La disponibilidad comercial es puntual y no modifica los estados de la colección.

@@ -2,6 +2,10 @@
 
 - [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
 
+# Consulta editorial - 2026-12-20
+
+- D-053. Verificados ISBN y portada del tomo 1 en un lote de tres. Sin oferta individual con envío directo confirmado a Argentina. Las ofertas y los gastos de reenvío requieren nueva consulta antes de comprar. Sin cambios en la colección ni en el servidor.
+
 # Criterio TPB y apagado local - 2026-12-16
 
 - La automatización mantiene el calendario, proyecto y estado activo con el criterio D-052 verificado en su instrucción. Sentry: Lost in the Void TPB #1 queda fuera del resumen bajo el criterio nuevo. Su decisión en la aplicación sigue pendiente.

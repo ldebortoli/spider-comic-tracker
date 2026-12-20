@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-20] Verificadas la edición y las opciones de compra de Spiderman 2099 1. Universo Spiderman, incluida la disponibilidad en lote. D-053.
+
 - [2026-12-16] Incorporada y verificada la exclusión de TPB en el informe semanal de Codex. D-052. Apagados el servidor y bot locales por pedido de Lucas.
 
 - [2026-12-16] Revisión programada W51 completada y verificada. W27–W51 sin huecos. Cinco altas de seguimiento USA, siete en catálogo histórico y cuatro coincidencias de Universo Marvel. Se recuperaron las 304 fichas de Panini que agotaron la espera. Cero fallos de descarga pendientes.
