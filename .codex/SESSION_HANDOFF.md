@@ -1,3 +1,7 @@
+# Consulta de reediciones - 2026-12-28
+
+- D-057. Sin reedición de Spider-Man #24–34 anunciada en Marvel Must-Have en el avance 2027. Revisar las correspondencias por número si se publica otro índice. Servidor apagado y colección sin cambios.
+
 # Consulta de ediciones y apagado - 2026-12-28
 
 - Servidor y bot detenidos por solicitud expresa. Sin archivos PID ni respuesta HTTP en 8787. D-056. Revisadas las ediciones anteriores al Clon y Webspinners sin modificar el inventario. Para los índices de 2027 separar los doce números anteriores a Matanza Máxima de los nueve posteriores.
