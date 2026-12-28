@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-28] Comparada la propuesta de noviembre con el avance Marvel 2027. Dos arcos previos al Clon identificados. D-054.
+
 - [2026-12-20] Verificadas la edición y las opciones de compra de Spiderman 2099 1. Universo Spiderman, incluida la disponibilidad en lote. D-053.
 
 - [2026-12-16] Incorporada y verificada la exclusión de TPB en el informe semanal de Codex. D-052. Apagados el servidor y bot locales por pedido de Lucas.

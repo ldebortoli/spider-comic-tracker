@@ -373,3 +373,8 @@ Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, con
 
 - Consulta del 2026-12-20. Identificar el tomo de Panini España de junio de 2015 por ISBN 9788490247549. Contiene Spider-Man 2099 (2014) #1–8 y material de The Amazing Spider-Man (2014) #1. [Ficha de la edición](https://fichas.universomarvel.com/esp/100msp2099p11.html).
 - La foto y el ISBN del [lote de Wallapop](https://es.wallapop.com/item/coleccion-100-marvel-spiderman-2099-1294770417) coinciden. El precio corresponde al conjunto de los tomos 1–3. Para Argentina hace falta un reenvío. La disponibilidad comercial es puntual y no modifica los estados de la colección.
+
+## D-054 - Los dos Marvel Héroes anteriores a la Saga del Clon
+
+- 2026-12-28. La guía de noviembre (af327cd, D-034) repartía 418 números entre 16 tomos. Antes de la Saga del Clon quedaban 21 en La telaraña se rompe y 17 en Tras la pista del Camaleón. Los tres Marvel Gold de Marvel Team-Up se estimaron aparte.
+- El [avance de Panini España](https://www.panini.es/media/paniniFiles/AVANCE_PLAN_MARVEL_2027.pdf#page=16) anuncia Vive y deja morir y Muerte por Lápida. Los arcos corresponden a [Web #113–116](https://spiderfan.org/title/comics/spiderman_web-5.html) y [Spectacular #204–206](https://spiderfan.org/title/comics/spiderman_spectacular-9.html), del segundo y primer tomo propuestos respectivamente. Mantener el cálculo hasta verificar los índices completos, incluidos Spider-Man #41–44 y #46–50, Unlimited #3–6 y Web Annual #10. El [Team-Up de Biblioteca Marvel](https://www.panini.es/media/paniniFiles/AVANCE_PLAN_MARVEL_2027.pdf#page=14) comienza en el #1.

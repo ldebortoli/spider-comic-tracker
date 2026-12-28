@@ -1,3 +1,7 @@
+# Consulta de tomos grandes - 2026-12-28
+
+- D-054. Cotejados los 16 tomos y tres Marvel Gold de noviembre con el avance de Panini España. Los dos Marvel Héroes aún carecen de desglose USA en el avance. Conservar los pendientes hasta verificar los índices. Sin cambios de catálogo, colección ni servidor.
+
 ## Telegram · 13/12/2026
 
 - [DONE][TEMAS-20261213] Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, conservando los demás destinos. 0.1.27. Cobertura local 100% y pruebas de enrutamiento sin envíos de prueba.
