@@ -13,6 +13,10 @@
 
 # DONE
 
+- [2026-12-28] Contrastados los 18 números de Webspinners con Salvat, Fórum y Panini y las ediciones de Spider-Man (1990) hasta el #50, con sus complementos. D-056.
+
+- [2026-12-28] Apagado local verificado tras comprobar que las cinco operaciones estaban inactivas.
+
 - [2026-12-28] Verificados los índices de los 60 tomos de Salvat, los 22 números de Tangled Web y la cobertura de Spider-Man de 1990. D-055.
 
 - [2026-12-28] Comparada la propuesta de noviembre con el avance Marvel 2027. Dos arcos previos al Clon identificados. D-054.

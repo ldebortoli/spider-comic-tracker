@@ -1,6 +1,10 @@
+# Consulta de ediciones y apagado - 2026-12-28
+
+- Servidor y bot detenidos por solicitud expresa. Sin archivos PID ni respuesta HTTP en 8787. D-056. Revisadas las ediciones anteriores al Clon y Webspinners sin modificar el inventario. Para los índices de 2027 separar los doce números anteriores a Matanza Máxima de los nueve posteriores.
+
 # Consulta arácnida - 2026-12-28
 
-- D-055. Servidor habitual activo. Vista de Spider-Man de 1990 y detalle de ediciones abiertos y comprobados. Consulta de solo lectura. Al comparar Tangled Web usar los 22 números de la serie, incluidos #16–17, ausentes en el catálogo de apariciones. Los dos anuncios del avance aún no detallan el contenido USA.
+- D-055. Durante la consulta previa se verificaron la vista de Spider-Man de 1990 y el detalle de ediciones. Consulta de solo lectura. Al comparar Tangled Web usar los 22 números de la serie, incluidos #16–17, ausentes en el catálogo de apariciones. Los dos anuncios del avance aún no detallan el contenido USA.
 
 # Consulta de tomos grandes - 2026-12-28
 
