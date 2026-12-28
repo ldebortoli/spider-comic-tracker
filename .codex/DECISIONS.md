@@ -392,3 +392,7 @@ Spider Tracker usa 1350 para texto, documentos y respuestas en Codex - Logs, con
 ## D-057 - Spider-Man #24–34 y Marvel Must-Have
 
 - 2026-12-28. [Panini España, avance de 2027](https://www.panini.es/media/paniniFiles/AVANCE_PLAN_MARVEL_2027.pdf#page=18) enumera seis Marvel Must-Have independientes sin estas historias. La página 2 admite anuncios posteriores. Tras [Submundo](https://fichas.universomarvel.com/esp/cspp13.html), el #17 ya queda cubierto. Para los once números restantes de D-055 verificar #24–28 y #29–34 por separado. El [tomo estadounidense de Life in the Mad Dog Ward](https://edelweiss-assets.abovethetreeline.com/TW/pdfs/SEPT-DEC-MARBKPREVIEW-1.pdf#page=88) incluye #29–31 de la serie de 1990. El [Coleccionable 6](https://fichas.universomarvel.com/esp/cspp16.html) añade #32–34.
+
+## D-058 - Submundo y el Omnibus de Todd McFarlane
+
+- 2026-12-28. El [Omnibus de Todd McFarlane](https://wowcomics.cl/marvel-omnibus-spiderman-de-todd-mcfarlane-panini-comics-arg) incluye Spider-Man (1990) #1–14 y #16 con X-Force #4. La historia Submundo está completa, pero para igualar el [Coleccionable 3](https://fichas.universomarvel.com/esp/cspp13.html), ISBN 9788490247488, faltan #15 y #17. El #15 está en el Must-Have 93. El #17 aparece en [Colección Jim Starlin 5](https://fichas.universomarvel.com/esp/cjsp105.html) y [Fórum nº 8](https://fichas.universomarvel.com/esp/spidmf108.html). Comparar gastos de envío por peso embalado según la [tabla de la zona C](https://cloud10.todocoleccion.online/tc/correos/tarifas_2026_correos.pdf#page=9).

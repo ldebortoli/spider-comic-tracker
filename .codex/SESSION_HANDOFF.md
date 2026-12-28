@@ -1,3 +1,7 @@
+# Consulta de Submundo - 2026-12-28
+
+- D-058. El lote de tres tomos no estaba disponible. Comparada la importación del nº 3 con el Omnibus local. Revalidar las ofertas y el porte del paquete embalado antes de comprar. Sin cambios en el inventario ni en el servidor.
+
 # Consulta de reediciones - 2026-12-28
 
 - D-057. Sin reedición de Spider-Man #24–34 anunciada en Marvel Must-Have en el avance 2027. Revisar las correspondencias por número si se publica otro índice. Servidor apagado y colección sin cambios.

@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-28] Revisadas la disponibilidad de Submundo, las tarifas a Argentina y las diferencias con el Omnibus de McFarlane. D-058.
+
 - [2026-12-28] Comparadas las reediciones de Spider-Man #24–34 y la selección de Marvel Must-Have del avance 2027. D-057.
 
 - [2026-12-28] Contrastados los 18 números de Webspinners con Salvat, Fórum y Panini y las ediciones de Spider-Man (1990) hasta el #50, con sus complementos. D-056.
