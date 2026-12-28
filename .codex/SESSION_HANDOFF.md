@@ -1,3 +1,7 @@
+# Consulta arácnida - 2026-12-28
+
+- D-055. Servidor habitual activo. Vista de Spider-Man de 1990 y detalle de ediciones abiertos y comprobados. Consulta de solo lectura. Al comparar Tangled Web usar los 22 números de la serie, incluidos #16–17, ausentes en el catálogo de apariciones. Los dos anuncios del avance aún no detallan el contenido USA.
+
 # Consulta de tomos grandes - 2026-12-28
 
 - D-054. Cotejados los 16 tomos y tres Marvel Gold de noviembre con el avance de Panini España. Los dos Marvel Héroes aún carecen de desglose USA en el avance. Conservar los pendientes hasta verificar los índices. Sin cambios de catálogo, colección ni servidor.

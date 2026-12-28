@@ -13,6 +13,8 @@
 
 # DONE
 
+- [2026-12-28] Verificados los índices de los 60 tomos de Salvat, los 22 números de Tangled Web y la cobertura de Spider-Man de 1990. D-055.
+
 - [2026-12-28] Comparada la propuesta de noviembre con el avance Marvel 2027. Dos arcos previos al Clon identificados. D-054.
 
 - [2026-12-20] Verificadas la edición y las opciones de compra de Spiderman 2099 1. Universo Spiderman, incluida la disponibilidad en lote. D-053.
