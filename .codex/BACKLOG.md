@@ -11,9 +11,11 @@
 
 # IN PROGRESS
 
-- [2026-12-30] W53 en segundo plano. Lucas pidió retomar Panini en la próxima revisión. Comprobar primero el cierre de la etapa española, Universo Marvel y los recibos. Conciliar los fallos restantes por ficha sin duplicar la corrida ni los avisos.
+- [2026-12-30] W53 interrumpida por apagado solicitado. Retomar las fuentes españolas la próxima revisión. Conciliar las 1.205 fichas sin procesar y los 154 errores de Panini con el importador nativo. Universo Marvel quedó sin iniciar. No repetir W53 ni enviar resúmenes retrospectivos.
 
 # DONE
+
+- [2026-12-30] Aclarado el resumen pendiente de Telegram y verificado el apagado solicitado del servidor, bot y lector de Panini. SQLite íntegra y decisiones previas conservadas.
 
 - [2026-12-30] W53. Verificadas las semanas USA W27–W53 sin huecos, ocho números individuales, tres altas, cero sugerencias y cuatro incorporaciones históricas. Sin errores en estas dos etapas. D-051 y D-052.
 

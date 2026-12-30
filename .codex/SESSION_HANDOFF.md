@@ -1,8 +1,9 @@
 # Revisión W53 - 2026-12-30
 
 - Lucas pidió retomar Panini en la próxima revisión. El calendario interno inició la corrida 29 a las 12:00:14 ART tras el arranque oculto. Sin POST ni reenvíos. La API y SQLite en solo lectura confirmaron W27–W53 sin huecos USA. W53 incluyó ocho números, cuatro TPB y un Omnibus de tapa dura separado. Tres altas y cero pendientes. Histórico incremental terminado a las 12:03 con cuatro altas. Sin errores en ambas etapas. Integridad, historial previo, decisiones y enlaces propios verificados.
-- Corte de las 14:48 ART. Panini seguía procesando en segundo plano. De 1.767 intentos sobre 2.980 hubo 47 coincidencias (46 ediciones nuevas), 1.542 sin cruce USA, 32 sin contenido utilizable, 144 tiempos de espera agotados y dos HTTP 404 de Hulk 10 y 11. El 11 ya tiene ficha vigente leída con igual ISBN y contenido. Universo Marvel aún no había comenzado. Sin recibo de resumen ni apagado programado para W53 en ese momento. Respaldo aún no vencido.
-- Antes del próximo ciclo, comprobar el cierre real y sus recibos, cotejar por ISBN los enlaces antiguos y retomar sólo fallos vigentes que el importador no haya recuperado. No tratar las fichas sin cruce como fallidas. No repetir W53. D-051 y D-052.
+- Apagado solicitado y verificado a las 14:51 ART con el lanzador habitual oculto. Servidor, bot y navegador de Panini detenidos, puerto 8787 cerrado y archivos PID ausentes. SQLite íntegra. El estado persistido de W53 quedó en panini_update con running=true por la interrupción, sin proceso activo. Verificar los indicadores de actividad de la API en el próximo arranque.
+- Telegram estaba habilitado, sin error registrado ni sugerencias que enviar. El flujo difiere el resumen hasta completar las fuentes españolas. No llegó al envío, no hay recibo y el respaldo aún no vencía. No repetir W53 ni reenviar avisos.
+- Panini procesó 1.775 de 2.980 fichas. Hubo 47 coincidencias (46 ediciones nuevas), 1.542 sin cruce USA, 32 sin contenido utilizable, 152 tiempos de espera agotados y dos HTTP 404 de Hulk 10 y 11. El 11 ya tiene ficha vigente leída con igual ISBN y contenido. En la próxima revisión conciliar las 1.205 restantes y los fallos con el importador nativo, verificar Universo Marvel (no iniciado) y evitar repetir las fichas recuperadas. D-051 y D-052.
 
 # Consulta de Submundo - 2026-12-28
 
