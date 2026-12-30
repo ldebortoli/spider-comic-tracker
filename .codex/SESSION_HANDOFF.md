@@ -1,3 +1,9 @@
+# Revisión W53 - 2026-12-30
+
+- Lucas pidió retomar Panini en la próxima revisión. El calendario interno inició la corrida 29 a las 12:00:14 ART tras el arranque oculto. Sin POST ni reenvíos. La API y SQLite en solo lectura confirmaron W27–W53 sin huecos USA. W53 incluyó ocho números, cuatro TPB y un Omnibus de tapa dura separado. Tres altas y cero pendientes. Histórico incremental terminado a las 12:03 con cuatro altas. Sin errores en ambas etapas. Integridad, historial previo, decisiones y enlaces propios verificados.
+- Corte de las 14:48 ART. Panini seguía procesando en segundo plano. De 1.767 intentos sobre 2.980 hubo 47 coincidencias (46 ediciones nuevas), 1.542 sin cruce USA, 32 sin contenido utilizable, 144 tiempos de espera agotados y dos HTTP 404 de Hulk 10 y 11. El 11 ya tiene ficha vigente leída con igual ISBN y contenido. Universo Marvel aún no había comenzado. Sin recibo de resumen ni apagado programado para W53 en ese momento. Respaldo aún no vencido.
+- Antes del próximo ciclo, comprobar el cierre real y sus recibos, cotejar por ISBN los enlaces antiguos y retomar sólo fallos vigentes que el importador no haya recuperado. No tratar las fichas sin cruce como fallidas. No repetir W53. D-051 y D-052.
+
 # Consulta de Submundo - 2026-12-28
 
 - D-058. El lote de tres tomos no estaba disponible. Comparada la importación del nº 3 con el Omnibus local. Revalidar las ofertas y el porte del paquete embalado antes de comprar. Sin cambios en el inventario ni en el servidor.

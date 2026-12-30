@@ -11,7 +11,11 @@
 
 # IN PROGRESS
 
+- [2026-12-30] W53 en segundo plano. Lucas pidió retomar Panini en la próxima revisión. Comprobar primero el cierre de la etapa española, Universo Marvel y los recibos. Conciliar los fallos restantes por ficha sin duplicar la corrida ni los avisos.
+
 # DONE
+
+- [2026-12-30] W53. Verificadas las semanas USA W27–W53 sin huecos, ocho números individuales, tres altas, cero sugerencias y cuatro incorporaciones históricas. Sin errores en estas dos etapas. D-051 y D-052.
 
 - [2026-12-28] Revisadas la disponibilidad de Submundo, las tarifas a Argentina y las diferencias con el Omnibus de McFarlane. D-058.
 
